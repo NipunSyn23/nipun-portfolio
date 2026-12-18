@@ -27,9 +27,9 @@ const BADGES = [
   },
   {
     id: 'rowing',
-    label: 'QCBC · SEAT 2',
-    hint: "Queens' College Boat Club, Bow pair, Seat 2 (opens qcbc.org.uk)",
-    href: 'https://www.qcbc.org.uk/',
+    label: "QUEENS' COLLEGE",
+    hint: "Queens' College, Cambridge · Bow pair, Seat 2 (opens queens.cam.ac.uk)",
+    href: 'https://www.queens.cam.ac.uk/',
     external: true,
     icon: BadgeRowing,
     accentClass: 'hover:border-emerald-400/70',

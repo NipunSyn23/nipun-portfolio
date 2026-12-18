@@ -2305,3 +2305,277 @@ export const PixelCourageMask: React.FC<{
       <rect x="19" y="27" width="1" height="3" fill="#F9A8D4" />
     </svg>
   )
+
+/**
+ * Retro Pixel CD / DVD Disc (28x28)
+ * Crisp silver disc with holographic rainbow reflections that spins when playing!
+ */
+export const PixelCdDisc: React.FC<{
+  spinning?: boolean
+  className?: string
+}> = ({ spinning = false, className = '' }) => (
+  <svg
+    viewBox="0 0 28 28"
+    className={`pixel-art ${className}`}
+    aria-label="Spinning pixel CD disc"
+  >
+    <g className={spinning ? 'animate-cd-spin' : ''}>
+      {/* Outer dark rim */}
+      <rect x="9" y="1" width="10" height="26" fill="#09090B" />
+      <rect x="5" y="3" width="18" height="22" fill="#09090B" />
+      <rect x="3" y="5" width="22" height="18" fill="#09090B" />
+      <rect x="1" y="9" width="26" height="10" fill="#09090B" />
+
+      {/* Silver metallic disc surface */}
+      <rect x="9" y="2" width="10" height="24" fill="#D4D4D8" />
+      <rect x="6" y="4" width="16" height="20" fill="#E4E4E7" />
+      <rect x="4" y="6" width="20" height="16" fill="#D4D4D8" />
+      <rect x="2" y="9" width="24" height="10" fill="#A1A1AA" />
+      <rect x="4" y="8" width="20" height="12" fill="#E4E4E7" />
+
+      {/* Holographic CD/DVD rainbow glint bands (top-left & bottom-right) */}
+      <rect x="6" y="6" width="4" height="2" fill="#38BDF8" />
+      <rect x="5" y="8" width="4" height="2" fill="#A78BFA" />
+      <rect x="7" y="10" width="3" height="1" fill="#F472B6" />
+
+      <rect x="18" y="17" width="3" height="1" fill="#FACC15" />
+      <rect x="18" y="18" width="4" height="2" fill="#34D399" />
+      <rect x="17" y="20" width="4" height="2" fill="#38BDF8" />
+
+      {/* Bright specular reflection */}
+      <rect x="15" y="4" width="4" height="2" fill="#FAFAFA" />
+      <rect x="17" y="6" width="3" height="2" fill="#FAFAFA" />
+      <rect x="8" y="20" width="3" height="2" fill="#FAFAFA" />
+
+      {/* Inner clear plastic hub & spindle hole */}
+      <rect x="11" y="10" width="6" height="8" fill="#71717A" />
+      <rect x="10" y="11" width="8" height="6" fill="#71717A" />
+      <rect x="12" y="11" width="4" height="6" fill="#A1A1AA" />
+      <rect x="12" y="12" width="4" height="4" fill="#09090B" />
+    </g>
+  </svg>
+)
+
+export type JourneyStopId = 'nainital' | 'hyderabad' | 'groww' | 'jiohotstar' | 'cambridge'
+
+const STOP_BOAT_X: Record<JourneyStopId, number> = {
+  nainital: 28,
+  hyderabad: 86,
+  groww: 136,
+  jiohotstar: 174,
+  cambridge: 226,
+}
+
+/**
+ * Continuous 260x88 Pixel River Panorama:
+ * Nainital -> BITS Hyderabad -> Bangalore (Groww & JioHotstar) -> Cambridge (Queens' College)
+ * Animated pixel rowing shell glides smoothly along the river between docks!
+ */
+export const PixelJourneyRiver: React.FC<{
+  activeStop: JourneyStopId
+  rowing: boolean
+  onSelectStop: (id: JourneyStopId) => void
+  className?: string
+}> = ({ activeStop, rowing, onSelectStop, className = '' }) => {
+  const boatX = STOP_BOAT_X[activeStop]
+  const isAct = (id: JourneyStopId) => activeStop === id
+
+  return (
+    <svg
+      viewBox="0 0 260 88"
+      preserveAspectRatio="xMidYMid meet"
+      className={`pixel-art w-full h-auto block ${className}`}
+      aria-label="Animated pixel river journey from Nainital to BITS Hyderabad, Bangalore (Groww and JioHotstar), and Cambridge"
+    >
+      {/* === NIGHT-TO-DAWN PIXEL SKY === */}
+      <rect x="0" y="0" width="260" height="58" fill="#09090B" />
+      <rect x="0" y="34" width="260" height="24" fill="#111116" />
+      {/* Subtle stars across the sky */}
+      <rect x="14" y="7" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+      <rect x="48" y="11" width="1" height="1" fill="#FAFAFA" opacity="0.45" />
+      <rect x="94" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.55" />
+      <rect x="146" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
+      <rect x="206" y="7" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+      <rect x="242" y="12" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
+
+      {/* === STOP 1: NAINITAL HILLS & ST. JOSEPH'S SPIRES (x=0..62) === */}
+      <g onClick={() => onSelectStop('nainital')} className="cursor-pointer">
+        <rect x="0" y="10" width="60" height="48" fill="transparent" />
+        {/* Misty Himalayan ridges */}
+        <rect x="4" y="28" width="18" height="30" fill="#1E293B" />
+        <rect x="8" y="23" width="10" height="5" fill="#1E293B" />
+        <rect x="11" y="20" width="4" height="3" fill="#334155" />
+        <rect x="24" y="24" width="26" height="34" fill="#1E293B" />
+        <rect x="30" y="19" width="14" height="5" fill="#334155" />
+        <rect x="34" y="16" width="6" height="3" fill="#475569" />
+        {/* Pine trees */}
+        <rect x="7" y="42" width="3" height="14" fill="#065F46" />
+        <rect x="6" y="46" width="5" height="8" fill="#064E3B" />
+        <rect x="49" y="43" width="3" height="13" fill="#065F46" />
+        <rect x="48" y="47" width="5" height="7" fill="#064E3B" />
+        {/* Miniature St. Joseph's College blue stone & twin red roofs */}
+        <rect x="19" y="40" width="22" height="16" fill={isAct('nainital') ? '#60A5FA' : '#3B82F6'} />
+        <rect x="20" y="34" width="6" height="6" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
+        <rect x="22" y="31" width="2" height="3" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
+        <rect x="34" y="34" width="6" height="6" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
+        <rect x="36" y="31" width="2" height="3" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
+        {/* Tiny warm school windows */}
+        <rect x="22" y="44" width="2" height="3" fill="#FEF08A" />
+        <rect x="29" y="44" width="2" height="3" fill="#FEF08A" />
+        <rect x="36" y="44" width="2" height="3" fill="#FEF08A" />
+        {/* Active dock beacon */}
+        {isAct('nainital') && <rect x="29" y="55" width="4" height="2" fill="#38BDF8" />}
+      </g>
+
+      {/* === STOP 2: HYDERABAD · BITS PILANI CAMPUS (x=64..116) === */}
+      <g onClick={() => onSelectStop('hyderabad')} className="cursor-pointer">
+        <rect x="64" y="10" width="52" height="48" fill="transparent" />
+        {/* Warm Deccan horizon glow */}
+        <rect x="68" y="38" width="44" height="18" fill="#27272A" opacity="0.5" />
+        {/* BITS Hyderabad iconic geometric white campus dome & academic block */}
+        <rect x="74" y="40" width="32" height="16" fill={isAct('hyderabad') ? '#E4E4E7' : '#A1A1AA'} />
+        <rect x="81" y="32" width="18" height="8" fill={isAct('hyderabad') ? '#FAFAFA' : '#D4D4D8'} />
+        <rect x="85" y="28" width="10" height="4" fill={isAct('hyderabad') ? '#FAFAFA' : '#D4D4D8'} />
+        {/* BITS red/gold accent band */}
+        <rect x="74" y="43" width="32" height="2" fill="#DC2626" />
+        <rect x="81" y="38" width="18" height="1" fill="#F59E0B" />
+        {/* Campus arch windows */}
+        <rect x="77" y="47" width="3" height="5" fill="#18181B" />
+        <rect x="84" y="47" width="3" height="5" fill="#18181B" />
+        <rect x="93" y="47" width="3" height="5" fill="#18181B" />
+        <rect x="100" y="47" width="3" height="5" fill="#18181B" />
+        {/* Tiny Charminar silhouette in background right */}
+        <rect x="108" y="44" width="6" height="12" fill="#52525B" />
+        <rect x="108" y="39" width="1" height="5" fill="#71717A" />
+        <rect x="113" y="39" width="1" height="5" fill="#71717A" />
+        {isAct('hyderabad') && <rect x="88" y="55" width="4" height="2" fill="#F59E0B" />}
+      </g>
+
+      {/* === STOP 3A & 3B: BANGALORE TWIN SKYLINE (GROWW + JIOHOTSTAR, x=120..198) === */}
+      {/* Shared Bangalore Garden City canopy connecting both towers */}
+      <rect x="122" y="49" width="74" height="7" fill="#065F46" opacity="0.65" />
+      <rect x="155" y="44" width="8" height="12" fill="#10B981" opacity="0.5" />
+
+      {/* 3A. GROWW TOWER (x=124..156) */}
+      <g onClick={() => onSelectStop('groww')} className="cursor-pointer">
+        <rect x="122" y="10" width="36" height="48" fill="transparent" />
+        <rect x="128" y="24" width="22" height="32" fill={isAct('groww') ? '#27272A' : '#18181B'} />
+        <rect x="129" y="25" width="20" height="30" fill="#27272A" />
+        {/* Groww Mint-Green & Sky-Blue Rising Chart Rooftop Emblem */}
+        <rect x="131" y="19" width="16" height="5" fill="#09090B" />
+        <rect x="133" y="22" width="3" height="2" fill="#00D09C" />
+        <rect x="137" y="21" width="3" height="3" fill="#00D09C" />
+        <rect x="141" y="19" width="4" height="5" fill="#38BDF8" />
+        {/* Lit office windows */}
+        <rect x="132" y="29" width="4" height="2" fill={isAct('groww') ? '#34D399' : '#52525B'} />
+        <rect x="140" y="29" width="6" height="2" fill={isAct('groww') ? '#34D399' : '#52525B'} />
+        <rect x="132" y="34" width="6" height="2" fill={isAct('groww') ? '#38BDF8' : '#52525B'} />
+        <rect x="141" y="34" width="5" height="2" fill={isAct('groww') ? '#34D399' : '#52525B'} />
+        <rect x="132" y="39" width="5" height="2" fill={isAct('groww') ? '#34D399' : '#52525B'} />
+        <rect x="140" y="39" width="6" height="2" fill={isAct('groww') ? '#38BDF8' : '#52525B'} />
+        <rect x="132" y="44" width="14" height="2" fill={isAct('groww') ? '#00D09C' : '#3F3F46'} />
+        {isAct('groww') && <rect x="137" y="55" width="4" height="2" fill="#00D09C" />}
+      </g>
+
+      {/* 3B. JIOHOTSTAR TOWER (x=160..196) */}
+      <g onClick={() => onSelectStop('jiohotstar')} className="cursor-pointer">
+        <rect x="160" y="10" width="38" height="48" fill="transparent" />
+        <rect x="166" y="21" width="24" height="35" fill={isAct('jiohotstar') ? '#1E3A8A' : '#1E293B'} />
+        <rect x="168" y="23" width="20" height="32" fill="#172554" />
+        {/* Broadcast star spire on roof */}
+        <rect x="177" y="13" width="2" height="8" fill="#60A5FA" />
+        <rect x="175" y="15" width="6" height="2" fill={isAct('jiohotstar') ? '#F472B6' : '#38BDF8'} />
+        <rect x="177" y="12" width="2" height="2" fill="#FAFAFA" />
+        {/* Lit streaming glass rows */}
+        <rect x="170" y="27" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
+        <rect x="170" y="32" width="16" height="2" fill={isAct('jiohotstar') ? '#818CF8' : '#334155'} />
+        <rect x="170" y="37" width="16" height="2" fill={isAct('jiohotstar') ? '#F472B6' : '#334155'} />
+        <rect x="170" y="42" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
+        <rect x="170" y="47" width="16" height="2" fill={isAct('jiohotstar') ? '#60A5FA' : '#334155'} />
+        {isAct('jiohotstar') && <rect x="176" y="55" width="4" height="2" fill="#60A5FA" />}
+      </g>
+
+      {/* === STOP 4: CAMBRIDGE · QUEENS' COLLEGE & MATHEMATICAL BRIDGE (x=202..258) === */}
+      <g onClick={() => onSelectStop('cambridge')} className="cursor-pointer">
+        <rect x="202" y="10" width="58" height="48" fill="transparent" />
+        {/* Queens' College warm Tudor brickwork */}
+        <rect x="208" y="30" width="18" height="26" fill={isAct('cambridge') ? '#B45309' : '#78350F'} />
+        <rect x="208" y="28" width="4" height="2" fill="#92400E" />
+        <rect x="215" y="28" width="4" height="2" fill="#92400E" />
+        <rect x="222" y="28" width="4" height="2" fill="#92400E" />
+        <rect x="211" y="36" width="3" height="5" fill="#FEF08A" />
+        <rect x="219" y="36" width="3" height="5" fill="#FEF08A" />
+        {/* Iconic Timber Mathematical Bridge arch */}
+        <rect x="226" y="43" width="24" height="2" fill="#D97706" />
+        <rect x="228" y="41" width="20" height="2" fill="#F59E0B" />
+        <rect x="228" y="45" width="2" height="11" fill="#92400E" />
+        <rect x="237" y="45" width="2" height="11" fill="#92400E" />
+        <rect x="246" y="45" width="2" height="11" fill="#92400E" />
+        {/* Emerald weeping willow on far bank */}
+        <rect x="250" y="36" width="7" height="12" fill="#047857" />
+        <rect x="252" y="48" width="3" height="8" fill="#451A03" />
+        {isAct('cambridge') && <rect x="232" y="55" width="4" height="2" fill="#10B981" />}
+      </g>
+
+      {/* === RIVERBANK EDGE === */}
+      <rect x="0" y="56" width="260" height="2" fill="#27272A" />
+
+      {/* === CONTINUOUS PIXEL RIVER === */}
+      <rect x="0" y="58" width="260" height="30" fill="#0F172A" />
+      <rect x="0" y="58" width="260" height="4" fill="#1E293B" />
+      {/* Subtle shimmering river ripples */}
+      <rect x="16" y="64" width="12" height="1" fill="#38BDF8" opacity="0.22" />
+      <rect x="62" y="75" width="16" height="1" fill="#38BDF8" opacity="0.18" />
+      <rect x="118" y="65" width="14" height="1" fill="#38BDF8" opacity="0.22" />
+      <rect x="168" y="77" width="18" height="1" fill="#38BDF8" opacity="0.18" />
+      <rect x="220" y="64" width="14" height="1" fill="#38BDF8" opacity="0.24" />
+
+      {/* Subtle dotted journey lane in the water */}
+      <line
+        x1="28"
+        y1="72"
+        x2="232"
+        y2="72"
+        stroke="#38BDF8"
+        strokeWidth="1"
+        strokeDasharray="2 4"
+        opacity="0.25"
+      />
+
+      {/* === ANIMATED PIXEL ROWING SHELL & ROWER === */}
+      <g
+        style={{
+          transform: `translateX(${boatX}px)`,
+          transition: 'transform 950ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+      >
+        {/* White pixel wake trailing behind the stern while rowing */}
+        {rowing && (
+          <g opacity="0.75">
+            <rect x="-18" y="71" width="5" height="1" fill="#BAE6FD" />
+            <rect x="-24" y="73" width="4" height="1" fill="#7DD3FC" />
+            <rect x="-14" y="73" width="3" height="1" fill="#FAFAFA" />
+          </g>
+        )}
+
+        {/* Sleek racing single scull hull (centered around x=0, y=69..73) */}
+        <rect x="-13" y="70" width="26" height="2" fill="#FAFAFA" />
+        <rect x="-11" y="72" width="22" height="1" fill="#10B981" />
+        <rect x="13" y="70" width="3" height="1" fill="#FAFAFA" />
+        <rect x="-15" y="70" width="2" height="1" fill="#D4D4D8" />
+
+        {/* Pixel Rower (Nipun in Queens' dark green & white kit) */}
+        <rect x="-2" y="61" width="4" height="4" fill="#E5A97C" />
+        <rect x="-2" y="60" width="4" height="2" fill="#18181B" />
+        <rect x="-3" y="65" width="6" height="5" fill="#10B981" />
+        <rect x="-2" y="67" width="4" height="1" fill="#FAFAFA" />
+
+        {/* Animated Dipping Oar with Queens' Green Blade! */}
+        <g className={rowing ? 'animate-oar-dip' : ''}>
+          <rect x="1" y="66" width="2" height="8" fill="#D4D4D8" />
+          <rect x="0" y="73" width="4" height="3" fill="#10B981" />
+        </g>
+      </g>
+    </svg>
+  )
+}

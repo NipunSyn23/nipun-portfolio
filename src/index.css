@@ -414,3 +414,34 @@
 .animate-mask-scare {
   animation: maskScare 0.65s ease-out forwards;
 }
+
+@keyframes cdSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cd-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cdSpin 2.6s linear infinite;
+}
+
+@keyframes oarDip {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+.animate-oar-dip {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: oarDip 0.42s ease-in-out infinite;
+}

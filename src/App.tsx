@@ -5,7 +5,7 @@ import { BuildDeck } from './components/BuildDeck'
 import { WritingSection } from './components/WritingSection'
 import { GallerySection } from './components/GallerySection'
 import { BookshelfSection } from './components/BookshelfSection'
-import { CassetteRack } from './components/CassetteRack'
+import { JourneyRiverSection } from './components/JourneyRiverSection'
 import { LecturesSection } from './components/LecturesSection'
 import { WorldMapSection } from './components/WorldMapSection'
 import { GamesSection } from './components/GamesSection'
@@ -219,8 +219,8 @@ export const App: React.FC = () => {
             <a href="#shelf" className="hover:text-[var(--ink-primary)] transition-colors">
               05.Books
             </a>
-            <a href="#podcasts" className="hover:text-[var(--ink-primary)] transition-colors">
-              06.Podcasts
+            <a href="#journey" className="hover:text-[var(--ink-primary)] transition-colors">
+              06.Journey
             </a>
             <a href="#travels" className="hover:text-[var(--ink-primary)] transition-colors">
               07.Travels
@@ -353,7 +353,7 @@ export const App: React.FC = () => {
 
         <BookshelfSection onUnlockEgg={unlockEgg} />
 
-        <CassetteRack />
+        <JourneyRiverSection />
 
         {/* Duolingo / Español 1,145 Day Streak Pixel Divider (tap-friendly on mobile) */}
         <button

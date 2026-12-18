@@ -78,12 +78,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
-        id: 'nav-podcasts',
+        id: 'nav-journey',
         group: 'NAVIGATE',
-        label: '06 // Cassette Rack',
-        hint: 'Conflicted, Acquired, Coffee Break Spanish',
+        label: '06 // The Voyage: Four Cities, One River',
+        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge MBA',
         run: () => {
-          document.getElementById('podcasts')?.scrollIntoView({ behavior: 'smooth' })
+          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
