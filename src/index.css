@@ -167,3 +167,69 @@
 .animate-ball-bounce {
   animation: ballBounce 0.45s cubic-bezier(0.28, 0.84, 0.42, 1);
 }
+
+@keyframes leapDive {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(6px, -5px) rotate(35deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(22px, 28px) rotate(175deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(24px, 34px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes eagleSoar {
+  0% {
+    transform: translate(-18px, 4px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(110px, -10px);
+    opacity: 0;
+  }
+}
+
+@keyframes hayBurst {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-leap-dive {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leapDive 1.05s cubic-bezier(0.45, 0.05, 0.75, 0.95) forwards;
+}
+
+.animate-eagle-soar {
+  animation: eagleSoar 1.3s ease-out forwards;
+}
+
+.animate-hay-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hayBurst 0.65s ease-out 0.82s forwards;
+}

@@ -860,7 +860,10 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
 )
 
 /**
- * Favourite Games Pixel Cartridge Icons (24x24)
+ * Favourite Games Pixel Icons (32x32 — bold, high-contrast, immediately recognizable)
+ * - gta-sa: Retro pixel pistol + Grove Street green spray-paint can
+ * - fifa-14: Iconic PlayStation DualShock controller with △ ○ × □ face buttons
+ * - ac-syndicate: Signature pointed Assassin's Creed hood with shadowed eyes & crimson trim
  */
 export const GameSprite: React.FC<{
   sprite: 'gta-sa' | 'fifa-14' | 'ac-syndicate'
@@ -869,50 +872,238 @@ export const GameSprite: React.FC<{
   switch (sprite) {
     case 'gta-sa':
       return (
-        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="Grove Street pixel sign">
-          {/* Grove Street green road sign + Los Santos palm tree */}
-          <rect x="2" y="5" width="20" height="7" fill="#15803D" />
-          <rect x="3" y="6" width="18" height="5" fill="#16A34A" />
-          {/* Tiny pixel street text bars */}
-          <rect x="5" y="8" width="10" height="1" fill="#FAFAFA" />
-          <rect x="16" y="8" width="3" height="1" fill="#BBF7D0" />
-          {/* Sign pole */}
-          <rect x="11" y="12" width="2" height="9" fill="#A1A1AA" />
-          <rect x="9" y="20" width="6" height="2" fill="#52525B" />
-          {/* Los Santos sunset palm silhouette */}
-          <rect x="17" y="15" width="1" height="6" fill="#27272A" />
-          <rect x="15" y="14" width="5" height="1" fill="#22C55E" />
-          <rect x="16" y="13" width="3" height="1" fill="#22C55E" />
+        <svg
+          viewBox="0 0 32 32"
+          className={`pixel-art ${className}`}
+          aria-label="GTA San Andreas pixel pistol and Grove Street spray-paint can"
+        >
+          {/* === CLASSIC PIXEL PISTOL (Top-Left, x=2..17, y=4..18) === */}
+          {/* Slide & Barrel */}
+          <rect x="2" y="5" width="15" height="6" fill="#09090B" />
+          <rect x="3" y="6" width="13" height="4" fill="#A1A1AA" />
+          <rect x="3" y="6" width="13" height="1" fill="#E4E4E7" />
+          <rect x="5" y="8" width="4" height="1" fill="#52525B" />
+          {/* Trigger guard & grip */}
+          <rect x="10" y="11" width="6" height="8" fill="#09090B" />
+          <rect x="11" y="11" width="4" height="7" fill="#3F3F46" />
+          <rect x="12" y="12" width="2" height="5" fill="#27272A" />
+          <rect x="7" y="11" width="3" height="3" fill="#09090B" />
+          <rect x="8" y="11" width="1" height="2" fill="#71717A" />
+
+          {/* === GROVE STREET SPRAY-PAINT CAN (Bottom-Right, x=18..30, y=10..29) === */}
+          {/* Green spray mist pixels */}
+          <rect x="15" y="10" width="1" height="1" fill="#4ADE80" />
+          <rect x="17" y="9" width="1" height="1" fill="#22C55E" />
+          <rect x="16" y="12" width="1" height="1" fill="#86EFAC" />
+          {/* Nozzle */}
+          <rect x="22" y="9" width="4" height="3" fill="#09090B" />
+          <rect x="23" y="10" width="2" height="2" fill="#FAFAFA" />
+          <rect x="22" y="10" width="1" height="1" fill="#22C55E" />
+          {/* Can dome */}
+          <rect x="20" y="12" width="8" height="2" fill="#09090B" />
+          <rect x="21" y="12" width="6" height="2" fill="#D4D4D8" />
+          {/* Can body (Grove Street Green!) */}
+          <rect x="19" y="14" width="10" height="15" fill="#09090B" />
+          <rect x="20" y="15" width="8" height="13" fill="#16A34A" />
+          <rect x="21" y="15" width="2" height="13" fill="#22C55E" />
+          {/* Crisp white label band with "G" */}
+          <rect x="20" y="19" width="8" height="5" fill="#FAFAFA" />
+          <rect x="22" y="20" width="4" height="3" fill="#15803D" />
+          <rect x="23" y="21" width="2" height="1" fill="#FAFAFA" />
+          {/* Metal rim base */}
+          <rect x="20" y="27" width="8" height="1" fill="#A1A1AA" />
         </svg>
       )
+
     case 'fifa-14':
       return (
-        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="FIFA 14 pixel pitch">
-          {/* Pixel football pitch */}
-          <rect x="2" y="4" width="20" height="16" fill="#166534" />
-          <rect x="3" y="5" width="18" height="14" fill="#15803D" />
-          {/* Pitch chalk lines */}
-          <rect x="3" y="5" width="18" height="1" fill="#FAFAFA" opacity="0.8" />
-          <rect x="3" y="18" width="18" height="1" fill="#FAFAFA" opacity="0.8" />
-          <rect x="11" y="5" width="2" height="14" fill="#FAFAFA" opacity="0.6" />
-          {/* Center ball */}
-          <rect x="10" y="10" width="4" height="4" fill="#FAFAFA" />
-          <rect x="11" y="11" width="2" height="2" fill="#09090B" />
+        <svg
+          viewBox="0 0 32 32"
+          className={`pixel-art ${className}`}
+          aria-label="PlayStation controller for FIFA 14"
+        >
+          {/* Top L1/R1 Shoulder Triggers */}
+          <rect x="5" y="7" width="6" height="2" fill="#52525B" />
+          <rect x="21" y="7" width="6" height="2" fill="#52525B" />
+
+          {/* Main PlayStation DualShock Silhouette */}
+          <rect x="3" y="9" width="26" height="11" fill="#09090B" />
+          <rect x="4" y="10" width="24" height="9" fill="#27272A" />
+          {/* Center bridge highlight */}
+          <rect x="11" y="10" width="10" height="3" fill="#3F3F46" />
+          {/* Left & Right Angled Grips */}
+          <rect x="2" y="18" width="7" height="7" fill="#09090B" />
+          <rect x="3" y="18" width="5" height="6" fill="#27272A" />
+          <rect x="23" y="18" width="7" height="7" fill="#09090B" />
+          <rect x="24" y="18" width="5" height="6" fill="#27272A" />
+
+          {/* Classic Left D-Pad */}
+          <rect x="7" y="11" width="2" height="6" fill="#E4E4E7" />
+          <rect x="5" y="13" width="6" height="2" fill="#E4E4E7" />
+          <rect x="7" y="13" width="2" height="2" fill="#52525B" />
+
+          {/* Twin Analog Sticks */}
+          <rect x="10" y="16" width="4" height="4" fill="#09090B" />
+          <rect x="11" y="17" width="2" height="2" fill="#71717A" />
+          <rect x="18" y="16" width="4" height="4" fill="#09090B" />
+          <rect x="19" y="17" width="2" height="2" fill="#71717A" />
+
+          {/* Iconic PlayStation △ (Green), ○ (Red), × (Blue), □ (Pink) Face Buttons */}
+          <rect x="23" y="11" width="2" height="2" fill="#22C55E" />
+          <rect x="25" y="13" width="2" height="2" fill="#EF4444" />
+          <rect x="23" y="15" width="2" height="2" fill="#38BDF8" />
+          <rect x="21" y="13" width="2" height="2" fill="#F472B6" />
+
+          {/* Center PS Lightbar */}
+          <rect x="14" y="11" width="4" height="1" fill="#38BDF8" />
         </svg>
       )
+
     case 'ac-syndicate':
       return (
-        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="Assassin's Creed Syndicate London">
-          {/* Victorian London Big Ben clock tower silhouette */}
-          <rect x="9" y="8" width="6" height="13" fill="#3F3F46" />
-          <rect x="10" y="5" width="4" height="3" fill="#27272A" />
-          <rect x="11" y="2" width="2" height="3" fill="#18181B" />
-          {/* Glowing golden clock face */}
-          <rect x="10" y="10" width="4" height="4" fill="#FACC15" />
-          <rect x="11" y="11" width="2" height="2" fill="#18181B" />
-          {/* Subtle Assassin's crimson sash accent */}
-          <rect x="4" y="19" width="16" height="2" fill="#991B1B" />
+        <svg
+          viewBox="0 0 32 32"
+          className={`pixel-art ${className}`}
+          aria-label="Assassin's Creed signature pointed hood"
+        >
+          {/* Outer dark silhouette of the signature Assassin's Hood + high shoulders */}
+          <rect x="14" y="2" width="4" height="2" fill="#09090B" />
+          <rect x="11" y="4" width="10" height="3" fill="#09090B" />
+          <rect x="8" y="7" width="16" height="5" fill="#09090B" />
+          <rect x="6" y="12" width="20" height="10" fill="#09090B" />
+          <rect x="4" y="22" width="24" height="8" fill="#09090B" />
+
+          {/* Crisp white/chalk Assassin's Cowl draping down */}
+          <rect x="14" y="3" width="4" height="2" fill="#E4E4E7" />
+          <rect x="11" y="5" width="10" height="3" fill="#FAFAFA" />
+          <rect x="9" y="8" width="14" height="5" fill="#FAFAFA" />
+          <rect x="7" y="13" width="18" height="9" fill="#E4E4E7" />
+          <rect x="5" y="22" width="22" height="7" fill="#D4D4D8" />
+
+          {/* Signature Deep Shadowed Face Opening with Sharp Beak Peak! */}
+          <rect x="10" y="12" width="12" height="9" fill="#09090B" />
+          <rect x="11" y="11" width="10" height="2" fill="#09090B" />
+          {/* The Iconic Pointed Beak overhanging the brow */}
+          <rect x="13" y="9" width="6" height="3" fill="#FAFAFA" />
+          <rect x="14" y="12" width="4" height="2" fill="#FAFAFA" />
+          <rect x="15" y="14" width="2" height="2" fill="#E4E4E7" />
+
+          {/* Subtle glowing eyes in the shadow under the hood */}
+          <rect x="12" y="16" width="2" height="1" fill="#A1A1AA" />
+          <rect x="18" y="16" width="2" height="1" fill="#A1A1AA" />
+
+          {/* Iconic Assassin's Crimson Inner Collar & Sash Trim */}
+          <rect x="9" y="21" width="3" height="7" fill="#B91C1C" />
+          <rect x="20" y="21" width="3" height="7" fill="#B91C1C" />
+          <rect x="12" y="23" width="8" height="5" fill="#27272A" />
+          <rect x="15" y="24" width="2" height="4" fill="#DC2626" />
         </svg>
       )
   }
 }
+
+/**
+ * Interactive Assassin's Creed "Leap of Faith" from St. Joseph's College (SEM), Nainital!
+ * Iconic colonial stone building with red gable roofs, tall central clock tower,
+ * misty Nainital Himalayan pines, soaring eagle, hooded Assassin, and hay cart below.
+ */
+export const PixelStJosephsLeap: React.FC<{ leaping: boolean; className?: string }> = ({
+  leaping,
+  className = '',
+}) => (
+  <svg
+    viewBox="0 0 180 62"
+    preserveAspectRatio="xMidYMid slice"
+    className={`pixel-art w-full h-full ${className}`}
+    aria-label="Pixel art of St. Joseph's College, Nainital with Assassin's Creed Leap of Faith"
+  >
+    {/* Misty Nainital Mountain Sky */}
+    <rect x="0" y="0" width="180" height="48" fill="#0F172A" />
+    <rect x="0" y="20" width="180" height="28" fill="#1E293B" opacity="0.6" />
+    <rect x="0" y="34" width="180" height="14" fill="#334155" opacity="0.35" />
+
+    {/* Distant Nainital Himalayan Ridges */}
+    <polygon points="0,42 28,22 58,42" fill="#1E293B" />
+    <polygon points="118,44 150,18 180,38 180,44" fill="#1E293B" />
+    {/* Subtle misty pine trees on flanks */}
+    <rect x="10" y="35" width="4" height="15" fill="#14532D" opacity="0.65" />
+    <rect x="18" y="38" width="4" height="12" fill="#14532D" opacity="0.55" />
+    <rect x="156" y="34" width="5" height="16" fill="#14532D" opacity="0.65" />
+    <rect x="165" y="37" width="4" height="13" fill="#14532D" opacity="0.55" />
+
+    {/* === ST. JOSEPH'S COLLEGE, NAINITAL (Iconic Heritage Stone Building + Clock Tower) === */}
+    {/* Left & Right Colonial Stone Wings */}
+    <rect x="34" y="30" width="38" height="22" fill="#57534E" />
+    <rect x="94" y="30" width="38" height="22" fill="#57534E" />
+    {/* Iconic Red-Roofed Gables */}
+    <polygon points="30,30 53,20 74,30" fill="#991B1B" />
+    <polygon points="92,30 113,20 136,30" fill="#991B1B" />
+    <rect x="32" y="29" width="42" height="2" fill="#B91C1C" />
+    <rect x="92" y="29" width="42" height="2" fill="#B91C1C" />
+
+    {/* Warm Arched Heritage Windows */}
+    {[40, 48, 56, 64, 100, 108, 116, 124].map((x) => (
+      <g key={x}>
+        <rect x={x} y="35" width="3" height="4" fill="#F59E0B" opacity="0.7" />
+        <rect x={x} y="43" width="3" height="5" fill="#1C1917" />
+      </g>
+    ))}
+
+    {/* Tall Central Clock Tower & Spire (Highest Viewpoint!) */}
+    <rect x="72" y="15" width="22" height="37" fill="#68635E" />
+    <rect x="73" y="15" width="20" height="37" fill="#78716C" />
+    {/* Stepped Red Spire Roof */}
+    <polygon points="70,16 83,5 96,16" fill="#991B1B" />
+    <rect x="82" y="2" width="2" height="4" fill="#E4E4E7" />
+    {/* Clock Face */}
+    <rect x="79" y="19" width="8" height="8" fill="#1C1917" />
+    <rect x="80" y="20" width="6" height="6" fill="#FEF3C7" />
+    <rect x="82" y="21" width="1" height="3" fill="#09090B" />
+    <rect x="83" y="23" width="2" height="1" fill="#09090B" />
+    {/* Grand Entrance Arch */}
+    <rect x="79" y="42" width="8" height="10" fill="#1C1917" />
+
+    {/* Courtyard Ground */}
+    <rect x="0" y="52" width="180" height="10" fill="#27272A" />
+    <rect x="0" y="52" width="180" height="1" fill="#3F3F46" />
+
+    {/* === GOLDEN HAY CART BELOW THE TOWER (Target at x=104..118, y=45..52) === */}
+    <rect x="102" y="46" width="18" height="6" fill="#78350F" />
+    <rect x="103" y="43" width="16" height="4" fill="#EAB308" />
+    <rect x="105" y="42" width="12" height="2" fill="#FACC15" />
+    {/* Cart wheels */}
+    <rect x="104" y="51" width="3" height="3" fill="#18181B" />
+    <rect x="115" y="51" width="3" height="3" fill="#18181B" />
+
+    {/* Straw Splash Particles when Assassin lands! */}
+    {leaping && (
+      <g className="animate-hay-burst" style={{ opacity: 0 }}>
+        <rect x="104" y="40" width="2" height="2" fill="#FDE047" />
+        <rect x="109" y="38" width="2" height="2" fill="#FACC15" />
+        <rect x="114" y="40" width="2" height="2" fill="#FDE047" />
+        <rect x="118" y="41" width="2" height="1" fill="#EAB308" />
+      </g>
+    )}
+
+    {/* Soaring Pixel Eagle on Leap */}
+    {leaping && (
+      <g className="animate-eagle-soar">
+        <rect x="42" y="10" width="4" height="1" fill="#FAFAFA" />
+        <rect x="40" y="9" width="2" height="1" fill="#E4E4E7" />
+        <rect x="46" y="9" width="2" height="1" fill="#E4E4E7" />
+        <rect x="43" y="11" width="2" height="1" fill="#D4D4D8" />
+      </g>
+    )}
+
+    {/* === HOODED PIXEL ASSASSIN ON THE SPIRE (x=82, y=6) === */}
+    <g className={leaping ? 'animate-leap-dive' : ''}>
+      {/* White hood */}
+      <rect x="85" y="4" width="3" height="3" fill="#FAFAFA" />
+      {/* Dark cloak + crimson sash */}
+      <rect x="84" y="7" width="4" height="4" fill="#FAFAFA" />
+      <rect x="85" y="9" width="2" height="1" fill="#DC2626" />
+      {/* Boots perched on spire */}
+      <rect x="85" y="11" width="2" height="2" fill="#18181B" />
+    </g>
+  </svg>
+)

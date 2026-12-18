@@ -239,7 +239,7 @@ export const App: React.FC = () => {
 
         <LecturesSection />
 
-        <GamesSection />
+        <GamesSection onToast={showToast} />
 
         <WorkWithMeSection />
 
