@@ -81,9 +81,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'nav-lectures',
         group: 'NAVIGATE',
         label: '06 // YouTube University',
-        hint: 'YaleCourses, Big Think & rabbit holes',
+        hint: 'YaleCourses, 3Blue1Brown & Oxford',
         run: () => {
           document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
+        },
+      },
+      {
+        id: 'nav-games',
+        group: 'NAVIGATE',
+        label: '07 // Arcade — Favourite Games',
+        hint: 'GTA: San Andreas, FIFA 14, AC Syndicate',
+        run: () => {
+          document.getElementById('games')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {

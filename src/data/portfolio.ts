@@ -63,6 +63,16 @@ export interface LectureItem {
   url: string
 }
 
+export interface GameItem {
+  id: string
+  sprite: 'gta-sa' | 'fifa-14' | 'ac-syndicate'
+  title: string
+  year: string
+  tag: string
+  accentHex: string
+  note: string
+}
+
 export const SUBSTACK_URL = 'https://nipuntewari.substack.com/'
 export const DUOLINGO_USERNAME = 'nipunsyn'
 
@@ -302,6 +312,36 @@ export const LECTURES: LectureItem[] = [
     takeaway:
       'Skepticism, knowledge, free will, and mind—a great workout in questioning first principles (even as a Cambridge student).',
     url: 'https://youtube.com/playlist?list=PL2FEB728FF960FBD9&si=Zio6zkS1MIdYQR-t',
+  },
+]
+
+export const GAMES: GameItem[] = [
+  {
+    id: 'gta-san-andreas',
+    sprite: 'gta-sa',
+    title: 'GTA: San Andreas',
+    year: '2004',
+    tag: 'GROVE STREET · OPEN WORLD',
+    accentHex: '#22C55E',
+    note: '“Grove Street, home.” Endless curiosity, cheat codes, Los Santos radio, and the first game world that felt truly alive.',
+  },
+  {
+    id: 'fifa-14',
+    sprite: 'fifa-14',
+    title: 'FIFA 14',
+    year: '2013',
+    tag: 'DREAMING · CAREER MODE',
+    accentHex: '#38BDF8',
+    note: 'Peak FIFA soundtrack (Smallpools’ Dreaming on loop), late-night Career Mode rebuilds, and classic Rooney volleys.',
+  },
+  {
+    id: 'ac-syndicate',
+    sprite: 'ac-syndicate',
+    title: "Assassin's Creed Syndicate",
+    year: '2015',
+    tag: 'VICTORIAN LONDON',
+    accentHex: '#EAB308',
+    note: 'Ziplining across Victorian London rooftops, industrial-era history, and the Thames rendered in unforgettable detail.',
   },
 ]
 

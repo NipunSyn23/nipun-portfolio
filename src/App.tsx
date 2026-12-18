@@ -7,6 +7,7 @@ import { GallerySection } from './components/GallerySection'
 import { BookshelfSection } from './components/BookshelfSection'
 import { CassetteRack } from './components/CassetteRack'
 import { LecturesSection } from './components/LecturesSection'
+import { GamesSection } from './components/GamesSection'
 import { WorkWithMeSection } from './components/WorkWithMeSection'
 import { FooterHud } from './components/FooterHud'
 import { CommandPalette } from './components/CommandPalette'
@@ -134,6 +135,9 @@ export const App: React.FC = () => {
             <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
               06.YT Univ
             </a>
+            <a href="#games" className="hover:text-[var(--ink-primary)] transition-colors">
+              07.Games
+            </a>
           </nav>
 
           {/* Hardware-style Toggles: Cmd+K + 1-BIT / COLOR + Obsidian / Paper */}
@@ -234,6 +238,8 @@ export const App: React.FC = () => {
         </button>
 
         <LecturesSection />
+
+        <GamesSection />
 
         <WorkWithMeSection />
 

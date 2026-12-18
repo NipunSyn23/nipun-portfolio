@@ -84,13 +84,16 @@ export const HeroBanner: React.FC = () => {
   const [ballState, setBallState] = useState({ y: 0, rot: 0, footLift: 0 })
   const [now, setNow] = useState<Date>(() => new Date())
 
-  // Real gravity physics state for silky vertical keepy-ups
+  // Real gravity physics state for tight, controlled keepy-ups
+  // A click only imparts velocity when the ball is within the boot's strike zone;
+  // clicking while mid-air queues the next touch cleanly so the ball NEVER flies away!
   const physRef = useRef({
     y: 0, // SVG units (0 = resting on instep, negative = up in the air)
     vy: 0, // SVG units / sec
     rot: 0,
     vrot: 0,
     footLift: 0,
+    queuedKicks: 0,
     active: false,
     lastTime: 0,
     rafId: 0,
@@ -103,6 +106,30 @@ export const HeroBanner: React.FC = () => {
     }
   }, [])
 
+  const registerTouch = (nextCount: number) => {
+    setHeroKicks(nextCount)
+    if (nextCount === 10) {
+      setActiveHint('10 KEEPY-UPS — ROONEY #10! GGMU!')
+    } else if (nextCount === 20) {
+      setActiveHint('20 KEEPY-UPS — THEATRE OF DREAMS! SEE YOU 27 DEC.')
+    } else {
+      setActiveHint(`KEEPY-UP ×${nextCount} — Tap again as it drops!`)
+    }
+  }
+
+  const executeBootTap = () => {
+    const p = physRef.current
+    p.footLift = 1
+    p.y = -2 // Contact directly on the raised instep
+    p.vy = -88 - Math.random() * 8 // Controlled ~19-21px keepy-up apex
+    p.vrot = -195 // Crisp realistic backspin
+    setHeroKicks((prev) => {
+      const next = prev + 1
+      registerTouch(next)
+      return next
+    })
+  }
+
   const startPhysicsLoop = () => {
     const p = physRef.current
     if (p.active) return
@@ -110,31 +137,41 @@ export const HeroBanner: React.FC = () => {
     p.lastTime = performance.now()
 
     const step = (ts: number) => {
-      const dt = Math.min(0.04, (ts - p.lastTime) / 1000)
+      const dt = Math.min(0.033, (ts - p.lastTime) / 1000)
       p.lastTime = ts
 
-      // Gravity pulls the ball smoothly down (decelerating at apex, accelerating on drop)
-      const GRAVITY = 210
+      // Gravity pulls the ball smoothly down (hang-time at apex, accelerate on drop)
+      const GRAVITY = 215
       p.vy += GRAVITY * dt
       p.y += p.vy * dt
       p.rot += p.vrot * dt
 
-      // Smoothly lower the lifted foot after the upward instep tap
-      if (p.footLift > 0) {
-        p.footLift = Math.max(0, p.footLift - dt * 5.2)
+      // Hard physical ceiling so the ball can never leave the player's reach
+      if (p.y < -26) {
+        p.y = -26
+        if (p.vy < 0) p.vy = 0
       }
 
-      // Cushion landing back onto the instep (y = 0)
-      if (p.y >= 0) {
+      // Smoothly lower the lifted foot after contact
+      if (p.footLift > 0) {
+        p.footLift = Math.max(0, p.footLift - dt * 5.8)
+      }
+
+      // When ball drops back to the boot's strike zone (y >= -2, moving downward)
+      if (p.y >= -2 && p.vy > 0 && p.queuedKicks > 0) {
+        p.queuedKicks -= 1
+        executeBootTap()
+      } else if (p.y >= 0) {
         p.y = 0
-        if (Math.abs(p.vy) > 22) {
-          // Soft natural micro-rebound on the boot before settling
-          p.vy = -p.vy * 0.24
-          p.vrot *= 0.4
+        if (Math.abs(p.vy) > 20) {
+          // Natural soft cushion settle on the boot
+          p.vy = -p.vy * 0.22
+          p.vrot *= 0.35
         } else {
           p.vy = 0
           p.vrot = 0
           p.footLift = 0
+          p.queuedKicks = 0
           p.active = false
           setBallState({ y: 0, rot: p.rot, footLift: 0 })
           return
@@ -149,23 +186,15 @@ export const HeroBanner: React.FC = () => {
   }
 
   const handleHeroKick = () => {
-    const next = heroKicks + 1
-    setHeroKicks(next)
-
-    // Impart clean upward keepy-up impulse directly from the instep + light backspin!
     const p = physRef.current
-    p.footLift = 1
-    p.y = Math.min(p.y, -3)
-    p.vy = -96 - Math.random() * 14 // smooth ~24px parabolic hang-time arc
-    p.vrot = -210 // subtle realistic backspin toward the player!
-    startPhysicsLoop()
-
-    if (next === 10) {
-      setActiveHint('10 KEEPY-UPS — ROONEY #10! GGMU!')
-    } else if (next === 20) {
-      setActiveHint('20 KEEPY-UPS — THEATRE OF DREAMS! SEE YOU 27 DEC.')
+    // Only kick immediately if the ball is near the boot (resting or dropping into strike zone)
+    if (p.y >= -6 && p.vy >= -10) {
+      executeBootTap()
+      startPhysicsLoop()
     } else {
-      setActiveHint(`KEEPY-UP ×${next} — Tap again to keep it up!`)
+      // Ball is still mid-air: queue at most 2 upcoming keepy-ups so spam-clicking chains naturally
+      p.queuedKicks = Math.min(2, p.queuedKicks + 1)
+      startPhysicsLoop()
     }
   }
 

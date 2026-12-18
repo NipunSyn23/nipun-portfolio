@@ -858,3 +858,61 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
     ))}
   </svg>
 )
+
+/**
+ * Favourite Games Pixel Cartridge Icons (24x24)
+ */
+export const GameSprite: React.FC<{
+  sprite: 'gta-sa' | 'fifa-14' | 'ac-syndicate'
+  className?: string
+}> = ({ sprite, className = '' }) => {
+  switch (sprite) {
+    case 'gta-sa':
+      return (
+        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="Grove Street pixel sign">
+          {/* Grove Street green road sign + Los Santos palm tree */}
+          <rect x="2" y="5" width="20" height="7" fill="#15803D" />
+          <rect x="3" y="6" width="18" height="5" fill="#16A34A" />
+          {/* Tiny pixel street text bars */}
+          <rect x="5" y="8" width="10" height="1" fill="#FAFAFA" />
+          <rect x="16" y="8" width="3" height="1" fill="#BBF7D0" />
+          {/* Sign pole */}
+          <rect x="11" y="12" width="2" height="9" fill="#A1A1AA" />
+          <rect x="9" y="20" width="6" height="2" fill="#52525B" />
+          {/* Los Santos sunset palm silhouette */}
+          <rect x="17" y="15" width="1" height="6" fill="#27272A" />
+          <rect x="15" y="14" width="5" height="1" fill="#22C55E" />
+          <rect x="16" y="13" width="3" height="1" fill="#22C55E" />
+        </svg>
+      )
+    case 'fifa-14':
+      return (
+        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="FIFA 14 pixel pitch">
+          {/* Pixel football pitch */}
+          <rect x="2" y="4" width="20" height="16" fill="#166534" />
+          <rect x="3" y="5" width="18" height="14" fill="#15803D" />
+          {/* Pitch chalk lines */}
+          <rect x="3" y="5" width="18" height="1" fill="#FAFAFA" opacity="0.8" />
+          <rect x="3" y="18" width="18" height="1" fill="#FAFAFA" opacity="0.8" />
+          <rect x="11" y="5" width="2" height="14" fill="#FAFAFA" opacity="0.6" />
+          {/* Center ball */}
+          <rect x="10" y="10" width="4" height="4" fill="#FAFAFA" />
+          <rect x="11" y="11" width="2" height="2" fill="#09090B" />
+        </svg>
+      )
+    case 'ac-syndicate':
+      return (
+        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`} aria-label="Assassin's Creed Syndicate London">
+          {/* Victorian London Big Ben clock tower silhouette */}
+          <rect x="9" y="8" width="6" height="13" fill="#3F3F46" />
+          <rect x="10" y="5" width="4" height="3" fill="#27272A" />
+          <rect x="11" y="2" width="2" height="3" fill="#18181B" />
+          {/* Glowing golden clock face */}
+          <rect x="10" y="10" width="4" height="4" fill="#FACC15" />
+          <rect x="11" y="11" width="2" height="2" fill="#18181B" />
+          {/* Subtle Assassin's crimson sash accent */}
+          <rect x="4" y="19" width="16" height="2" fill="#991B1B" />
+        </svg>
+      )
+  }
+}
