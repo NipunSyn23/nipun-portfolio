@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { GAMES } from '../data/portfolio'
 import { GameSprite, PixelStJosephsLeap } from './PixelSprites'
+import { playLeapOfFaith } from '../utils/stratAudio'
 
 export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ onToast }) => {
   const [leaping, setLeaping] = useState(false)
@@ -9,6 +10,7 @@ export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ on
 
   const handleLeap = () => {
     if (leaping) return
+    playLeapOfFaith()
     setLeaping(true)
     setTimeout(() => {
       setSynchronized(true)
