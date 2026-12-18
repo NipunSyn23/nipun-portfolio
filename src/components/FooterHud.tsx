@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Github, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { BadgeFootball, PixelClayTrophy, PixelChaiCup } from './PixelSprites'
+import { playRooneyChant, playUnitedChant } from '../utils/stratAudio'
 
 export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToast }) => {
   const [juggles, setJuggles] = useState(0)
@@ -35,6 +36,13 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
   const handleKeepyUppy = () => {
     setJuggles((j) => {
       const next = j + 1
+      if (next === 10) {
+        playRooneyChant()
+        onToast?.('♪ STRETFORD END: “ROO-NEY! ROO-NEY!” (#10) ♪')
+      } else if (next === 20 || (next > 0 && next % 20 === 0)) {
+        playUnitedChant()
+        onToast?.('♪ OLD TRAFFORD: “U-NI-TED! U-NI-TED!” (20×) ♪')
+      }
       if (next > bestJuggles) {
         setBestJuggles(next)
         try {

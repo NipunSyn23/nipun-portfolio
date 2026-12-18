@@ -280,3 +280,169 @@ export function playLeapOfFaith() {
     // Silently ignore if browser blocks audio
   }
 }
+
+/**
+ * Helper: plays a booming Old Trafford stadium crowd roar + rhythmic Stretford End chant!
+ * Uses layered bandpass crowd noise + multi-voice detuned formant choir + stadium claps.
+ */
+function playStadiumChant(
+  syllables: Array<{ start: number; dur: number; freq: number; f1: number; f2: number }>,
+  totalDuration: number,
+  clapTimes: number[],
+) {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass()
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume()
+    }
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // 1. Booming Old Trafford Stadium Crowd Roar Bed
+    const crowdBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * totalDuration), ctx.sampleRate)
+    const crowdData = crowdBuf.getChannelData(0)
+    let lastOut = 0
+    for (let i = 0; i < crowdData.length; i++) {
+      const white = Math.random() * 2 - 1
+      // Warm pink-ish rumble for authentic stadium atmosphere
+      crowdData[i] = (lastOut + 0.08 * white) / 1.08
+      lastOut = crowdData[i]
+      crowdData[i] *= 2.8
+    }
+
+    const crowdSrc = ctx.createBufferSource()
+    crowdSrc.buffer = crowdBuf
+    const crowdFilter = ctx.createBiquadFilter()
+    crowdFilter.type = 'bandpass'
+    crowdFilter.frequency.setValueAtTime(620, now)
+    crowdFilter.Q.setValueAtTime(0.7, now)
+
+    const crowdGain = ctx.createGain()
+    crowdGain.gain.setValueAtTime(0.001, now)
+    crowdGain.gain.linearRampToValueAtTime(0.085, now + 0.12)
+    crowdGain.gain.setValueAtTime(0.08, now + totalDuration - 0.35)
+    crowdGain.gain.exponentialRampToValueAtTime(0.0005, now + totalDuration)
+
+    crowdSrc.connect(crowdFilter)
+    crowdFilter.connect(crowdGain)
+    crowdGain.connect(ctx.destination)
+    crowdSrc.start(now)
+    crowdSrc.stop(now + totalDuration)
+
+    // 2. Rhythmic Stretford End Crowd Claps
+    clapTimes.forEach((offset) => {
+      const t = now + offset
+      const clapDur = 0.09
+      const clapBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * clapDur), ctx.sampleRate)
+      const data = clapBuf.getChannelData(0)
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.02))
+      }
+      const src = ctx.createBufferSource()
+      src.buffer = clapBuf
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.frequency.setValueAtTime(1450, t)
+      filter.Q.setValueAtTime(1.2, t)
+      const gain = ctx.createGain()
+      gain.gain.setValueAtTime(0.09, t)
+      gain.gain.exponentialRampToValueAtTime(0.001, t + clapDur)
+      src.connect(filter)
+      filter.connect(gain)
+      gain.connect(ctx.destination)
+      src.start(t)
+      src.stop(t + clapDur)
+    })
+
+    // 3. Multi-Voice Detuned Stadium Crowd Choir (Formant-Filtered)
+    const detunes = [-14, -5, 0, 6, 15] // 5 slightly detuned voices = crowd unison!
+    syllables.forEach(({ start, dur, freq, f1, f2 }) => {
+      const t = now + start
+      const sylGain = ctx.createGain()
+      sylGain.gain.setValueAtTime(0.0005, t)
+      sylGain.gain.linearRampToValueAtTime(0.052, t + 0.04)
+      sylGain.gain.setValueAtTime(0.046, t + dur - 0.06)
+      sylGain.gain.exponentialRampToValueAtTime(0.0005, t + dur)
+
+      const formant1 = ctx.createBiquadFilter()
+      formant1.type = 'bandpass'
+      formant1.frequency.setValueAtTime(f1, t)
+      formant1.Q.setValueAtTime(4.5, t)
+
+      const formant2 = ctx.createBiquadFilter()
+      formant2.type = 'bandpass'
+      formant2.frequency.setValueAtTime(f2, t)
+      formant2.Q.setValueAtTime(5.0, t)
+
+      formant1.connect(sylGain)
+      formant2.connect(sylGain)
+      sylGain.connect(ctx.destination)
+
+      detunes.forEach((cents) => {
+        const osc = ctx.createOscillator()
+        osc.type = 'sawtooth'
+        osc.frequency.setValueAtTime(freq, t)
+        osc.detune.setValueAtTime(cents, t)
+        osc.connect(formant1)
+        osc.connect(formant2)
+        osc.start(t)
+        osc.stop(t + dur + 0.02)
+      })
+    })
+  } catch {
+    // Silently ignore if browser blocks audio
+  }
+}
+
+/**
+ * 10 Keepy-Uppies Easter Egg: Old Trafford "ROO-NEY! ROO-NEY!" Crowd Chant (~1.8s)
+ */
+export function playRooneyChant() {
+  // Two booming calls of "ROO-NEY! ROO-NEY!" (vowel formants: /u:/ -> /i:/)
+  playStadiumChant(
+    [
+      // "ROO-" (D3)
+      { start: 0.08, dur: 0.36, freq: 146.83, f1: 320, f2: 880 },
+      // "-NEY!" (C3)
+      { start: 0.46, dur: 0.34, freq: 130.81, f1: 300, f2: 2200 },
+      // "ROO-" (D3)
+      { start: 0.94, dur: 0.36, freq: 146.83, f1: 320, f2: 880 },
+      // "-NEY!" (C3)
+      { start: 1.32, dur: 0.42, freq: 130.81, f1: 300, f2: 2200 },
+    ],
+    1.85,
+    [0.08, 0.46, 0.94, 1.32],
+  )
+}
+
+/**
+ * 20 Keepy-Uppies Easter Egg: Stretford End "U-NI-TED! U-NI-TED!" Crowd Chant (~2.0s)
+ */
+export function playUnitedChant() {
+  // Classic 3-beat Old Trafford "U-NI-TED! U-NI-TED!" rising chant
+  playStadiumChant(
+    [
+      // "U-" (C3)
+      { start: 0.08, dur: 0.22, freq: 130.81, f1: 320, f2: 920 },
+      // "-NI-" (D3)
+      { start: 0.32, dur: 0.24, freq: 146.83, f1: 660, f2: 1700 },
+      // "-TED!" (E3)
+      { start: 0.58, dur: 0.34, freq: 164.81, f1: 530, f2: 1840 },
+      // "U-" (C3)
+      { start: 1.04, dur: 0.22, freq: 130.81, f1: 320, f2: 920 },
+      // "-NI-" (D3)
+      { start: 1.28, dur: 0.24, freq: 146.83, f1: 660, f2: 1700 },
+      // "-TED!" (E3)
+      { start: 1.54, dur: 0.4, freq: 164.81, f1: 530, f2: 1840 },
+    ],
+    2.05,
+    [0.08, 0.32, 0.58, 1.04, 1.28, 1.54],
+  )
+}
