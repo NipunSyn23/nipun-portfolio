@@ -1,9 +1,35 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { PODCASTS, SPANISH_STREAK } from '../data/portfolio'
 import { PixelCassette, PixelRhcpAsterisk, PixelFlame } from './PixelSprites'
 
+const HEAVY_ROTATION = [
+  {
+    id: 'rhcp-snow',
+    index: '01',
+    artist: 'RHCP',
+    song: 'SNOW (HEY OH)',
+    reason: 'Snow (Hey Oh) — My favourite guitar riff of all time.',
+  },
+  {
+    id: 'beatles-all-my-loving',
+    index: '02',
+    artist: 'THE BEATLES',
+    song: 'ALL MY LOVING',
+    reason: 'All My Loving — My favourite Beatles song.',
+  },
+  {
+    id: 'fifa-dreaming',
+    index: '03',
+    artist: 'SMALLPOOLS',
+    song: 'DREAMING',
+    reason: 'Dreaming (FIFA 14) — My favourite FIFA song of all time.',
+  },
+] as const
+
 export const CassetteRack: React.FC<{ liveStreak?: number | null }> = ({ liveStreak }) => {
   const streakLabel = liveStreak ? `${liveStreak.toLocaleString()}` : SPANISH_STREAK
+  const [activeTrackReason, setActiveTrackReason] = useState<string | null>(null)
+
   return (
     <section id="podcasts" className="py-10">
       {/* Header */}
@@ -81,65 +107,50 @@ export const CassetteRack: React.FC<{ liveStreak?: number | null }> = ({ liveStr
         })}
       </div>
 
-      {/* On Repeat Music Strip — RHCP, The Beatles, & FIFA Classic (Dreaming) */}
+      {/* On Repeat Music Strip — RHCP (Snow), The Beatles (All My Loving), & FIFA (Dreaming) */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="group flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-3 transition-colors hover:border-[var(--border-strong)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-              <PixelRhcpAsterisk className="mono-to-color h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
-            </div>
-            <div className="min-w-0">
-              <div className="font-pixel text-[11px] text-[var(--ink-primary)] truncate">
-                RHCP
+        {HEAVY_ROTATION.map((track) => (
+          <button
+            key={track.id}
+            type="button"
+            onMouseEnter={() => setActiveTrackReason(track.reason)}
+            onMouseLeave={() => setActiveTrackReason(null)}
+            onClick={() => setActiveTrackReason(track.reason)}
+            className="group flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-3 text-left transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
+            title={track.reason}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-pixel text-xs text-[var(--ink-primary)]">
+                {track.id === 'rhcp-snow' ? (
+                  <PixelRhcpAsterisk className="mono-to-color h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
+                ) : track.id === 'beatles-all-my-loving' ? (
+                  <span className="mono-to-color text-amber-400">63</span>
+                ) : (
+                  <span className="mono-to-color text-[10px] text-emerald-400">14</span>
+                )}
               </div>
-              <div className="font-mono-code text-[10px] text-[var(--ink-muted)] truncate">
-                SNOW (HEY OH)
-              </div>
-            </div>
-          </div>
-          <span className="shrink-0 whitespace-nowrap font-mono-code text-[9px] text-[var(--ink-muted)]">
-            01
-          </span>
-        </div>
-
-        <div className="group flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-3 transition-colors hover:border-[var(--border-strong)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-pixel text-xs text-[var(--ink-primary)]">
-              <span className="mono-to-color text-amber-400">69</span>
-            </div>
-            <div className="min-w-0">
-              <div className="font-pixel text-[11px] text-[var(--ink-primary)] truncate">
-                THE BEATLES
-              </div>
-              <div className="font-mono-code text-[10px] text-[var(--ink-muted)] truncate">
-                ABBEY ROAD
+              <div className="min-w-0">
+                <div className="font-pixel text-[11px] text-[var(--ink-primary)] truncate">
+                  {track.song}
+                </div>
+                <div className="font-mono-code text-[10px] text-[var(--ink-muted)] truncate">
+                  {track.artist}
+                </div>
               </div>
             </div>
-          </div>
-          <span className="shrink-0 whitespace-nowrap font-mono-code text-[9px] text-[var(--ink-muted)]">
-            02
-          </span>
-        </div>
-
-        <div className="group flex items-center justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-4 py-3 transition-colors hover:border-[var(--border-strong)]">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-pixel text-[10px] text-[var(--ink-primary)]">
-              <span className="mono-to-color text-emerald-400">14</span>
-            </div>
-            <div className="min-w-0">
-              <div className="font-pixel text-[11px] text-[var(--ink-primary)] truncate">
-                DREAMING
-              </div>
-              <div className="font-mono-code text-[10px] text-[var(--ink-muted)] truncate">
-                SMALLPOOLS · FIFA GOAT
-              </div>
-            </div>
-          </div>
-          <span className="shrink-0 whitespace-nowrap font-mono-code text-[9px] text-[var(--ink-muted)]">
-            03
-          </span>
-        </div>
+            <span className="shrink-0 whitespace-nowrap font-mono-code text-[9px] text-[var(--ink-muted)]">
+              {track.index}
+            </span>
+          </button>
+        ))}
       </div>
+
+      {/* Hover / Tap Story Readout for the 3 Heavy Rotation Tracks */}
+      <p className="mt-2 min-h-[16px] font-mono-code text-[10px] text-[var(--ink-muted)]">
+        {activeTrackReason
+          ? `↳ ${activeTrackReason}`
+          : '↳ Hover any song to see why it made the list'}
+      </p>
     </section>
   )
 }
