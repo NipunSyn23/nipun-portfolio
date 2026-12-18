@@ -1,0 +1,17 @@
+# Dependencies & build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel & tooling
+.vercel/
+.cache/
+
+# OS & editor
+.DS_Store
+*.log

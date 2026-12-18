@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Block accidental commit of .env files
+if git diff --cached --name-only | grep -E '(^|/)\.env(\.|$)' | grep -v '\.env\.example$'; then
+  echo "ERROR: Refusing to commit .env file."
+  exit 1
+fi
+
+echo "[pre-commit] Running TypeScript typecheck..."
+npm run typecheck

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+
+echo "[pre-push] Running full check (typecheck + test + build)..."
+npm run check
