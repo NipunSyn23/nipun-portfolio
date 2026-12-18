@@ -1003,184 +1003,221 @@ export const GameSprite: React.FC<{
 }
 
 /**
- * Architecturally Accurate Pixel-Art Tribute to St. Joseph's College (SEM), Nainital (Est. 1888)
- * Based on the iconic heritage facade:
- * - Grey stone chapel on the left with peaked gable, cross, and entrance porch
- * - Distinctive slate-blue main building with TWIN TALL PYRAMIDAL RED-ROOFED TOWERS,
- *   dark pointed dormers, slender spire finials, triple arched windows,
- *   central cross-topped gable + circular crest, red-railed upper balcony, and arched colonnade
- * - Tall dramatic vantage-point framing for an authentic slow-motion Assassin's Creed Leap of Faith!
+ * Pure 100% Block-Pixel Tribute to St. Joseph's College (SEM), Nainital (Est. 1888)
+ * Built strictly with stepped <rect> pixel blocks (zero smooth diagonal polygons)
+ * so it matches the Mathematical Bridge & Clash-style pixel aesthetic across the site!
+ * ViewBox: 160x92
  */
 export const PixelStJosephsLeap: React.FC<{ leaping: boolean; className?: string }> = ({
   leaping,
   className = '',
 }) => (
   <svg
-    viewBox="0 0 220 118"
+    viewBox="0 0 160 92"
     preserveAspectRatio="xMidYMid meet"
     className={`pixel-art w-full h-full ${className}`}
     aria-label="Pixel art of St. Joseph's College, Nainital with Assassin's Creed Leap of Faith"
   >
-    {/* === HIGH HIMALAYAN VANTAGE SKY === */}
-    <rect x="0" y="0" width="220" height="104" fill="#0B1324" />
-    <rect x="0" y="34" width="220" height="36" fill="#132038" />
-    <rect x="0" y="66" width="220" height="38" fill="#1B2B47" />
-    {/* Subtle stars & misty mountain air */}
-    <rect x="18" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
-    <rect x="52" y="14" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
-    <rect x="112" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
-    <rect x="186" y="12" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
-    <rect x="204" y="24" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
+    {/* === HIGH HIMALAYAN NIGHT SKY (stepped horizontal bands) === */}
+    <rect x="0" y="0" width="160" height="82" fill="#0B1324" />
+    <rect x="0" y="28" width="160" height="28" fill="#121E36" />
+    <rect x="0" y="54" width="160" height="28" fill="#192844" />
 
-    {/* Distant Nainital misty hill ridges */}
-    <polygon points="0,84 26,56 62,84" fill="#162338" />
-    <polygon points="154,88 194,50 220,70 220,88" fill="#162338" />
+    {/* Pixel Stars */}
+    <rect x="14" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
+    <rect x="38" y="12" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
+    <rect x="86" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
+    <rect x="138" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+    <rect x="150" y="20" width="1" height="1" fill="#FAFAFA" opacity="0.45" />
 
-    {/* === 1. LEFT GREY STONE CHAPEL (matches photo left wing) === */}
+    {/* Stepped Pixel Nainital Hills (strictly <rect> blocks, no polygons!) */}
+    <rect x="0" y="62" width="14" height="20" fill="#142034" />
+    <rect x="4" y="58" width="18" height="24" fill="#142034" />
+    <rect x="10" y="54" width="16" height="28" fill="#142034" />
+    <rect x="16" y="50" width="10" height="32" fill="#142034" />
+
+    <rect x="128" y="60" width="32" height="22" fill="#142034" />
+    <rect x="134" y="54" width="26" height="28" fill="#142034" />
+    <rect x="140" y="48" width="20" height="34" fill="#142034" />
+    <rect x="146" y="44" width="12" height="38" fill="#142034" />
+
+    {/* === 1. LEFT GREY STONE CHAPEL (Pure Stepped Pixel Gable) === */}
     {/* Red side roof behind chapel */}
-    <polygon points="0,68 18,62 18,74 0,74" fill="#8C3737" />
-    {/* Stone chapel gable & body */}
-    <polygon points="14,68 35,51 56,68" fill="#6E6A63" />
-    <rect x="14" y="68" width="42" height="38" fill="#66625B" />
-    <rect x="16" y="68" width="38" height="38" fill="#757068" />
-    {/* Chapel gable cross & side finials */}
-    <rect x="34" y="45" width="2" height="6" fill="#D6D3D1" />
-    <rect x="33" y="47" width="4" height="1" fill="#D6D3D1" />
-    <rect x="15" y="63" width="2" height="5" fill="#57534E" />
-    <rect x="53" y="63" width="2" height="5" fill="#57534E" />
-    {/* Chapel circular medallion & arched windows */}
-    <rect x="33" y="59" width="4" height="4" fill="#57534E" />
-    <rect x="21" y="75" width="5" height="9" fill="#3B2E26" />
-    <rect x="32" y="72" width="6" height="10" fill="#3B2E26" />
-    <rect x="44" y="75" width="5" height="9" fill="#3B2E26" />
-    {/* Warm candle glow in chapel windows */}
-    <rect x="22" y="77" width="3" height="5" fill="#D97706" opacity="0.55" />
-    <rect x="33" y="74" width="4" height="6" fill="#F59E0B" opacity="0.6" />
-    <rect x="45" y="77" width="3" height="5" fill="#D97706" opacity="0.55" />
-    {/* Tiny pitched red-roofed chapel entrance porch */}
-    <polygon points="28,94 35,88 42,94" fill="#9B3A3A" />
-    <rect x="29" y="94" width="12" height="12" fill="#44403C" />
-    <rect x="32" y="96" width="6" height="10" fill="#1C1917" />
+    <rect x="0" y="54" width="12" height="6" fill="#8C3737" />
+    <rect x="0" y="60" width="10" height="22" fill="#57534E" />
+    {/* Stepped grey stone gable */}
+    <rect x="21" y="44" width="6" height="2" fill="#757068" />
+    <rect x="19" y="46" width="10" height="2" fill="#757068" />
+    <rect x="16" y="48" width="16" height="2" fill="#757068" />
+    <rect x="13" y="50" width="22" height="2" fill="#757068" />
+    <rect x="10" y="52" width="28" height="30" fill="#68645D" />
+    <rect x="11" y="52" width="26" height="30" fill="#78736B" />
+    {/* Stone block texture pixels */}
+    <rect x="13" y="55" width="3" height="1" fill="#57534E" />
+    <rect x="29" y="58" width="4" height="1" fill="#57534E" />
+    <rect x="14" y="69" width="3" height="1" fill="#57534E" />
+    {/* Chapel cross at apex */}
+    <rect x="23" y="38" width="2" height="6" fill="#E4E4E7" />
+    <rect x="22" y="40" width="4" height="1" fill="#E4E4E7" />
+    {/* Chapel arched windows */}
+    <rect x="14" y="59" width="4" height="7" fill="#292524" />
+    <rect x="15" y="60" width="2" height="4" fill="#D97706" opacity="0.6" />
+    <rect x="22" y="57" width="4" height="8" fill="#292524" />
+    <rect x="23" y="58" width="2" height="5" fill="#F59E0B" opacity="0.65" />
+    <rect x="30" y="59" width="4" height="7" fill="#292524" />
+    <rect x="31" y="60" width="2" height="4" fill="#D97706" opacity="0.6" />
+    {/* Tiny stepped red entrance porch */}
+    <rect x="21" y="70" width="6" height="2" fill="#9B3A3A" />
+    <rect x="19" y="72" width="10" height="2" fill="#9B3A3A" />
+    <rect x="20" y="74" width="8" height="8" fill="#44403C" />
+    <rect x="22" y="76" width="4" height="6" fill="#1C1917" />
 
-    {/* === 2. MAIN SLATE-BLUE BUILDING + CENTRAL CROSS GABLE & COLONNADE === */}
+    {/* === 2. MAIN SLATE-BLUE FACADE + CENTRAL CROSS GABLE & COLONNADE === */}
     {/* Red sloped roof behind central block */}
-    <rect x="92" y="62" width="50" height="8" fill="#9B3A3A" />
-    {/* Central slate-blue facade */}
-    <rect x="92" y="68" width="50" height="38" fill="#476F8E" />
-    <rect x="94" y="68" width="46" height="38" fill="#527E9F" />
-    {/* Central peaked gable with circular school crest & cross */}
-    <polygon points="107,68 117,57 127,68" fill="#527E9F" />
-    <rect x="116" y="51" width="2" height="6" fill="#E4E4E7" />
-    <rect x="115" y="53" width="4" height="1" fill="#E4E4E7" />
-    {/* Circular SEM crest */}
-    <rect x="115" y="62" width="4" height="4" fill="#E4E4E7" />
-    <rect x="116" y="63" width="2" height="2" fill="#1E3A5F" />
+    <rect x="66" y="48" width="36" height="6" fill="#9B3A3A" />
+    <rect x="66" y="52" width="36" height="2" fill="#7D2D2D" />
+    {/* Central slate-blue wall */}
+    <rect x="66" y="54" width="36" height="28" fill="#476F8E" />
+    <rect x="67" y="54" width="34" height="28" fill="#5480A1" />
+    {/* Central stepped gable + circular crest + cross */}
+    <rect x="82" y="46" width="4" height="2" fill="#5480A1" />
+    <rect x="80" y="48" width="8" height="2" fill="#5480A1" />
+    <rect x="78" y="50" width="12" height="4" fill="#5480A1" />
+    <rect x="83" y="40" width="2" height="6" fill="#FAFAFA" />
+    <rect x="82" y="42" width="4" height="1" fill="#FAFAFA" />
+    <rect x="83" y="50" width="2" height="2" fill="#FAFAFA" />
     {/* Upper floor arched windows */}
-    {[98, 105, 113, 121, 129, 136].map((x) => (
+    {[70, 76, 82, 88, 94].map((x) => (
       <g key={x}>
-        <rect x={x} y="74" width="3" height="7" fill="#293C4D" />
-        <rect x={x + 1} y="75" width="1" height="5" fill="#F59E0B" opacity="0.55" />
+        <rect x={x} y="57" width="3" height="6" fill="#1E2F3D" />
+        <rect x={x + 1} y="58" width="1" height="4" fill="#F59E0B" opacity="0.6" />
       </g>
     ))}
-    {/* Iconic Red-Railed Upper Balcony */}
-    <rect x="92" y="83" width="50" height="3" fill="#8C3737" />
-    <rect x="92" y="86" width="50" height="2" fill="#3B5E7A" />
-    {/* Grand Ground-Floor Arched Colonnade (4 dark arches) */}
-    {[96, 107, 118, 129].map((x) => (
+    {/* Red-railed upper balcony */}
+    <rect x="66" y="65" width="36" height="3" fill="#8C3737" />
+    <rect x="66" y="68" width="36" height="1" fill="#365770" />
+    {/* 4 Dark Arched Colonnade Openings */}
+    {[69, 77, 85, 93].map((x) => (
       <g key={x}>
-        <rect x={x} y="91" width="7" height="15" fill="#16222E" />
-        <rect x={x + 1} y="89" width="5" height="2" fill="#16222E" />
-      </g>
-    ))}
-
-    {/* === 3. LEFT TALL PYRAMIDAL TOWER (Slate-Blue + Steep Red Roof + Dormer) === */}
-    {/* Tall tower shaft */}
-    <rect x="62" y="52" width="32" height="54" fill="#476F8E" />
-    <rect x="64" y="52" width="28" height="54" fill="#5582A3" />
-    {/* Dark stone eaves under the roof */}
-    <rect x="60" y="50" width="36" height="3" fill="#3B2B2B" />
-    {/* Steep Red Pyramidal Roof */}
-    <polygon points="58,50 78,19 98,50" fill="#9B3A3A" />
-    <polygon points="78,19 86,50 98,50" fill="#7D2D2D" />
-    {/* Slender spire rod */}
-    <rect x="77" y="13" width="2" height="6" fill="#D4D4D8" />
-    {/* Dark pointed dormer window on roof */}
-    <polygon points="74,40 78,31 82,40" fill="#291D1D" />
-    {/* Triple Arched Windows (Upper & Middle Floors) */}
-    {[67, 75, 83].map((x) => (
-      <g key={x}>
-        <rect x={x} y="57" width="4" height="7" fill="#233747" />
-        <rect x={x + 1} y="58" width="2" height="5" fill="#F59E0B" opacity="0.45" />
-        <rect x={x} y="71" width="4" height="9" fill="#233747" />
-        <rect x={x + 1} y="72" width="2" height="6" fill="#F59E0B" opacity="0.65" />
-        <rect x={x} y="89" width="4" height="11" fill="#16222E" />
+        <rect x={x + 1} y="71" width="4" height="2" fill="#16222E" />
+        <rect x={x} y="73" width="6" height="9" fill="#16222E" />
       </g>
     ))}
 
-    {/* === 4. RIGHT TALL PYRAMIDAL VANTAGE TOWER (Tallest Point for Leap of Faith!) === */}
-    {/* Tall tower shaft */}
-    <rect x="140" y="48" width="32" height="58" fill="#476F8E" />
-    <rect x="142" y="48" width="28" height="58" fill="#5582A3" />
-    {/* Dark eaves */}
-    <rect x="138" y="46" width="36" height="3" fill="#3B2B2B" />
-    {/* Soaring Steep Red Pyramidal Roof */}
-    <polygon points="136,46 156,12 176,46" fill="#9B3A3A" />
-    <polygon points="156,12 164,46 176,46" fill="#7D2D2D" />
-    {/* Tall Vantage-Point Spire Finial */}
-    <rect x="155" y="6" width="2" height="7" fill="#FAFAFA" />
-    {/* Dark pointed dormer window on roof */}
-    <polygon points="152,36 156,27 160,36" fill="#291D1D" />
+    {/* === 3. LEFT TALL PYRAMIDAL TOWER (Pure Stepped Pixel Pyramid Roof!) === */}
+    {/* Tall slate-blue tower shaft */}
+    <rect x="44" y="40" width="24" height="42" fill="#476F8E" />
+    <rect x="45" y="40" width="22" height="42" fill="#5683A4" />
+    {/* Dark stone eaves */}
+    <rect x="42" y="38" width="28" height="2" fill="#3B2525" />
+    {/* Stepped Pixel Red Pyramidal Roof (rows of 2px height narrowing cleanly!) */}
+    <rect x="42" y="36" width="28" height="2" fill="#9B3A3A" />
+    <rect x="44" y="34" width="24" height="2" fill="#9B3A3A" />
+    <rect x="46" y="32" width="20" height="2" fill="#9B3A3A" />
+    <rect x="48" y="30" width="16" height="2" fill="#9B3A3A" />
+    <rect x="50" y="28" width="12" height="2" fill="#9B3A3A" />
+    <rect x="52" y="26" width="8" height="2" fill="#9B3A3A" />
+    <rect x="54" y="23" width="4" height="3" fill="#9B3A3A" />
+    <rect x="55" y="21" width="2" height="2" fill="#9B3A3A" />
+    {/* Right-side pixel roof shading */}
+    <rect x="58" y="36" width="12" height="2" fill="#7C2D2D" />
+    <rect x="58" y="34" width="10" height="2" fill="#7C2D2D" />
+    <rect x="58" y="32" width="8" height="2" fill="#7C2D2D" />
+    <rect x="58" y="30" width="6" height="2" fill="#7C2D2D" />
+    <rect x="58" y="28" width="4" height="2" fill="#7C2D2D" />
+    {/* Dark pixel dormer window on roof */}
+    <rect x="54" y="30" width="4" height="5" fill="#291A1A" />
+    <rect x="55" y="28" width="2" height="2" fill="#291A1A" />
+    {/* Slender pixel spire rod */}
+    <rect x="55" y="16" width="2" height="5" fill="#D4D4D8" />
     {/* Triple Arched Windows */}
-    {[145, 153, 161].map((x) => (
+    {[48, 54, 60].map((x) => (
       <g key={x}>
-        <rect x={x} y="54" width="4" height="7" fill="#233747" />
-        <rect x={x + 1} y="55" width="2" height="5" fill="#F59E0B" opacity="0.5" />
-        <rect x={x} y="69" width="4" height="9" fill="#233747" />
-        <rect x={x + 1} y="70" width="2" height="6" fill="#F59E0B" opacity="0.7" />
-        <rect x={x} y="88" width="4" height="12" fill="#16222E" />
+        <rect x={x} y="44" width="3" height="6" fill="#1E2F3D" />
+        <rect x={x + 1} y="45" width="1" height="4" fill="#F59E0B" opacity="0.5" />
+        <rect x={x} y="55" width="3" height="7" fill="#1E2F3D" />
+        <rect x={x + 1} y="56" width="1" height="5" fill="#F59E0B" opacity="0.7" />
+        <rect x={x} y="69" width="3" height="9" fill="#16222E" />
+      </g>
+    ))}
+
+    {/* === 4. RIGHT SOARING VANTAGE TOWER (Tallest Stepped Pixel Spire!) === */}
+    {/* Tall slate-blue tower shaft */}
+    <rect x="100" y="36" width="24" height="46" fill="#476F8E" />
+    <rect x="101" y="36" width="22" height="46" fill="#5683A4" />
+    {/* Dark stone eaves */}
+    <rect x="98" y="34" width="28" height="2" fill="#3B2525" />
+    {/* Stepped Pixel Red Pyramidal Roof (soaring tall!) */}
+    <rect x="98" y="32" width="28" height="2" fill="#9B3A3A" />
+    <rect x="100" y="30" width="24" height="2" fill="#9B3A3A" />
+    <rect x="102" y="28" width="20" height="2" fill="#9B3A3A" />
+    <rect x="104" y="26" width="16" height="2" fill="#9B3A3A" />
+    <rect x="106" y="24" width="12" height="2" fill="#9B3A3A" />
+    <rect x="108" y="21" width="8" height="3" fill="#9B3A3A" />
+    <rect x="110" y="18" width="4" height="3" fill="#9B3A3A" />
+    <rect x="111" y="16" width="2" height="2" fill="#9B3A3A" />
+    {/* Pixel roof shading */}
+    <rect x="114" y="32" width="12" height="2" fill="#7C2D2D" />
+    <rect x="114" y="30" width="10" height="2" fill="#7C2D2D" />
+    <rect x="114" y="28" width="8" height="2" fill="#7C2D2D" />
+    <rect x="114" y="26" width="6" height="2" fill="#7C2D2D" />
+    <rect x="114" y="24" width="4" height="2" fill="#7C2D2D" />
+    {/* Dark pixel dormer window */}
+    <rect x="110" y="26" width="4" height="5" fill="#291A1A" />
+    <rect x="111" y="24" width="2" height="2" fill="#291A1A" />
+    {/* Tall vantage-point finial */}
+    <rect x="111" y="11" width="2" height="5" fill="#FAFAFA" />
+    {/* Triple Arched Windows */}
+    {[104, 110, 116].map((x) => (
+      <g key={x}>
+        <rect x={x} y="41" width="3" height="6" fill="#1E2F3D" />
+        <rect x={x + 1} y="42" width="1" height="4" fill="#F59E0B" opacity="0.55" />
+        <rect x={x} y="53" width="3" height="7" fill="#1E2F3D" />
+        <rect x={x + 1} y="54" width="1" height="5" fill="#F59E0B" opacity="0.7" />
+        <rect x={x} y="68" width="3" height="10" fill="#16222E" />
       </g>
     ))}
 
     {/* Far-right wing hint */}
-    <rect x="172" y="66" width="20" height="40" fill="#3F6582" />
-    <polygon points="172,66 196,60 196,66" fill="#8C3737" />
+    <rect x="124" y="54" width="12" height="28" fill="#3F6582" />
+    <rect x="124" y="50" width="14" height="4" fill="#8C3737" />
 
-    {/* === 5. TERRACE HEDGES, TREES & COURTYARD === */}
-    <rect x="0" y="106" width="220" height="12" fill="#18181B" />
-    <rect x="0" y="105" width="220" height="2" fill="#27272A" />
-    {/* Lush green terrace foliage (just like the real photo) */}
-    <rect x="6" y="100" width="22" height="6" fill="#166534" />
-    <rect x="34" y="99" width="18" height="7" fill="#15803D" />
-    <rect x="86" y="97" width="16" height="9" fill="#14532D" />
-    <rect x="110" y="96" width="24" height="10" fill="#166534" />
-    <rect x="114" y="92" width="14" height="5" fill="#15803D" />
+    {/* === 5. TERRACE HEDGES & COURTYARD === */}
+    <rect x="0" y="82" width="160" height="10" fill="#18181B" />
+    <rect x="0" y="81" width="160" height="1" fill="#27272A" />
+    {/* Blocky pixel foliage along the terrace */}
+    <rect x="4" y="77" width="14" height="5" fill="#166534" />
+    <rect x="26" y="76" width="14" height="6" fill="#15803D" />
+    <rect x="64" y="75" width="12" height="7" fill="#14532D" />
+    <rect x="82" y="74" width="16" height="8" fill="#166534" />
+    <rect x="86" y="71" width="8" height="3" fill="#15803D" />
 
-    {/* === 6. GOLDEN HAY CART AT THE BASE OF THE VANTAGE TOWER (x=180..202, y=97..106) === */}
-    <rect x="180" y="100" width="22" height="6" fill="#78350F" />
-    <rect x="181" y="96" width="20" height="5" fill="#EAB308" />
-    <rect x="183" y="94" width="16" height="3" fill="#FACC15" />
-    <rect x="186" y="93" width="10" height="2" fill="#FEF08A" />
-    {/* Cart wheels */}
-    <rect x="182" y="105" width="4" height="4" fill="#09090B" />
-    <rect x="196" y="105" width="4" height="4" fill="#09090B" />
+    {/* === 6. GOLDEN PIXEL HAY CART AT BASE OF RIGHT TOWER (x=131..149, y=73..82) === */}
+    <rect x="131" y="77" width="18" height="5" fill="#78350F" />
+    <rect x="132" y="74" width="16" height="4" fill="#EAB308" />
+    <rect x="134" y="72" width="12" height="2" fill="#FACC15" />
+    <rect x="136" y="71" width="8" height="1" fill="#FEF08A" />
+    {/* Pixel cart wheels */}
+    <rect x="133" y="81" width="3" height="3" fill="#09090B" />
+    <rect x="144" y="81" width="3" height="3" fill="#09090B" />
 
-    {/* Dramatic Straw Explosion on Landing */}
+    {/* Pixel Straw Burst on Landing */}
     {leaping && (
       <g className="animate-hay-burst" style={{ opacity: 0 }}>
-        <rect x="181" y="90" width="2" height="2" fill="#FEF08A" />
-        <rect x="186" y="86" width="2" height="3" fill="#FACC15" />
-        <rect x="191" y="88" width="2" height="2" fill="#FDE047" />
-        <rect x="196" y="85" width="2" height="3" fill="#FACC15" />
-        <rect x="200" y="90" width="2" height="2" fill="#EAB308" />
+        <rect x="132" y="68" width="2" height="2" fill="#FEF08A" />
+        <rect x="137" y="65" width="2" height="2" fill="#FACC15" />
+        <rect x="141" y="67" width="2" height="2" fill="#FDE047" />
+        <rect x="146" y="65" width="2" height="2" fill="#FACC15" />
       </g>
     )}
 
-    {/* Subtle Animus Synchronization Ring at the Spire */}
+    {/* Subtle Animus Synchronization Ring */}
     {leaping && (
-      <circle
-        cx="156"
-        cy="12"
-        r="5"
+      <rect
+        x="108"
+        y="9"
+        width="8"
+        height="8"
         fill="none"
         stroke="#FAFAFA"
         strokeWidth="0.8"
@@ -1189,27 +1226,302 @@ export const PixelStJosephsLeap: React.FC<{ leaping: boolean; className?: string
       />
     )}
 
-    {/* Soaring Pixel Eagle Sweeping Across the High Sky */}
+    {/* Soaring Pixel Eagle */}
     {leaping && (
       <g className="animate-eagle-soar">
-        <rect x="20" y="18" width="6" height="1" fill="#FAFAFA" />
-        <rect x="17" y="17" width="3" height="1" fill="#E4E4E7" />
-        <rect x="26" y="17" width="3" height="1" fill="#E4E4E7" />
-        <rect x="22" y="19" width="2" height="1" fill="#D4D4D8" />
+        <rect x="12" y="14" width="5" height="1" fill="#FAFAFA" />
+        <rect x="10" y="13" width="2" height="1" fill="#E4E4E7" />
+        <rect x="17" y="13" width="2" height="1" fill="#E4E4E7" />
+        <rect x="14" y="15" width="2" height="1" fill="#D4D4D8" />
       </g>
     )}
 
-    {/* === 7. HOODED PIXEL ASSASSIN PERCHED ON THE HIGHEST SPIRE (x=156, y=10) === */}
+    {/* === 7. HOODED PIXEL ASSASSIN PERCHED ON THE RIGHT SPIRE (x=112, y=10) === */}
     <g className={leaping ? 'animate-leap-dive' : ''}>
-      {/* Pointed white Assassin's hood */}
-      <rect x="157" y="7" width="3" height="3" fill="#FAFAFA" />
-      {/* Outstretched arms / dramatic cape silhouette */}
-      <rect x="154" y="10" width="9" height="2" fill="#E4E4E7" />
+      {/* White pointed hood */}
+      <rect x="112" y="7" width="3" height="3" fill="#FAFAFA" />
+      {/* Outstretched arms / cape */}
+      <rect x="110" y="10" width="7" height="2" fill="#E4E4E7" />
       {/* Torso + crimson sash */}
-      <rect x="157" y="10" width="3" height="4" fill="#FAFAFA" />
-      <rect x="157" y="12" width="3" height="1" fill="#DC2626" />
-      {/* Dark boots */}
-      <rect x="157" y="14" width="3" height="2" fill="#09090B" />
+      <rect x="112" y="10" width="3" height="4" fill="#FAFAFA" />
+      <rect x="112" y="12" width="3" height="1" fill="#DC2626" />
+      {/* Boots */}
+      <rect x="112" y="14" width="3" height="2" fill="#09090B" />
     </g>
+  </svg>
+)
+
+/**
+ * Bigger GTA: San Andreas Coded Pixel Spray-Paint Can (24x28)
+ */
+export const PixelSprayCanMini: React.FC<{ className?: string; spraying?: boolean }> = ({
+  className = '',
+  spraying = false,
+}) => (
+  <svg
+    viewBox="0 0 24 28"
+    className={`pixel-art overflow-visible ${className}`}
+    aria-label="GTA San Andreas Grove Street spray paint can"
+  >
+    {/* Neon Green Aerosol Mist Cone (stronger when actively spraying!) */}
+    <g opacity={spraying ? 1 : 0.65}>
+      <rect x="0" y="3" width="2" height="2" fill="#4ADE80" />
+      <rect x="3" y="2" width="2" height="2" fill="#22C55E" />
+      <rect x="2" y="6" width="2" height="2" fill="#86EFAC" />
+      <rect x="5" y="4" width="2" height="2" fill="#22C55E" />
+      {spraying && (
+        <>
+          <rect x="-3" y="1" width="2" height="2" fill="#4ADE80" />
+          <rect x="-2" y="5" width="2" height="2" fill="#22C55E" />
+          <rect x="-4" y="8" width="2" height="2" fill="#86EFAC" />
+        </>
+      )}
+    </g>
+
+    {/* Nozzle cap */}
+    <rect x="10" y="2" width="6" height="4" fill="#09090B" />
+    <rect x="11" y="3" width="4" height="3" fill="#FAFAFA" />
+    <rect x="10" y="4" width="2" height="1" fill="#22C55E" />
+
+    {/* Metallic dome shoulder */}
+    <rect x="8" y="6" width="10" height="3" fill="#09090B" />
+    <rect x="9" y="7" width="8" height="2" fill="#D4D4D8" />
+    <rect x="10" y="7" width="2" height="2" fill="#FAFAFA" />
+
+    {/* Chunky Can Body (Grove Street Green + Crisp Black Outline) */}
+    <rect x="6" y="9" width="14" height="18" fill="#09090B" />
+    <rect x="7" y="10" width="12" height="16" fill="#16A34A" />
+    <rect x="8" y="10" width="3" height="16" fill="#22C55E" />
+    <rect x="16" y="10" width="3" height="16" fill="#15803D" />
+
+    {/* Bold GTA "GS" Stencil Label Band */}
+    <rect x="7" y="14" width="12" height="7" fill="#09090B" />
+    <rect x="8" y="15" width="10" height="5" fill="#FAFAFA" />
+    <rect x="9" y="16" width="3" height="3" fill="#15803D" />
+    <rect x="10" y="17" width="2" height="1" fill="#FAFAFA" />
+    <rect x="13" y="16" width="4" height="1" fill="#15803D" />
+    <rect x="13" y="17" width="4" height="1" fill="#15803D" />
+    <rect x="13" y="18" width="4" height="1" fill="#15803D" />
+
+    {/* Bottom chrome rim */}
+    <rect x="7" y="25" width="12" height="1" fill="#A1A1AA" />
+  </svg>
+)
+
+/**
+ * Rival Purple "BALLAS" Pixel Graffiti Tag (68x42 — exact same grid as PixelGroveGraffiti!)
+ * Clearly visible before spraying, and peeks through underneath the green GROVE ST. 4-LIFE tag after spraying!
+ */
+export const PixelBallasTag: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 68 42"
+    className={`pixel-art w-full h-auto ${className}`}
+    aria-label="Rival purple Ballas pixel graffiti tag"
+  >
+    {/* Subtle dark pixel brick wall background */}
+    <rect x="0" y="0" width="68" height="42" fill="#0B0A0D" />
+    <rect x="2" y="9" width="16" height="1" fill="#1C1621" />
+    <rect x="24" y="9" width="18" height="1" fill="#1C1621" />
+    <rect x="48" y="9" width="16" height="1" fill="#1C1621" />
+    <rect x="8" y="21" width="18" height="1" fill="#1C1621" />
+    <rect x="32" y="21" width="22" height="1" fill="#1C1621" />
+    <rect x="4" y="33" width="20" height="1" fill="#1C1621" />
+    <rect x="30" y="33" width="18" height="1" fill="#1C1621" />
+
+    {/* Bold Magenta-Purple "BALLAS" Graffiti Filling the Wall (Row 1 + Row 2) */}
+    <g fill="#A21CAF">
+      {/* B */}
+      <rect x="4" y="4" width="3" height="15" />
+      <rect x="7" y="4" width="6" height="3" />
+      <rect x="11" y="7" width="3" height="3" />
+      <rect x="7" y="10" width="6" height="3" />
+      <rect x="12" y="13" width="3" height="4" />
+      <rect x="7" y="16" width="7" height="3" />
+
+      {/* A */}
+      <rect x="17" y="7" width="3" height="12" />
+      <rect x="25" y="7" width="3" height="12" />
+      <rect x="19" y="4" width="7" height="3" />
+      <rect x="19" y="11" width="7" height="3" />
+
+      {/* L */}
+      <rect x="31" y="4" width="3" height="15" />
+      <rect x="34" y="16" width="6" height="3" />
+
+      {/* L */}
+      <rect x="42" y="4" width="3" height="15" />
+      <rect x="45" y="16" width="6" height="3" />
+
+      {/* A / S (bottom row bold purple turf strokes!) */}
+      <rect x="53" y="5" width="3" height="14" />
+      <rect x="56" y="4" width="6" height="3" />
+      <rect x="61" y="7" width="3" height="12" />
+      <rect x="55" y="11" width="7" height="3" />
+    </g>
+
+    {/* Lower Row: Bold Purple "KILO / BALLAS" Street Strokes (peeks beneath 4-LIFE!) */}
+    <g fill="#86198F">
+      {/* Stylized S + crown bars + drips */}
+      <rect x="8" y="23" width="12" height="3" />
+      <rect x="6" y="26" width="3" height="4" />
+      <rect x="8" y="29" width="11" height="3" />
+      <rect x="17" y="32" width="3" height="4" />
+      <rect x="6" y="35" width="13" height="3" />
+
+      {/* Bold purple diagonal graffiti bars across center-right */}
+      <rect x="24" y="23" width="3" height="15" />
+      <rect x="27" y="29" width="8" height="3" />
+      <rect x="34" y="23" width="3" height="15" />
+
+      <rect x="41" y="23" width="10" height="3" />
+      <rect x="41" y="26" width="3" height="12" />
+      <rect x="49" y="26" width="3" height="12" />
+      <rect x="43" y="35" width="7" height="3" />
+
+      <rect x="55" y="23" width="8" height="3" />
+      <rect x="55" y="26" width="3" height="4" />
+      <rect x="55" y="29" width="8" height="3" />
+      <rect x="60" y="32" width="3" height="6" />
+      <rect x="54" y="35" width="8" height="3" />
+    </g>
+
+    {/* Purple highlights & paint drips */}
+    <g fill="#D946EF" opacity="0.65">
+      <rect x="6" y="4" width="5" height="1" />
+      <rect x="19" y="4" width="5" height="1" />
+      <rect x="31" y="4" width="2" height="4" />
+      <rect x="56" y="4" width="5" height="1" />
+      <rect x="13" y="19" width="1" height="3" />
+      <rect x="58" y="38" width="1" height="3" />
+    </g>
+  </svg>
+)
+
+/**
+ * Chunky, True-Pixel GTA: San Andreas "GROVE -ST- 4-LIFE" Graffiti Tag!
+ * Transparent background so it layers directly OVER the purple PixelBallasTag!
+ */
+export const PixelGroveGraffiti: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 68 42"
+    className={`pixel-art w-full h-auto ${className}`}
+    aria-label="GROVE ST 4-LIFE chunky pixel graffiti tag"
+  >
+    {/* Thick dark outline behind neon green letters so they pop cleanly over purple Ballas tag */}
+    <g transform="translate(1, 1)" fill="#052E16">
+      <rect x="4" y="3" width="10" height="11" />
+      <rect x="16" y="3" width="10" height="11" />
+      <rect x="28" y="3" width="11" height="11" />
+      <rect x="41" y="3" width="10" height="11" />
+      <rect x="53" y="3" width="10" height="11" />
+      <rect x="18" y="17" width="32" height="7" />
+      <rect x="7" y="27" width="54" height="10" />
+    </g>
+
+    {/* === ROW 1: CHUNKY "G R O V E" (with iconic X inside O) === */}
+    <g fill="#39FF14">
+      {/* G + paint drip */}
+      <rect x="5" y="3" width="8" height="2" />
+      <rect x="4" y="5" width="2" height="7" />
+      <rect x="5" y="12" width="8" height="2" />
+      <rect x="11" y="8" width="2" height="4" />
+      <rect x="9" y="8" width="4" height="2" />
+      <rect x="11" y="14" width="2" height="2" fill="#22C55E" />
+      <rect x="12" y="16" width="1" height="2" fill="#16A34A" />
+
+      {/* R (angled graffiti leg) */}
+      <rect x="16" y="3" width="2" height="11" />
+      <rect x="18" y="3" width="6" height="2" />
+      <rect x="23" y="5" width="2" height="3" />
+      <rect x="18" y="8" width="5" height="2" />
+      <rect x="21" y="10" width="2" height="2" />
+      <rect x="23" y="12" width="2" height="2" />
+
+      {/* O with chunky X inside! */}
+      <rect x="29" y="3" width="8" height="2" />
+      <rect x="28" y="5" width="2" height="7" />
+      <rect x="36" y="5" width="2" height="7" />
+      <rect x="29" y="12" width="8" height="2" />
+      <rect x="31" y="6" width="1" height="1" />
+      <rect x="34" y="6" width="1" height="1" />
+      <rect x="32" y="7" width="2" height="2" />
+      <rect x="31" y="9" width="1" height="1" />
+      <rect x="34" y="9" width="1" height="1" />
+
+      {/* V */}
+      <rect x="41" y="3" width="2" height="5" />
+      <rect x="48" y="3" width="2" height="5" />
+      <rect x="42" y="8" width="2" height="3" />
+      <rect x="47" y="8" width="2" height="3" />
+      <rect x="44" y="11" width="3" height="3" />
+
+      {/* E */}
+      <rect x="53" y="3" width="2" height="11" />
+      <rect x="55" y="3" width="7" height="2" />
+      <rect x="55" y="8" width="6" height="2" />
+      <rect x="55" y="12" width="8" height="2" />
+    </g>
+
+    {/* Bright top-edge spray highlights on Row 1 */}
+    <g fill="#BBF7D0" opacity="0.85">
+      <rect x="6" y="3" width="5" height="1" />
+      <rect x="18" y="3" width="4" height="1" />
+      <rect x="30" y="3" width="5" height="1" />
+      <rect x="55" y="3" width="5" height="1" />
+    </g>
+
+    {/* === ROW 2: "- S T -" === */}
+    <g fill="#39FF14">
+      <rect x="17" y="20" width="7" height="2" />
+      {/* S */}
+      <rect x="27" y="17" width="7" height="2" />
+      <rect x="26" y="19" width="2" height="1" />
+      <rect x="27" y="20" width="6" height="1" />
+      <rect x="32" y="21" width="2" height="1" />
+      <rect x="26" y="22" width="7" height="2" />
+      {/* T */}
+      <rect x="37" y="17" width="8" height="2" />
+      <rect x="40" y="19" width="2" height="5" />
+      <rect x="47" y="20" width="7" height="2" />
+    </g>
+
+    {/* === ROW 3: CHUNKY "4 - L I F E" + LONG DRIPS === */}
+    <g fill="#39FF14">
+      {/* 4 + classic drip tail */}
+      <rect x="8" y="27" width="2" height="5" />
+      <rect x="8" y="31" width="8" height="2" />
+      <rect x="13" y="27" width="2" height="10" />
+      <rect x="14" y="37" width="1" height="3" fill="#22C55E" />
+
+      {/* dash */}
+      <rect x="18" y="31" width="4" height="2" />
+
+      {/* L */}
+      <rect x="24" y="27" width="2" height="10" />
+      <rect x="26" y="35" width="6" height="2" />
+
+      {/* I */}
+      <rect x="35" y="27" width="2" height="10" />
+
+      {/* F */}
+      <rect x="40" y="27" width="2" height="10" />
+      <rect x="42" y="27" width="7" height="2" />
+      <rect x="42" y="31" width="5" height="2" />
+
+      {/* E + drip */}
+      <rect x="52" y="27" width="2" height="10" />
+      <rect x="54" y="27" width="7" height="2" />
+      <rect x="54" y="31" width="6" height="2" />
+      <rect x="54" y="35" width="8" height="2" />
+      <rect x="60" y="37" width="1" height="3" fill="#22C55E" />
+    </g>
+
+    {/* Chunky neon-green overspray pixel splatters */}
+    <rect x="2" y="6" width="1" height="1" fill="#4ADE80" />
+    <rect x="64" y="11" width="1" height="1" fill="#4ADE80" />
+    <rect x="12" y="21" width="1" height="1" fill="#22C55E" />
+    <rect x="58" y="22" width="1" height="1" fill="#22C55E" />
+    <rect x="4" y="35" width="1" height="1" fill="#4ADE80" />
+    <rect x="64" y="34" width="1" height="1" fill="#4ADE80" />
   </svg>
 )

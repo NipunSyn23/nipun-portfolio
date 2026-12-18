@@ -4,11 +4,15 @@ import { PROFILE } from '../data/portfolio'
 import {
   MathematicalBridgeBackdrop,
   PixelHeroAvatar,
+  PixelSprayCanMini,
+  PixelBallasTag,
+  PixelGroveGraffiti,
   BadgeBuilder,
   BadgeRowing,
   BadgeFootball,
   BadgeTennis,
 } from './PixelSprites'
+import { playSprayHiss } from '../utils/stratAudio'
 
 const BADGES = [
   {
@@ -80,7 +84,19 @@ function getOldTraffordStory(now: Date): string {
 export const HeroBanner: React.FC = () => {
   const [activeHint, setActiveHint] = useState<string | null>(null)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
+  const [groveState, setGroveState] = useState<'idle' | 'spraying' | 'done'>('idle')
   const [heroKicks, setHeroKicks] = useState(0)
+
+  const handleSprayGrove = () => {
+    if (groveState === 'spraying') return
+    playSprayHiss()
+    setGroveState('spraying')
+    setActiveTileStory('Spraying over rival turf...')
+    setTimeout(() => {
+      setGroveState('done')
+      setActiveTileStory('TAG SPRAYED · 1 OF 100 — GROVE ST. 4-LIFE · RESPECT +')
+    }, 1120)
+  }
   const [ballState, setBallState] = useState({ y: 0, rot: 0, footLift: 0 })
   const [now, setNow] = useState<Date>(() => new Date())
 
@@ -209,13 +225,13 @@ export const HeroBanner: React.FC = () => {
   const oldTraffordStory = getOldTraffordStory(now)
 
   return (
-    <section id="top" className="pt-14 sm:pt-20 pb-10">
+    <section id="top" className="pt-20 sm:pt-24 pb-10">
       {/* Clash-Royale-Inspired Break-the-Frame Banner */}
       <div className="relative">
         {/* Main Banner Ribbon Container */}
         <div className="group relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-visible shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
           {/* Mathematical Bridge Pixel Backdrop */}
-          <div className="relative h-44 sm:h-56 w-full overflow-hidden rounded-xl">
+          <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-xl">
             <MathematicalBridgeBackdrop className="mono-to-color" />
             <div className="dither-overlay absolute inset-0 pointer-events-none" />
             {/* Subtle editorial vignette for crisp legibility */}
@@ -235,8 +251,8 @@ export const HeroBanner: React.FC = () => {
             </div>
           </div>
 
-          {/* Break-the-Frame Pixel Footballer popping above the top border — click for keepy-ups! */}
-          <div className="pointer-events-none absolute -top-12 sm:-top-16 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-8 z-20">
+          {/* Break-the-Frame Pixel Footballer popping cleanly above the top border with room for keepy-ups */}
+          <div className="pointer-events-none absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-10 z-20">
             <button
               type="button"
               onClick={handleHeroKick}
@@ -267,7 +283,7 @@ export const HeroBanner: React.FC = () => {
                 ballOffsetY={ballState.y}
                 ballRotation={ballState.rot}
                 footLift={ballState.footLift}
-                className="mono-to-color w-32 h-36 sm:w-44 sm:h-48 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
+                className="mono-to-color w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
               />
             </button>
           </div>
@@ -340,9 +356,83 @@ export const HeroBanner: React.FC = () => {
           </div>
         </div>
 
-        {/* Personal Hardware Strip: Cambridge Clock, Nainital Clock, 23, & 27.12 Old Trafford */}
-        <div className="flex shrink-0 flex-col items-start sm:items-end gap-2">
-          <div className="flex flex-wrap items-center gap-2.5">
+        {/* Personal Hardware Strip: Centered GTA Grove Street Spray Wall + Clocks, 23, & 27.12 */}
+        <div className="flex shrink-0 flex-col items-center gap-2.5">
+          {/* GTA: San Andreas "Tagging Up Turf" Centered Spray Wall directly above the numbers */}
+          <button
+            type="button"
+            onClick={handleSprayGrove}
+            onMouseEnter={() =>
+              setActiveTileStory(
+                groveState === 'done'
+                  ? 'TAG SPRAYED · 1 OF 100 — GROVE ST. 4-LIFE · RESPECT +'
+                  : 'GTA: San Andreas — Click to spray Grove St. over the Ballas tag!',
+              )
+            }
+            onMouseLeave={() => setActiveTileStory(null)}
+            className={`group/tag relative flex w-full max-w-[272px] flex-col items-center justify-center overflow-hidden rounded-lg border p-2.5 transition-all duration-200 cursor-pointer focus:outline-none ${
+              groveState === 'done'
+                ? 'border-[#39FF14]/60 bg-[#0B0A0D] shadow-[0_0_20px_rgba(57,255,20,0.14)]'
+                : 'border-purple-500/40 bg-[#0B0A0D] hover:border-[#39FF14]/70'
+            }`}
+            title="GTA: San Andreas — Click to spray Grove St. 4-Life over the Ballas tag"
+          >
+            {/* Layered Graffiti Wall: Purple BALLAS underneath + Neon Green GROVE ST. 4-LIFE sprayed right over it! */}
+            <div className="relative w-44 overflow-hidden rounded-sm border border-zinc-800/90">
+              {/* Base layer: Rival Purple BALLAS tag (always visible underneath!) */}
+              <PixelBallasTag
+                className={
+                  groveState === 'done'
+                    ? 'opacity-70'
+                    : groveState === 'spraying'
+                      ? 'opacity-80'
+                      : 'opacity-100'
+                }
+              />
+
+              {/* Top layer: Neon-Green GROVE -ST- 4-LIFE sprayed right on top of BALLAS! */}
+              {groveState !== 'idle' && (
+                <div
+                  className={`absolute inset-0 ${
+                    groveState === 'spraying' ? 'animate-graffiti-reveal' : ''
+                  }`}
+                >
+                  <PixelGroveGraffiti />
+                </div>
+              )}
+
+              {/* Sweeping Spray Can + Aerosol Mist during active spray */}
+              {groveState === 'spraying' && (
+                <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                  <PixelSprayCanMini spraying className="animate-spray-sweep h-11 w-10" />
+                </div>
+              )}
+            </div>
+
+            {/* Clean GTA Action Bar directly beneath the graffiti wall (never covers BALLAS!) */}
+            <div className="mt-2 flex items-center justify-center gap-2">
+              {groveState === 'idle' ? (
+                <>
+                  <PixelSprayCanMini className="h-6 w-5 transition-transform duration-200 group-hover/tag:-rotate-12 group-hover/tag:scale-110" />
+                  <span className="font-pixel text-[10px] tracking-wider text-zinc-100 group-hover/tag:text-[#39FF14]">
+                    SPRAY OVER BALLAS
+                  </span>
+                  <span className="font-mono-code text-[9px] text-zinc-500">0/100</span>
+                </>
+              ) : groveState === 'spraying' ? (
+                <span className="font-pixel text-[9px] tracking-widest text-[#39FF14] animate-pulse">
+                  SPRAYING TURF...
+                </span>
+              ) : (
+                <div className="flex items-center gap-2 font-pixel text-[9px] tracking-widest">
+                  <span className="text-[#39FF14]">TAG 1 / 100</span>
+                  <span className="text-amber-300">RESPECT +</span>
+                </div>
+              )}
+            </div>
+          </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {/* Cambridge Live Digital Clock */}
             <button
               type="button"

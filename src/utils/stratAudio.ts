@@ -72,3 +72,53 @@ export function playStratChord() {
     // Silently ignore if browser blocks audio
   }
 }
+
+/**
+ * Synthesizes a short, realistic aerosol spray-paint hiss for the GTA Grove Street tag!
+ */
+export function playSprayHiss() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass()
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume()
+    }
+
+    const duration = 1.05
+    const bufferSize = Math.floor(audioCtx.sampleRate * duration)
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate)
+    const data = buffer.getChannelData(0)
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = Math.random() * 2 - 1
+    }
+
+    const noise = audioCtx.createBufferSource()
+    noise.buffer = buffer
+
+    const bandpass = audioCtx.createBiquadFilter()
+    bandpass.type = 'bandpass'
+    bandpass.frequency.setValueAtTime(3400, audioCtx.currentTime)
+    bandpass.Q.setValueAtTime(1.1, audioCtx.currentTime)
+
+    const gain = audioCtx.createGain()
+    const now = audioCtx.currentTime
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.045, now + 0.08)
+    gain.gain.setValueAtTime(0.04, now + 0.85)
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + duration)
+
+    noise.connect(bandpass)
+    bandpass.connect(gain)
+    gain.connect(audioCtx.destination)
+
+    noise.start(now)
+    noise.stop(now + duration)
+  } catch {
+    // Silently ignore if browser blocks audio
+  }
+}
