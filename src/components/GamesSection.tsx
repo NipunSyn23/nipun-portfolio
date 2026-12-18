@@ -123,7 +123,7 @@ export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ on
         <button
           type="button"
           onClick={handleLeap}
-          className="relative block h-56 sm:h-72 w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] focus:outline-none cursor-pointer"
+          className="relative block aspect-[220/118] w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[#0B1324] focus:outline-none cursor-pointer"
           aria-label="Trigger Assassin's Creed Leap of Faith from St. Joseph's College, Nainital"
         >
           <PixelStJosephsLeap leaping={leaping} className="mono-to-color" />

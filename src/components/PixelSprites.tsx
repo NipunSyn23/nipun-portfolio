@@ -1017,7 +1017,7 @@ export const PixelStJosephsLeap: React.FC<{ leaping: boolean; className?: string
 }) => (
   <svg
     viewBox="0 0 220 118"
-    preserveAspectRatio="xMidYMid slice"
+    preserveAspectRatio="xMidYMid meet"
     className={`pixel-art w-full h-full ${className}`}
     aria-label="Pixel art of St. Joseph's College, Nainital with Assassin's Creed Leap of Faith"
   >
