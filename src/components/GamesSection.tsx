@@ -12,11 +12,11 @@ export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ on
     setLeaping(true)
     setTimeout(() => {
       setSynchronized(true)
-      onToast?.("VIEWPOINT SYNCHRONIZED — St. Joseph's College, Nainital")
-    }, 950)
+      onToast?.("VIEWPOINT SYNCHRONIZED — St. Joseph's College, Nainital (Est. 1888)")
+    }, 2250)
     setTimeout(() => {
       setLeaping(false)
-    }, 1600)
+    }, 3150)
   }
 
   const handleGroveTag = () => {
@@ -106,7 +106,7 @@ export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ on
               )}
             </div>
             <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-              Highest spire in the hills — click to take the Leap of Faith into the hay cart
+              Est. 1888 · Twin spires above Nainital — click for the slow-motion Leap of Faith
             </p>
           </div>
 
@@ -123,7 +123,7 @@ export const GamesSection: React.FC<{ onToast?: (msg: string) => void }> = ({ on
         <button
           type="button"
           onClick={handleLeap}
-          className="relative block h-36 sm:h-44 w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] focus:outline-none cursor-pointer"
+          className="relative block h-56 sm:h-72 w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] focus:outline-none cursor-pointer"
           aria-label="Trigger Assassin's Creed Leap of Faith from St. Joseph's College, Nainital"
         >
           <PixelStJosephsLeap leaping={leaping} className="mono-to-color" />

@@ -1003,107 +1003,213 @@ export const GameSprite: React.FC<{
 }
 
 /**
- * Interactive Assassin's Creed "Leap of Faith" from St. Joseph's College (SEM), Nainital!
- * Iconic colonial stone building with red gable roofs, tall central clock tower,
- * misty Nainital Himalayan pines, soaring eagle, hooded Assassin, and hay cart below.
+ * Architecturally Accurate Pixel-Art Tribute to St. Joseph's College (SEM), Nainital (Est. 1888)
+ * Based on the iconic heritage facade:
+ * - Grey stone chapel on the left with peaked gable, cross, and entrance porch
+ * - Distinctive slate-blue main building with TWIN TALL PYRAMIDAL RED-ROOFED TOWERS,
+ *   dark pointed dormers, slender spire finials, triple arched windows,
+ *   central cross-topped gable + circular crest, red-railed upper balcony, and arched colonnade
+ * - Tall dramatic vantage-point framing for an authentic slow-motion Assassin's Creed Leap of Faith!
  */
 export const PixelStJosephsLeap: React.FC<{ leaping: boolean; className?: string }> = ({
   leaping,
   className = '',
 }) => (
   <svg
-    viewBox="0 0 180 62"
+    viewBox="0 0 220 118"
     preserveAspectRatio="xMidYMid slice"
     className={`pixel-art w-full h-full ${className}`}
     aria-label="Pixel art of St. Joseph's College, Nainital with Assassin's Creed Leap of Faith"
   >
-    {/* Misty Nainital Mountain Sky */}
-    <rect x="0" y="0" width="180" height="48" fill="#0F172A" />
-    <rect x="0" y="20" width="180" height="28" fill="#1E293B" opacity="0.6" />
-    <rect x="0" y="34" width="180" height="14" fill="#334155" opacity="0.35" />
+    {/* === HIGH HIMALAYAN VANTAGE SKY === */}
+    <rect x="0" y="0" width="220" height="104" fill="#0B1324" />
+    <rect x="0" y="34" width="220" height="36" fill="#132038" />
+    <rect x="0" y="66" width="220" height="38" fill="#1B2B47" />
+    {/* Subtle stars & misty mountain air */}
+    <rect x="18" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+    <rect x="52" y="14" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
+    <rect x="112" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
+    <rect x="186" y="12" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+    <rect x="204" y="24" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
 
-    {/* Distant Nainital Himalayan Ridges */}
-    <polygon points="0,42 28,22 58,42" fill="#1E293B" />
-    <polygon points="118,44 150,18 180,38 180,44" fill="#1E293B" />
-    {/* Subtle misty pine trees on flanks */}
-    <rect x="10" y="35" width="4" height="15" fill="#14532D" opacity="0.65" />
-    <rect x="18" y="38" width="4" height="12" fill="#14532D" opacity="0.55" />
-    <rect x="156" y="34" width="5" height="16" fill="#14532D" opacity="0.65" />
-    <rect x="165" y="37" width="4" height="13" fill="#14532D" opacity="0.55" />
+    {/* Distant Nainital misty hill ridges */}
+    <polygon points="0,84 26,56 62,84" fill="#162338" />
+    <polygon points="154,88 194,50 220,70 220,88" fill="#162338" />
 
-    {/* === ST. JOSEPH'S COLLEGE, NAINITAL (Iconic Heritage Stone Building + Clock Tower) === */}
-    {/* Left & Right Colonial Stone Wings */}
-    <rect x="34" y="30" width="38" height="22" fill="#57534E" />
-    <rect x="94" y="30" width="38" height="22" fill="#57534E" />
-    {/* Iconic Red-Roofed Gables */}
-    <polygon points="30,30 53,20 74,30" fill="#991B1B" />
-    <polygon points="92,30 113,20 136,30" fill="#991B1B" />
-    <rect x="32" y="29" width="42" height="2" fill="#B91C1C" />
-    <rect x="92" y="29" width="42" height="2" fill="#B91C1C" />
+    {/* === 1. LEFT GREY STONE CHAPEL (matches photo left wing) === */}
+    {/* Red side roof behind chapel */}
+    <polygon points="0,68 18,62 18,74 0,74" fill="#8C3737" />
+    {/* Stone chapel gable & body */}
+    <polygon points="14,68 35,51 56,68" fill="#6E6A63" />
+    <rect x="14" y="68" width="42" height="38" fill="#66625B" />
+    <rect x="16" y="68" width="38" height="38" fill="#757068" />
+    {/* Chapel gable cross & side finials */}
+    <rect x="34" y="45" width="2" height="6" fill="#D6D3D1" />
+    <rect x="33" y="47" width="4" height="1" fill="#D6D3D1" />
+    <rect x="15" y="63" width="2" height="5" fill="#57534E" />
+    <rect x="53" y="63" width="2" height="5" fill="#57534E" />
+    {/* Chapel circular medallion & arched windows */}
+    <rect x="33" y="59" width="4" height="4" fill="#57534E" />
+    <rect x="21" y="75" width="5" height="9" fill="#3B2E26" />
+    <rect x="32" y="72" width="6" height="10" fill="#3B2E26" />
+    <rect x="44" y="75" width="5" height="9" fill="#3B2E26" />
+    {/* Warm candle glow in chapel windows */}
+    <rect x="22" y="77" width="3" height="5" fill="#D97706" opacity="0.55" />
+    <rect x="33" y="74" width="4" height="6" fill="#F59E0B" opacity="0.6" />
+    <rect x="45" y="77" width="3" height="5" fill="#D97706" opacity="0.55" />
+    {/* Tiny pitched red-roofed chapel entrance porch */}
+    <polygon points="28,94 35,88 42,94" fill="#9B3A3A" />
+    <rect x="29" y="94" width="12" height="12" fill="#44403C" />
+    <rect x="32" y="96" width="6" height="10" fill="#1C1917" />
 
-    {/* Warm Arched Heritage Windows */}
-    {[40, 48, 56, 64, 100, 108, 116, 124].map((x) => (
+    {/* === 2. MAIN SLATE-BLUE BUILDING + CENTRAL CROSS GABLE & COLONNADE === */}
+    {/* Red sloped roof behind central block */}
+    <rect x="92" y="62" width="50" height="8" fill="#9B3A3A" />
+    {/* Central slate-blue facade */}
+    <rect x="92" y="68" width="50" height="38" fill="#476F8E" />
+    <rect x="94" y="68" width="46" height="38" fill="#527E9F" />
+    {/* Central peaked gable with circular school crest & cross */}
+    <polygon points="107,68 117,57 127,68" fill="#527E9F" />
+    <rect x="116" y="51" width="2" height="6" fill="#E4E4E7" />
+    <rect x="115" y="53" width="4" height="1" fill="#E4E4E7" />
+    {/* Circular SEM crest */}
+    <rect x="115" y="62" width="4" height="4" fill="#E4E4E7" />
+    <rect x="116" y="63" width="2" height="2" fill="#1E3A5F" />
+    {/* Upper floor arched windows */}
+    {[98, 105, 113, 121, 129, 136].map((x) => (
       <g key={x}>
-        <rect x={x} y="35" width="3" height="4" fill="#F59E0B" opacity="0.7" />
-        <rect x={x} y="43" width="3" height="5" fill="#1C1917" />
+        <rect x={x} y="74" width="3" height="7" fill="#293C4D" />
+        <rect x={x + 1} y="75" width="1" height="5" fill="#F59E0B" opacity="0.55" />
+      </g>
+    ))}
+    {/* Iconic Red-Railed Upper Balcony */}
+    <rect x="92" y="83" width="50" height="3" fill="#8C3737" />
+    <rect x="92" y="86" width="50" height="2" fill="#3B5E7A" />
+    {/* Grand Ground-Floor Arched Colonnade (4 dark arches) */}
+    {[96, 107, 118, 129].map((x) => (
+      <g key={x}>
+        <rect x={x} y="91" width="7" height="15" fill="#16222E" />
+        <rect x={x + 1} y="89" width="5" height="2" fill="#16222E" />
       </g>
     ))}
 
-    {/* Tall Central Clock Tower & Spire (Highest Viewpoint!) */}
-    <rect x="72" y="15" width="22" height="37" fill="#68635E" />
-    <rect x="73" y="15" width="20" height="37" fill="#78716C" />
-    {/* Stepped Red Spire Roof */}
-    <polygon points="70,16 83,5 96,16" fill="#991B1B" />
-    <rect x="82" y="2" width="2" height="4" fill="#E4E4E7" />
-    {/* Clock Face */}
-    <rect x="79" y="19" width="8" height="8" fill="#1C1917" />
-    <rect x="80" y="20" width="6" height="6" fill="#FEF3C7" />
-    <rect x="82" y="21" width="1" height="3" fill="#09090B" />
-    <rect x="83" y="23" width="2" height="1" fill="#09090B" />
-    {/* Grand Entrance Arch */}
-    <rect x="79" y="42" width="8" height="10" fill="#1C1917" />
+    {/* === 3. LEFT TALL PYRAMIDAL TOWER (Slate-Blue + Steep Red Roof + Dormer) === */}
+    {/* Tall tower shaft */}
+    <rect x="62" y="52" width="32" height="54" fill="#476F8E" />
+    <rect x="64" y="52" width="28" height="54" fill="#5582A3" />
+    {/* Dark stone eaves under the roof */}
+    <rect x="60" y="50" width="36" height="3" fill="#3B2B2B" />
+    {/* Steep Red Pyramidal Roof */}
+    <polygon points="58,50 78,19 98,50" fill="#9B3A3A" />
+    <polygon points="78,19 86,50 98,50" fill="#7D2D2D" />
+    {/* Slender spire rod */}
+    <rect x="77" y="13" width="2" height="6" fill="#D4D4D8" />
+    {/* Dark pointed dormer window on roof */}
+    <polygon points="74,40 78,31 82,40" fill="#291D1D" />
+    {/* Triple Arched Windows (Upper & Middle Floors) */}
+    {[67, 75, 83].map((x) => (
+      <g key={x}>
+        <rect x={x} y="57" width="4" height="7" fill="#233747" />
+        <rect x={x + 1} y="58" width="2" height="5" fill="#F59E0B" opacity="0.45" />
+        <rect x={x} y="71" width="4" height="9" fill="#233747" />
+        <rect x={x + 1} y="72" width="2" height="6" fill="#F59E0B" opacity="0.65" />
+        <rect x={x} y="89" width="4" height="11" fill="#16222E" />
+      </g>
+    ))}
 
-    {/* Courtyard Ground */}
-    <rect x="0" y="52" width="180" height="10" fill="#27272A" />
-    <rect x="0" y="52" width="180" height="1" fill="#3F3F46" />
+    {/* === 4. RIGHT TALL PYRAMIDAL VANTAGE TOWER (Tallest Point for Leap of Faith!) === */}
+    {/* Tall tower shaft */}
+    <rect x="140" y="48" width="32" height="58" fill="#476F8E" />
+    <rect x="142" y="48" width="28" height="58" fill="#5582A3" />
+    {/* Dark eaves */}
+    <rect x="138" y="46" width="36" height="3" fill="#3B2B2B" />
+    {/* Soaring Steep Red Pyramidal Roof */}
+    <polygon points="136,46 156,12 176,46" fill="#9B3A3A" />
+    <polygon points="156,12 164,46 176,46" fill="#7D2D2D" />
+    {/* Tall Vantage-Point Spire Finial */}
+    <rect x="155" y="6" width="2" height="7" fill="#FAFAFA" />
+    {/* Dark pointed dormer window on roof */}
+    <polygon points="152,36 156,27 160,36" fill="#291D1D" />
+    {/* Triple Arched Windows */}
+    {[145, 153, 161].map((x) => (
+      <g key={x}>
+        <rect x={x} y="54" width="4" height="7" fill="#233747" />
+        <rect x={x + 1} y="55" width="2" height="5" fill="#F59E0B" opacity="0.5" />
+        <rect x={x} y="69" width="4" height="9" fill="#233747" />
+        <rect x={x + 1} y="70" width="2" height="6" fill="#F59E0B" opacity="0.7" />
+        <rect x={x} y="88" width="4" height="12" fill="#16222E" />
+      </g>
+    ))}
 
-    {/* === GOLDEN HAY CART BELOW THE TOWER (Target at x=104..118, y=45..52) === */}
-    <rect x="102" y="46" width="18" height="6" fill="#78350F" />
-    <rect x="103" y="43" width="16" height="4" fill="#EAB308" />
-    <rect x="105" y="42" width="12" height="2" fill="#FACC15" />
+    {/* Far-right wing hint */}
+    <rect x="172" y="66" width="20" height="40" fill="#3F6582" />
+    <polygon points="172,66 196,60 196,66" fill="#8C3737" />
+
+    {/* === 5. TERRACE HEDGES, TREES & COURTYARD === */}
+    <rect x="0" y="106" width="220" height="12" fill="#18181B" />
+    <rect x="0" y="105" width="220" height="2" fill="#27272A" />
+    {/* Lush green terrace foliage (just like the real photo) */}
+    <rect x="6" y="100" width="22" height="6" fill="#166534" />
+    <rect x="34" y="99" width="18" height="7" fill="#15803D" />
+    <rect x="86" y="97" width="16" height="9" fill="#14532D" />
+    <rect x="110" y="96" width="24" height="10" fill="#166534" />
+    <rect x="114" y="92" width="14" height="5" fill="#15803D" />
+
+    {/* === 6. GOLDEN HAY CART AT THE BASE OF THE VANTAGE TOWER (x=180..202, y=97..106) === */}
+    <rect x="180" y="100" width="22" height="6" fill="#78350F" />
+    <rect x="181" y="96" width="20" height="5" fill="#EAB308" />
+    <rect x="183" y="94" width="16" height="3" fill="#FACC15" />
+    <rect x="186" y="93" width="10" height="2" fill="#FEF08A" />
     {/* Cart wheels */}
-    <rect x="104" y="51" width="3" height="3" fill="#18181B" />
-    <rect x="115" y="51" width="3" height="3" fill="#18181B" />
+    <rect x="182" y="105" width="4" height="4" fill="#09090B" />
+    <rect x="196" y="105" width="4" height="4" fill="#09090B" />
 
-    {/* Straw Splash Particles when Assassin lands! */}
+    {/* Dramatic Straw Explosion on Landing */}
     {leaping && (
       <g className="animate-hay-burst" style={{ opacity: 0 }}>
-        <rect x="104" y="40" width="2" height="2" fill="#FDE047" />
-        <rect x="109" y="38" width="2" height="2" fill="#FACC15" />
-        <rect x="114" y="40" width="2" height="2" fill="#FDE047" />
-        <rect x="118" y="41" width="2" height="1" fill="#EAB308" />
+        <rect x="181" y="90" width="2" height="2" fill="#FEF08A" />
+        <rect x="186" y="86" width="2" height="3" fill="#FACC15" />
+        <rect x="191" y="88" width="2" height="2" fill="#FDE047" />
+        <rect x="196" y="85" width="2" height="3" fill="#FACC15" />
+        <rect x="200" y="90" width="2" height="2" fill="#EAB308" />
       </g>
     )}
 
-    {/* Soaring Pixel Eagle on Leap */}
+    {/* Subtle Animus Synchronization Ring at the Spire */}
+    {leaping && (
+      <circle
+        cx="156"
+        cy="12"
+        r="5"
+        fill="none"
+        stroke="#FAFAFA"
+        strokeWidth="0.8"
+        className="animate-sync-pulse"
+        style={{ opacity: 0 }}
+      />
+    )}
+
+    {/* Soaring Pixel Eagle Sweeping Across the High Sky */}
     {leaping && (
       <g className="animate-eagle-soar">
-        <rect x="42" y="10" width="4" height="1" fill="#FAFAFA" />
-        <rect x="40" y="9" width="2" height="1" fill="#E4E4E7" />
-        <rect x="46" y="9" width="2" height="1" fill="#E4E4E7" />
-        <rect x="43" y="11" width="2" height="1" fill="#D4D4D8" />
+        <rect x="20" y="18" width="6" height="1" fill="#FAFAFA" />
+        <rect x="17" y="17" width="3" height="1" fill="#E4E4E7" />
+        <rect x="26" y="17" width="3" height="1" fill="#E4E4E7" />
+        <rect x="22" y="19" width="2" height="1" fill="#D4D4D8" />
       </g>
     )}
 
-    {/* === HOODED PIXEL ASSASSIN ON THE SPIRE (x=82, y=6) === */}
+    {/* === 7. HOODED PIXEL ASSASSIN PERCHED ON THE HIGHEST SPIRE (x=156, y=10) === */}
     <g className={leaping ? 'animate-leap-dive' : ''}>
-      {/* White hood */}
-      <rect x="85" y="4" width="3" height="3" fill="#FAFAFA" />
-      {/* Dark cloak + crimson sash */}
-      <rect x="84" y="7" width="4" height="4" fill="#FAFAFA" />
-      <rect x="85" y="9" width="2" height="1" fill="#DC2626" />
-      {/* Boots perched on spire */}
-      <rect x="85" y="11" width="2" height="2" fill="#18181B" />
+      {/* Pointed white Assassin's hood */}
+      <rect x="157" y="7" width="3" height="3" fill="#FAFAFA" />
+      {/* Outstretched arms / dramatic cape silhouette */}
+      <rect x="154" y="10" width="9" height="2" fill="#E4E4E7" />
+      {/* Torso + crimson sash */}
+      <rect x="157" y="10" width="3" height="4" fill="#FAFAFA" />
+      <rect x="157" y="12" width="3" height="1" fill="#DC2626" />
+      {/* Dark boots */}
+      <rect x="157" y="14" width="3" height="2" fill="#09090B" />
     </g>
   </svg>
 )
