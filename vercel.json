@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "installCommand": "NODE_ENV=development npm install",
+  "installCommand": "npm_config_omit= npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist"
 }
