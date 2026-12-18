@@ -88,7 +88,7 @@ export const PROFILE = {
   resumeUrl: '/resume.pdf',
   links: {
     github: 'https://github.com/NipunSyn23',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/nipun-tewari/',
     substack: 'https://nipuntewari.substack.com/',
     email: 'mailto:nipuntewari11@gmail.com',
   },

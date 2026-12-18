@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, FileText } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, FileText, Linkedin } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import {
   MathematicalBridgeBackdrop,
@@ -352,6 +352,16 @@ export const HeroBanner: React.FC = () => {
             >
               <FileText className="h-3.5 w-3.5" />
               Resume.pdf
+            </a>
+            <a
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            >
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn
+              <ArrowUpRight className="h-3 w-3 text-[var(--ink-muted)]" />
             </a>
           </div>
         </div>

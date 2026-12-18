@@ -114,6 +114,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
+        id: 'act-linkedin',
+        group: 'ACTIONS',
+        label: 'Open LinkedIn Profile',
+        hint: 'linkedin.com/in/nipun-tewari',
+        run: () => {
+          window.open(PROFILE.links.linkedin, '_blank', 'noopener,noreferrer')
+        },
+      },
+      {
         id: 'act-email',
         group: 'ACTIONS',
         label: 'Copy Email Address',
