@@ -342,33 +342,33 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
             {PROFILE.bio}
           </p>
 
-          {/* Compact Single-Line Recruiter / Collaborator Action Row */}
-          <div className="mt-4 flex items-center gap-1.5">
+          {/* Single-Line Recruiter / Collaborator Action Row */}
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded bg-[var(--ink-primary)] px-2 py-1 font-pixel text-[9px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--ink-primary)] px-3 py-1.5 font-pixel text-[10px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
             >
               WORK WITH ME
-              <ArrowDownRight className="h-2.5 w-2.5" />
+              <ArrowDownRight className="h-3 w-3" />
             </a>
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono-code text-[10px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <FileText className="h-2.5 w-2.5" />
+              <FileText className="h-3 w-3" />
               Resume
             </a>
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono-code text-[10px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <Linkedin className="h-2.5 w-2.5" />
+              <Linkedin className="h-3 w-3" />
               LinkedIn
-              <ArrowUpRight className="h-2.5 w-2.5 text-[var(--ink-muted)]" />
+              <ArrowUpRight className="h-3 w-3 text-[var(--ink-muted)]" />
             </a>
           </div>
         </div>
@@ -388,22 +388,24 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
             }
             onMouseLeave={() => setActiveTileStory(null)}
             className={`group group/tag relative flex w-full max-w-[272px] flex-col items-center justify-center overflow-hidden rounded-lg border p-2.5 transition-all duration-200 cursor-pointer focus:outline-none ${
-              groveState === 'done'
+              groveState === 'spraying'
                 ? 'border-[#39FF14]/60 bg-[#0B0A0D] shadow-[0_0_20px_rgba(57,255,20,0.14)]'
-                : 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-purple-500/70'
+                : groveState === 'done'
+                  ? 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-[#39FF14]/60 hover:shadow-[0_0_20px_rgba(57,255,20,0.14)]'
+                  : 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-purple-500/70'
             }`}
             title="GTA: San Andreas · Click to spray Grove St. 4-Life over the Ballas tag"
           >
-            {/* Layered Graffiti Wall: Monochrome BALLAS at rest -> Purple on hover + Green GROVE ST. 4-LIFE on spray! */}
+            {/* Layered Graffiti Wall: Monochrome at rest -> Full color on hover (and during active spray) */}
             <div className="relative w-44 overflow-hidden rounded-sm border border-zinc-800/90">
-              {/* Base layer: Rival BALLAS tag (monochrome at rest, purple on hover or once sprayed) */}
+              {/* Base layer: Rival BALLAS tag */}
               <PixelBallasTag
                 className={
                   groveState === 'idle'
                     ? 'mono-to-color opacity-100'
                     : groveState === 'spraying'
                       ? 'opacity-80'
-                      : 'opacity-70'
+                      : 'mono-to-color opacity-70'
                 }
               />
 
@@ -411,7 +413,7 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
               {groveState !== 'idle' && (
                 <div
                   className={`absolute inset-0 ${
-                    groveState === 'spraying' ? 'animate-graffiti-reveal' : ''
+                    groveState === 'spraying' ? 'animate-graffiti-reveal' : 'mono-to-color'
                   }`}
                 >
                   <PixelGroveGraffiti />
@@ -441,7 +443,7 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
                   SPRAYING TURF...
                 </span>
               ) : (
-                <div className="flex items-center gap-2 font-pixel text-[9px] tracking-widest">
+                <div className="mono-to-color flex items-center gap-2 font-pixel text-[9px] tracking-widest">
                   <span className="text-[#39FF14]">TAG 1 / 100</span>
                   <span className="text-amber-300">RESPECT +</span>
                 </div>
