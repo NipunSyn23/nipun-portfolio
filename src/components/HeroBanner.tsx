@@ -320,8 +320,8 @@ export const HeroBanner: React.FC = () => {
       </div>
 
       {/* Player Identity & Bio Block */}
-      <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-8">
-        <div className="max-w-2xl">
+      <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-8 border-b border-[var(--border-subtle)] pb-8">
+        <div className="min-w-0 max-w-xl">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-pixel text-3xl sm:text-4xl tracking-tight text-[var(--ink-primary)]">
               {PROFILE.name}
@@ -335,33 +335,33 @@ export const HeroBanner: React.FC = () => {
             {PROFILE.bio}
           </p>
 
-          {/* Subtle Recruiter / Collaborator Action Row */}
-          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          {/* Compact Single-Line Recruiter / Collaborator Action Row */}
+          <div className="mt-4 flex items-center gap-1.5">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 font-pixel text-[11px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded bg-[var(--ink-primary)] px-2 py-1 font-pixel text-[9px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
             >
               WORK WITH ME
-              <ArrowDownRight className="h-3.5 w-3.5" />
+              <ArrowDownRight className="h-2.5 w-2.5" />
             </a>
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono-code text-[10px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <FileText className="h-3.5 w-3.5" />
-              Resume.pdf
+              <FileText className="h-2.5 w-2.5" />
+              Resume
             </a>
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono-code text-[10px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <Linkedin className="h-3.5 w-3.5" />
+              <Linkedin className="h-2.5 w-2.5" />
               LinkedIn
-              <ArrowUpRight className="h-3 w-3 text-[var(--ink-muted)]" />
+              <ArrowUpRight className="h-2.5 w-2.5 text-[var(--ink-muted)]" />
             </a>
           </div>
         </div>
