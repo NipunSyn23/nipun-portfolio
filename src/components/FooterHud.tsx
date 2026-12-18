@@ -61,7 +61,7 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
         <button
           type="button"
           onClick={handleKeepyUppy}
-          className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-red-500/60 focus:outline-none"
+          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-red-500/60 focus:outline-none"
         >
           <div className="flex items-center gap-3.5">
             <div className={bouncing ? 'animate-ball-bounce' : ''}>
@@ -110,11 +110,11 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
         <button
           type="button"
           onClick={() => setVamosActive((v) => !v)}
-          className="group flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none"
+          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none"
         >
-          <div className="flex items-center gap-3.5">
-            <PixelClayTrophy className="mono-to-color h-8 w-8 transition-transform duration-200 group-hover:scale-110" />
-            <div>
+          <div className="flex items-center gap-3.5 min-w-0">
+            <PixelClayTrophy className="mono-to-color h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-xs text-[var(--ink-primary)]">
                   14× CLAY · RAFA
@@ -132,7 +132,7 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
               </p>
             </div>
           </div>
-          <span className="font-mono-code text-[10px] text-[var(--ink-muted)]">
+          <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
             RG14
           </span>
         </button>
@@ -168,20 +168,20 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {PROFILE.links.github ? (
             <a
               href={PROFILE.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
             </a>
           ) : (
             <span
-              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-muted)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-muted)]"
               title="GitHub link coming soon"
             >
               <Github className="h-3.5 w-3.5" />
@@ -194,14 +194,14 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
               <Linkedin className="h-3.5 w-3.5" />
               LinkedIn
             </a>
           ) : (
             <span
-              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-muted)]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-muted)]"
               title="LinkedIn link coming soon"
             >
               <Linkedin className="h-3.5 w-3.5" />
@@ -213,14 +213,14 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
             href={PROFILE.links.substack}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             Substack
           </a>
 
           <a
             href={PROFILE.links.email}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <Mail className="h-3.5 w-3.5" />
             Email

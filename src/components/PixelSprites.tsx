@@ -618,6 +618,41 @@ export const PixelLectureMonitor: React.FC<{ className?: string }> = ({ classNam
 )
 
 /**
+ * Pixel Open Book (16x16 — matches PixelLectureMonitor & PixelHeadphones)
+ */
+export const PixelOpenBook: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-hidden="true">
+    <rect x="1" y="3" width="14" height="10" fill="#27272A" />
+    <rect x="2" y="4" width="5" height="8" fill="#FAFAFA" />
+    <rect x="9" y="4" width="5" height="8" fill="#E4E4E7" />
+    <rect x="7" y="4" width="2" height="8" fill="#52525B" />
+    {/* Tiny text lines & bookmark ribbon */}
+    <rect x="3" y="6" width="3" height="1" fill="#71717A" />
+    <rect x="3" y="8" width="3" height="1" fill="#71717A" />
+    <rect x="10" y="6" width="3" height="1" fill="#71717A" />
+    <rect x="10" y="8" width="3" height="1" fill="#71717A" />
+    <rect x="11" y="4" width="1" height="4" fill="#F59E0B" />
+  </svg>
+)
+
+/**
+ * Pixel Studio Headphones (16x16 — matches PixelLectureMonitor & PixelOpenBook)
+ */
+export const PixelHeadphones: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-hidden="true">
+    {/* Headband arch */}
+    <rect x="4" y="2" width="8" height="2" fill="#E4E4E7" />
+    <rect x="3" y="4" width="2" height="5" fill="#A1A1AA" />
+    <rect x="11" y="4" width="2" height="5" fill="#A1A1AA" />
+    {/* Left & Right Earcups */}
+    <rect x="2" y="8" width="3" height="5" fill="#27272A" />
+    <rect x="3" y="9" width="2" height="3" fill="#38BDF8" />
+    <rect x="11" y="8" width="3" height="5" fill="#27272A" />
+    <rect x="11" y="9" width="2" height="3" fill="#38BDF8" />
+  </svg>
+)
+
+/**
  * Pixel-Art Tribute to "The Hunters in the Snow" (1565) — Pieter Bruegel the Elder
  * 120x80 crisp pixel composition: winter teal sky, jagged Alpine peaks, frozen skating ponds,
  * gabled Dutch village, inn fire on the left, bare dark winter trees with perched birds,

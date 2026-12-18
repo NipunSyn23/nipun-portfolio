@@ -133,7 +133,7 @@ export const App: React.FC = () => {
               05.Podcasts
             </a>
             <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
-              06.YT Univ
+              06.Now
             </a>
             <a href="#games" className="hover:text-[var(--ink-primary)] transition-colors">
               07.Games

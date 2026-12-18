@@ -238,10 +238,10 @@ export const HeroBanner: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/20 to-transparent pointer-events-none" />
 
             {/* Top-left coordinate stamp */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700/80 bg-zinc-950/80 backdrop-blur-sm px-2.5 py-1 font-pixel text-[10px] text-zinc-200 tracking-wider">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                {PROFILE.college}
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 max-w-[58%] sm:max-w-none">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700/80 bg-zinc-950/80 backdrop-blur-sm px-2 py-1 sm:px-2.5 font-pixel text-[8px] sm:text-[10px] text-zinc-200 tracking-wider truncate">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="truncate">{PROFILE.college}</span>
               </span>
             </div>
 
@@ -251,8 +251,8 @@ export const HeroBanner: React.FC = () => {
             </div>
           </div>
 
-          {/* Break-the-Frame Pixel Footballer popping cleanly above the top border with room for keepy-ups */}
-          <div className="pointer-events-none absolute -top-8 sm:-top-10 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-10 z-20">
+          {/* Break-the-Frame Pixel Footballer popping cleanly above the top-right border (never overlaps Queens' pill on mobile) */}
+          <div className="pointer-events-none absolute -top-8 sm:-top-10 right-3 sm:right-10 z-20">
             <button
               type="button"
               onClick={handleHeroKick}
@@ -370,23 +370,23 @@ export const HeroBanner: React.FC = () => {
               )
             }
             onMouseLeave={() => setActiveTileStory(null)}
-            className={`group/tag relative flex w-full max-w-[272px] flex-col items-center justify-center overflow-hidden rounded-lg border p-2.5 transition-all duration-200 cursor-pointer focus:outline-none ${
+            className={`group group/tag relative flex w-full max-w-[272px] flex-col items-center justify-center overflow-hidden rounded-lg border p-2.5 transition-all duration-200 cursor-pointer focus:outline-none ${
               groveState === 'done'
                 ? 'border-[#39FF14]/60 bg-[#0B0A0D] shadow-[0_0_20px_rgba(57,255,20,0.14)]'
-                : 'border-purple-500/40 bg-[#0B0A0D] hover:border-[#39FF14]/70'
+                : 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-purple-500/70'
             }`}
             title="GTA: San Andreas — Click to spray Grove St. 4-Life over the Ballas tag"
           >
-            {/* Layered Graffiti Wall: Purple BALLAS underneath + Neon Green GROVE ST. 4-LIFE sprayed right over it! */}
+            {/* Layered Graffiti Wall: Monochrome BALLAS at rest -> Purple on hover + Green GROVE ST. 4-LIFE on spray! */}
             <div className="relative w-44 overflow-hidden rounded-sm border border-zinc-800/90">
-              {/* Base layer: Rival Purple BALLAS tag (always visible underneath!) */}
+              {/* Base layer: Rival BALLAS tag (monochrome at rest, purple on hover or once sprayed) */}
               <PixelBallasTag
                 className={
-                  groveState === 'done'
-                    ? 'opacity-70'
+                  groveState === 'idle'
+                    ? 'mono-to-color opacity-100'
                     : groveState === 'spraying'
                       ? 'opacity-80'
-                      : 'opacity-100'
+                      : 'opacity-70'
                 }
               />
 
@@ -413,7 +413,7 @@ export const HeroBanner: React.FC = () => {
             <div className="mt-2 flex items-center justify-center gap-2">
               {groveState === 'idle' ? (
                 <>
-                  <PixelSprayCanMini className="h-6 w-5 transition-transform duration-200 group-hover/tag:-rotate-12 group-hover/tag:scale-110" />
+                  <PixelSprayCanMini className="mono-to-color h-6 w-5 transition-transform duration-200 group-hover/tag:-rotate-12 group-hover/tag:scale-110" />
                   <span className="font-pixel text-[10px] tracking-wider text-zinc-100 group-hover/tag:text-[#39FF14]">
                     SPRAY OVER BALLAS
                   </span>
@@ -432,7 +432,7 @@ export const HeroBanner: React.FC = () => {
             </div>
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center">
             {/* Cambridge Live Digital Clock */}
             <button
               type="button"

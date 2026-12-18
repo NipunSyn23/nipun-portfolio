@@ -315,6 +315,31 @@ export const LECTURES: LectureItem[] = [
   },
 ]
 
+export const CURRENTLY = {
+  updatedLabel: 'CAMBRIDGE · DEC 2026',
+  watching: {
+    title: 'Power and Politics in Today’s World',
+    source: 'YaleCourses',
+    topic: 'POLITICAL ECONOMY',
+    progress: 55,
+    note: 'Tracing how modern institutions, political incentives, and global power shifts actually work beneath the headlines.',
+    url: 'https://youtube.com/playlist?list=PLh9mgdi4rNeyViG2ar68jkgEi4y6doNZy&si=Wtuy4xECcFeuX_X1',
+  },
+  reading: {
+    title: 'The Master and Margarita',
+    author: 'Mikhail Bulgakov',
+    progress: 35,
+    note: 'Wickedly sharp Soviet satire, chaos, and surrealism—the devil arrives in Moscow with a giant talking black cat.',
+  },
+  listening: {
+    title: 'Formula 1: The History and Business',
+    show: 'Acquired',
+    category: 'BUSINESS & SPORT',
+    note: 'How a niche European racing championship turned into a global media, engineering, and commercial juggernaut.',
+    url: 'https://podcasts.apple.com/in/podcast/acquired/id1050462261?i=1000752750417',
+  },
+}
+
 export const GAMES: GameItem[] = [
   {
     id: 'gta-san-andreas',

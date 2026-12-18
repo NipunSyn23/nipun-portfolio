@@ -80,8 +80,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-lectures',
         group: 'NAVIGATE',
-        label: '06 // YouTube University',
-        hint: 'YaleCourses, 3Blue1Brown & Oxford',
+        label: '06 // Now — What I’m Up To',
+        hint: 'Current YouTube courses, book & podcast',
         run: () => {
           document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
         },
