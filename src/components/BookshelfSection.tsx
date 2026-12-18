@@ -1,15 +1,19 @@
 import React, { useState } from 'react'
 import { BOOKS, LEXICON, type BookItem } from '../data/portfolio'
+import type { EasterEggId } from '../data/easterEggs'
 import { PixelStratocaster } from './PixelSprites'
 import { playStratChord } from '../utils/stratAudio'
 
-export const BookshelfSection: React.FC = () => {
+export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> = ({
+  onUnlockEgg,
+}) => {
   const [activeBook, setActiveBook] = useState<BookItem>(BOOKS[0])
   const [notes, setNotes] = useState<number[]>([])
   const [strumCount, setStrumCount] = useState(0)
 
   const handleStrum = () => {
     playStratChord()
+    onUnlockEgg?.('stratocaster')
     setStrumCount((c) => c + 1)
     const id = Date.now()
     setNotes((prev) => [...prev, id])
@@ -108,8 +112,8 @@ export const BookshelfSection: React.FC = () => {
                 type="button"
                 onClick={handleStrum}
                 className="group relative -rotate-6 origin-bottom transition-transform duration-200 hover:-rotate-2 hover:scale-105 focus:outline-none"
-                title="Fender Stratocaster — click to strum a clean chord"
-                aria-label="Fender Stratocaster guitar Easter egg — click to strum"
+                title="Fender Stratocaster (click to strum)"
+                aria-label="Fender Stratocaster guitar Easter egg, click to strum"
               >
                 <PixelStratocaster className="mono-to-color h-44 w-auto drop-shadow-md" />
                 <span className="sr-only">Strum Stratocaster</span>

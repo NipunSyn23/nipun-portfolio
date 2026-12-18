@@ -25,7 +25,7 @@ export const LecturesSection: React.FC = () => {
 
       {/* 3-Column Uniformly Aligned "Now" Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        {/* 1. Currently Watching — YouTube Course */}
+        {/* 1. Currently Watching: YouTube Course */}
         <a
           href={CURRENTLY.watching.url}
           target="_blank"
@@ -70,7 +70,7 @@ export const LecturesSection: React.FC = () => {
           </div>
         </a>
 
-        {/* 2. Currently Reading — Book */}
+        {/* 2. Currently Reading: Book */}
         <div className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]">
           <div>
             <div className="flex h-6 items-center justify-between gap-2">
@@ -112,7 +112,7 @@ export const LecturesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. Currently Listening — Acquired Episode */}
+        {/* 3. Currently Listening: Acquired Episode */}
         <a
           href={CURRENTLY.listening.url}
           target="_blank"

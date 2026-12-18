@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { FAVORITE_ART } from '../data/portfolio'
+import type { EasterEggId } from '../data/easterEggs'
 import { PixelHuntersInTheSnow } from './PixelSprites'
 
 interface Hotspot {
@@ -19,7 +20,7 @@ const HOTSPOTS: Hotspot[] = [
     yPct: 58,
     caption: 'The Inn Fire ("Dit is in den Hert")',
     detail:
-      'On the far left, villagers huddle around a crackling blaze outside the crooked-signed inn—the only warm ochre glow against Bruegel’s freezing world.',
+      'On the left, villagers gather around a fire outside the inn. It is the only warm spot in the whole winter scene.',
   },
   {
     id: 'hunters',
@@ -28,7 +29,7 @@ const HOTSPOTS: Hotspot[] = [
     yPct: 77,
     caption: 'The Returning Hunters & Hounds',
     detail:
-      'Trudging downhill with tired posture and a single fox—a quiet, honest portrait of effort rather than heroic triumph.',
+      'Walking downhill with tired dogs and just a single fox. It feels quiet and honest rather than heroic.',
   },
   {
     id: 'crow',
@@ -46,12 +47,20 @@ const HOTSPOTS: Hotspot[] = [
     yPct: 55,
     caption: 'Tiny Skaters on Frozen Ponds',
     detail:
-      'Zoom into the valley below and dozens of miniature villagers are skating, playing curling, and crossing the stone bridge—life carrying on in miniature.',
+      'Look down into the valley and dozens of tiny people are skating, playing curling, and crossing the bridge.',
   },
 ]
 
-export const GallerySection: React.FC = () => {
+export const GallerySection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> = ({
+  onUnlockEgg,
+}) => {
   const [activePin, setActivePin] = useState<Hotspot | null>(null)
+
+  const handleSelectPin = (pin: Hotspot) => {
+    const next = activePin?.id === pin.id ? null : pin
+    setActivePin(next)
+    if (next) onUnlockEgg?.('bruegel-detail')
+  }
 
   return (
     <section id="art" className="py-10">
@@ -86,7 +95,7 @@ export const GallerySection: React.FC = () => {
                   <button
                     key={pin.id}
                     type="button"
-                    onClick={() => setActivePin(isSelected ? null : pin)}
+                    onClick={() => handleSelectPin(pin)}
                     style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-sm border font-pixel text-[8px] shadow-md transition-all duration-150 focus:outline-none ${
                       isSelected
@@ -153,7 +162,7 @@ export const GallerySection: React.FC = () => {
               <button
                 key={pin.id}
                 type="button"
-                onClick={() => setActivePin(activePin?.id === pin.id ? null : pin)}
+                onClick={() => handleSelectPin(pin)}
                 className={`rounded px-2 py-0.5 font-mono-code text-[10px] transition-colors ${
                   activePin?.id === pin.id
                     ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'

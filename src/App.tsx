@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Moon, Sun, Sparkles, Command } from 'lucide-react'
+import { Moon, Sun, Sparkles, Command, Trophy } from 'lucide-react'
 import { HeroBanner } from './components/HeroBanner'
 import { BuildDeck } from './components/BuildDeck'
 import { WritingSection } from './components/WritingSection'
@@ -11,17 +11,77 @@ import { GamesSection } from './components/GamesSection'
 import { WorkWithMeSection } from './components/WorkWithMeSection'
 import { FooterHud } from './components/FooterHud'
 import { CommandPalette } from './components/CommandPalette'
-import { AbbeyRoadDivider, DuolingoStreakDivider, PixelRowingShell } from './components/PixelSprites'
+import { ScorecardModal } from './components/ScorecardModal'
+import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
+import { playMissionPassed } from './utils/stratAudio'
+import {
+  AbbeyRoadDivider,
+  DuolingoStreakDivider,
+  SirAlexDivider,
+  PixelRowingShell,
+} from './components/PixelSprites'
 
 export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(true)
   const [colorAlways, setColorAlways] = useState(false)
   const [scrollPct, setScrollPct] = useState(0)
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const [scorecardOpen, setScorecardOpen] = useState(false)
+  const [missionPassedVisible, setMissionPassedVisible] = useState(false)
+  const [unlockedEggs, setUnlockedEggs] = useState<EasterEggId[]>(() => {
+    try {
+      const raw = localStorage.getItem('nipun_eggs_v1')
+      if (!raw) return []
+      const parsed = JSON.parse(raw)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  })
   const [toast, setToast] = useState<string | null>(null)
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
   const [duoRevealed, setDuoRevealed] = useState(false)
+  const [safLifting, setSafLifting] = useState(false)
+
+  const triggerMissionPassed = useCallback(() => {
+    playMissionPassed()
+    setMissionPassedVisible(true)
+    setTimeout(() => setMissionPassedVisible(false), 7300)
+  }, [])
+
+  const unlockEgg = useCallback(
+    (id: EasterEggId) => {
+      setUnlockedEggs((prev) => {
+        if (prev.includes(id)) return prev
+        const next = [...prev, id]
+        try {
+          localStorage.setItem('nipun_eggs_v1', JSON.stringify(next))
+        } catch {
+          // Ignore storage errors
+        }
+        if (next.length === EASTER_EGGS.length) {
+          setTimeout(() => triggerMissionPassed(), 250)
+        } else {
+          const def = EASTER_EGGS.find((e) => e.id === id)
+          if (def) {
+            setToast(`UNLOCKED (${next.length}/${EASTER_EGGS.length}): ${def.title}`)
+          }
+        }
+        return next
+      })
+    },
+    [triggerMissionPassed],
+  )
+
+  const resetEggs = useCallback(() => {
+    setUnlockedEggs([])
+    try {
+      localStorage.removeItem('nipun_eggs_v1')
+    } catch {
+      // Ignore
+    }
+  }, [])
 
   // Silently hydrate live Duolingo streak when deployed with /api/live
   useEffect(() => {
@@ -108,15 +168,15 @@ export const App: React.FC = () => {
 
       {/* Minimal Top Bar */}
       <header className="sticky top-[2px] z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 sm:px-6 h-13">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 h-13">
           <a
             href="#top"
-            className="font-pixel text-xs tracking-wider text-[var(--ink-primary)] hover:opacity-80"
+            className="shrink-0 whitespace-nowrap font-pixel text-xs tracking-wider text-[var(--ink-primary)] hover:opacity-80"
           >
             NIPUN.EXE
           </a>
 
-          <nav className="hidden md:flex items-center gap-4 font-mono-code text-xs text-[var(--ink-muted)]">
+          <nav className="hidden lg:flex items-center gap-3.5 font-mono-code text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
             <a href="#builds" className="hover:text-[var(--ink-primary)] transition-colors">
               01.Builds
             </a>
@@ -140,8 +200,25 @@ export const App: React.FC = () => {
             </a>
           </nav>
 
-          {/* Hardware-style Toggles: Cmd+K + 1-BIT / COLOR + Obsidian / Paper */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Hardware-style Toggles: Scorecard + Cmd+K + 1-BIT / COLOR + Obsidian / Paper */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setScorecardOpen(true)}
+              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-pixel text-[10px] transition-colors cursor-pointer ${
+                unlockedEggs.length === EASTER_EGGS.length
+                  ? 'border-emerald-500/70 bg-emerald-500/15 text-emerald-400'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+              }`}
+              title="Easter Egg Scorecard"
+              aria-label="Open Easter Egg Scorecard"
+            >
+              <Trophy className="h-3 w-3 text-amber-400" />
+              <span>
+                {unlockedEggs.length}/{EASTER_EGGS.length}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -150,8 +227,8 @@ export const App: React.FC = () => {
               aria-label="Open Command Palette"
             >
               <Command className="h-3 w-3" />
-              <span className="hidden sm:inline">K</span>
-              <span className="sm:hidden font-pixel text-[9px]">MENU</span>
+              <span className="hidden lg:inline">K</span>
+              <span className="lg:hidden font-pixel text-[9px]">MENU</span>
             </button>
 
             <button
@@ -183,18 +260,48 @@ export const App: React.FC = () => {
 
       {/* Main Content Container */}
       <main className="mx-auto max-w-4xl px-4 sm:px-6">
-        <HeroBanner />
+        <HeroBanner onUnlockEgg={unlockEgg} />
+
+        {/* Sir Alex Ferguson: Click to Lift the Premier League Trophy Divider */}
+        <button
+          type="button"
+          onClick={() => {
+            const next = !safLifting
+            setSafLifting(next)
+            if (next) {
+              unlockEgg('sir-alex')
+              showToast('"Football, bloody hell." - Sir Alex Ferguson')
+            }
+          }}
+          className="group my-2 flex w-full flex-col items-center justify-center py-4 focus:outline-none cursor-pointer"
+          title="Sir Alex Ferguson: The leader I admire the most (click to lift the trophy)"
+        >
+          <div className="flex w-full items-center gap-4">
+            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            <SirAlexDivider lifting={safLifting} className={safLifting ? '' : 'mono-to-color'} />
+            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+          </div>
+          <span
+            className={`mt-1 font-mono-code text-[10px] text-[var(--ink-muted)] transition-opacity duration-200 ${
+              safLifting ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+            }`}
+          >
+            {safLifting
+              ? '"FOOTBALL, BLOODY HELL." · SIR ALEX FERGUSON'
+              : 'SIR ALEX FERGUSON · THE LEADER I ADMIRE THE MOST (CLICK TO LIFT)'}
+          </span>
+        </button>
 
         <BuildDeck />
 
         <WritingSection />
 
-        {/* The Beatles — Abbey Road Pixel Crosswalk Divider (tap-friendly on mobile) */}
+        {/* The Beatles: Abbey Road Pixel Crosswalk Divider (tap-friendly on mobile) */}
         <button
           type="button"
           onClick={() => setAbbeyRevealed((v) => !v)}
           className="group my-4 flex w-full flex-col items-center justify-center py-4 focus:outline-none"
-          title="Abbey Road — The Beatles"
+          title="Abbey Road, The Beatles"
         >
           <div className="flex w-full items-center gap-4">
             <div className="h-px flex-1 bg-[var(--border-subtle)]" />
@@ -210,9 +317,9 @@ export const App: React.FC = () => {
           </span>
         </button>
 
-        <GallerySection />
+        <GallerySection onUnlockEgg={unlockEgg} />
 
-        <BookshelfSection />
+        <BookshelfSection onUnlockEgg={unlockEgg} />
 
         <CassetteRack liveStreak={liveStreak} />
 
@@ -221,7 +328,7 @@ export const App: React.FC = () => {
           type="button"
           onClick={() => setDuoRevealed((v) => !v)}
           className="group my-4 flex w-full flex-col items-center justify-center py-4 focus:outline-none"
-          title="Duolingo Español — 1,145 day streak · ¿Qué pasa?"
+          title="Duolingo Español · 1,145 day streak · ¿Qué pasa?"
         >
           <div className="flex w-full items-center gap-4">
             <div className="h-px flex-1 bg-[var(--border-subtle)]" />
@@ -239,12 +346,55 @@ export const App: React.FC = () => {
 
         <LecturesSection />
 
-        <GamesSection onToast={showToast} />
+        <GamesSection />
 
-        <WorkWithMeSection />
+        <WorkWithMeSection onToast={showToast} onUnlockEgg={unlockEgg} />
 
-        <FooterHud onToast={showToast} />
+        <FooterHud onToast={showToast} onUnlockEgg={unlockEgg} />
       </main>
+
+      {/* Easter Egg Scorecard Modal */}
+      <ScorecardModal
+        open={scorecardOpen}
+        unlocked={unlockedEggs}
+        onClose={() => setScorecardOpen(false)}
+        onReset={resetEggs}
+        onReplayMissionPassed={triggerMissionPassed}
+      />
+
+      {/* GTA: San Andreas Full-Screen "MISSION PASSED! RESPECT +" Banner on 10/10 */}
+      {missionPassedVisible && (
+        <div
+          onClick={() => setMissionPassedVisible(false)}
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/55 backdrop-blur-[2px] cursor-pointer px-4"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="animate-mission-passed flex flex-col items-center text-center select-none">
+            <div
+              className="font-gta text-5xl sm:text-7xl leading-none tracking-wide text-[#F4A51C]"
+              style={{
+                WebkitTextStroke: '5px #000000',
+                filter: 'drop-shadow(0 5px 0 rgba(0,0,0,0.85))',
+              }}
+            >
+              mission passed!
+            </div>
+            <div
+              className="mt-1 font-gta text-3xl sm:text-5xl leading-none tracking-wide text-[#FFFFFF]"
+              style={{
+                WebkitTextStroke: '4px #000000',
+                filter: 'drop-shadow(0 4px 0 rgba(0,0,0,0.85))',
+              }}
+            >
+              Respect +
+            </div>
+            <div className="mt-4 rounded border border-amber-400/50 bg-zinc-950/85 px-3 py-1 font-mono-code text-[11px] text-amber-200">
+              10 / 10 EASTER EGGS FOUND
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Cmd+K Command Palette */}
       <CommandPalette

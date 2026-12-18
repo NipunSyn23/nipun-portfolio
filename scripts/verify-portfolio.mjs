@@ -42,6 +42,22 @@ const vercelCfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'ut
 assert(vercelCfg.framework === 'vite', 'vercel.json framework must be vite')
 assert(vercelCfg.outputDirectory === 'dist', 'vercel.json outputDirectory must be dist')
 
+// 5. Enforce zero em dashes anywhere in user-facing UI source
+function scanForEmDashes(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      scanForEmDashes(full)
+    } else if (/\.(ts|tsx|css)$/.test(entry.name)) {
+      const content = fs.readFileSync(full, 'utf-8')
+      if (content.includes('—')) {
+        failures.push(`Em dash (—) found in ${path.relative(ROOT, full)}`)
+      }
+    }
+  }
+}
+scanForEmDashes(path.join(ROOT, 'src'))
+
 if (failures.length > 0) {
   console.error('Portfolio verification failed:')
   for (const f of failures) console.error(`  - ${f}`)

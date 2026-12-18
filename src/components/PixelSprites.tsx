@@ -72,7 +72,7 @@ export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ c
     <rect x="13" y="46" width="3" height="1" fill="#F59E0B" opacity="0.2" />
     <rect x="138" y="44" width="3" height="1" fill="#F59E0B" opacity="0.25" />
 
-    {/* THE MATHEMATICAL BRIDGE — Iconic Tangent & Radial Timber Trusses */}
+    {/* THE MATHEMATICAL BRIDGE: Iconic Tangent & Radial Timber Trusses */}
     {/* Stone abutments */}
     <rect x="26" y="34" width="10" height="12" fill="#3F3F46" />
     <rect x="124" y="34" width="10" height="12" fill="#3F3F46" />
@@ -122,7 +122,7 @@ export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ c
 )
 
 /**
- * Break-the-Frame Pixel Avatar (40x44) — Nipun doing keepy-ups with real gravity physics!
+ * Break-the-Frame Pixel Avatar (40x44): Nipun doing keepy-ups with real gravity physics!
  * `ballOffsetY` (px, negative = upward) and `ballRotation` (deg) are driven by a rAF physics loop,
  * while `footLift` (0..1) raises his instep directly underneath the ball on each tap.
  */
@@ -383,7 +383,7 @@ export const ProjectSprite: React.FC<{ sprite: ProjectSpriteKey; className?: str
 }
 
 /**
- * The Beatles — Abbey Road Pixel Crosswalk Divider
+ * The Beatles: Abbey Road Pixel Crosswalk Divider
  */
 export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
@@ -444,7 +444,7 @@ export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className =
 
 /**
  * Fender Stratocaster Pixel Sprite (24x56)
- * Propped against the bookshelf — monochrome at rest, sunburst + maple on hover!
+ * Propped against the bookshelf: monochrome at rest, sunburst + maple on hover!
  */
 export const PixelStratocaster: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg
@@ -575,6 +575,76 @@ export const PixelRowingShell: React.FC<{ className?: string }> = ({ className =
 )
 
 /**
+ * Rafa Nadal Left-Handed Topspin Forehand Winner on Roland-Garros Clay (32x24)
+ * When `swinging` is true, Rafa whips his left-handed buggy-whip forehand overhead
+ * and launches a neon-yellow pixel tennis ball across the clay baseline!
+ */
+export const PixelRafaForehand: React.FC<{ swinging: boolean; className?: string }> = ({
+  swinging,
+  className = '',
+}) => (
+  <svg
+    viewBox="0 0 32 24"
+    className={`pixel-art overflow-visible ${className}`}
+    aria-label="Rafa Nadal hitting a left-handed forehand winner on clay"
+  >
+    {/* Roland-Garros Terracotta Clay Court Baseline */}
+    <rect x="1" y="19" width="30" height="4" fill="#C25927" />
+    <rect x="2" y="20" width="28" height="1" fill="#FAFAFA" opacity="0.8" />
+
+    {/* === PIXEL RAFA NADAL (Left-handed, bandana, sleeveless kit) === */}
+    {/* Head + iconic headband / bandana */}
+    <rect x="8" y="4" width="4" height="4" fill="#E5A97C" />
+    <rect x="7" y="3" width="6" height="2" fill="#27272A" />
+    {/* Signature white bandana + trailing knot */}
+    <rect x="7" y="4" width="6" height="1" fill="#FAFAFA" />
+    <rect x="6" y="5" width="1" height="1" fill="#FAFAFA" />
+
+    {/* Sleeveless clay-court kit */}
+    <rect x="7" y="8" width="6" height="6" fill="#18181B" />
+    <rect x="8" y="9" width="4" height="4" fill="#F97316" />
+
+    {/* Athletic shorts & clay-court stance */}
+    <rect x="7" y="14" width="6" height="3" fill="#FAFAFA" />
+    <rect x="7" y="17" width="2" height="3" fill="#E5A97C" />
+    <rect x="11" y="17" width="2" height="3" fill="#E5A97C" />
+    <rect x="6" y="19" width="3" height="1" fill="#FAFAFA" />
+    <rect x="11" y="19" width="3" height="1" fill="#FAFAFA" />
+
+    {/* Left-Handed Racquet Arm + Buggy-Whip Follow-Through! */}
+    {swinging ? (
+      <g>
+        {/* Left arm whipped high overhead (signature buggy-whip forehand!) */}
+        <rect x="12" y="5" width="2" height="4" fill="#E5A97C" />
+        {/* Racquet handle & head whipped above head */}
+        <rect x="12" y="2" width="1" height="3" fill="#18181B" />
+        <rect x="10" y="0" width="5" height="3" fill="#FACC15" />
+        <rect x="11" y="1" width="3" height="1" fill="#18181B" />
+      </g>
+    ) : (
+      <g>
+        {/* Ready forehand coil */}
+        <rect x="13" y="9" width="2" height="3" fill="#E5A97C" />
+        <rect x="15" y="10" width="2" height="1" fill="#18181B" />
+        <rect x="17" y="8" width="3" height="4" fill="#FACC15" />
+        <rect x="18" y="9" width="1" height="2" fill="#18181B" />
+      </g>
+    )}
+
+    {/* Neon-Yellow Pixel Tennis Ball launching as a forehand winner! */}
+    {swinging ? (
+      <g className="animate-forehand-winner">
+        {/* Topspin motion trail */}
+        <rect x="15" y="10" width="2" height="1" fill="#BEF264" opacity="0.55" />
+        <rect x="18" y="9" width="2" height="2" fill="#D9F99D" />
+      </g>
+    ) : (
+      <rect x="22" y="11" width="2" height="2" fill="#BEF264" />
+    )}
+  </svg>
+)
+
+/**
  * Rafa Nadal Clay Court 14x Trophy Pixel Sprite
  */
 export const PixelClayTrophy: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -618,7 +688,7 @@ export const PixelLectureMonitor: React.FC<{ className?: string }> = ({ classNam
 )
 
 /**
- * Pixel Open Book (16x16 — matches PixelLectureMonitor & PixelHeadphones)
+ * Pixel Open Book (16x16: matches PixelLectureMonitor & PixelHeadphones)
  */
 export const PixelOpenBook: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-hidden="true">
@@ -636,7 +706,7 @@ export const PixelOpenBook: React.FC<{ className?: string }> = ({ className = ''
 )
 
 /**
- * Pixel Studio Headphones (16x16 — matches PixelLectureMonitor & PixelOpenBook)
+ * Pixel Studio Headphones (16x16: matches PixelLectureMonitor & PixelOpenBook)
  */
 export const PixelHeadphones: React.FC<{ className?: string }> = ({ className = '' }) => (
   <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-hidden="true">
@@ -653,7 +723,7 @@ export const PixelHeadphones: React.FC<{ className?: string }> = ({ className = 
 )
 
 /**
- * Pixel-Art Tribute to "The Hunters in the Snow" (1565) — Pieter Bruegel the Elder
+ * Pixel-Art Tribute to "The Hunters in the Snow" (1565): Pieter Bruegel the Elder
  * 120x80 crisp pixel composition: winter teal sky, jagged Alpine peaks, frozen skating ponds,
  * gabled Dutch village, inn fire on the left, bare dark winter trees with perched birds,
  * and the 3 hunters with their hounds descending the snowy slope.
@@ -895,7 +965,103 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
 )
 
 /**
- * Favourite Games Pixel Icons (32x32 — bold, high-contrast, immediately recognizable)
+ * Sir Alex Ferguson Lifting the Premier League Trophy Pixel Divider
+ * Sibling to Abbey Road & Duolingo dividers: placed right above [01 // BUILD DECK].
+ * Click to make Sir Alex raise the Premier League trophy overhead with golden confetti!
+ */
+export const SirAlexDivider: React.FC<{ lifting: boolean; className?: string }> = ({
+  lifting,
+  className = '',
+}) => (
+  <svg
+    viewBox="0 0 180 34"
+    className={`pixel-art w-full max-w-[360px] h-auto overflow-visible ${className}`}
+    aria-label="Sir Alex Ferguson lifting the Premier League trophy"
+  >
+    {/* Subtle touchline dashes on left & right */}
+    {[12, 24, 36, 48, 60].map((x) => (
+      <rect key={x} x={x} y="27" width="6" height="2" fill="currentColor" opacity="0.22" />
+    ))}
+    {[114, 126, 138, 150, 162].map((x) => (
+      <rect key={x} x={x} y="27" width="6" height="2" fill="currentColor" opacity="0.22" />
+    ))}
+
+    {/* === SIR ALEX FERGUSON (Center, x=83..97) === */}
+    <g transform="translate(83, 9)">
+      {/* Iconic swept silver-grey hair */}
+      <rect x="4" y="1" width="6" height="2" fill="#E4E4E7" />
+      <rect x="3" y="2" width="8" height="2" fill="#D4D4D8" />
+      {/* Face */}
+      <rect x="4" y="4" width="6" height="4" fill="#E5A97C" />
+      <rect x="5" y="5" width="1" height="1" fill="#09090B" />
+      <rect x="8" y="5" width="1" height="1" fill="#09090B" />
+      {/* Tailored dark manager overcoat + crisp white shirt + Man Utd red tie */}
+      <rect x="3" y="8" width="8" height="10" fill="#18181B" />
+      <rect x="4" y="8" width="6" height="9" fill="#27272A" />
+      <rect x="6" y="8" width="2" height="2" fill="#FAFAFA" />
+      <rect x="6" y="10" width="2" height="5" fill="#DA291C" />
+      {/* Trousers & shoes */}
+      <rect x="4" y="18" width="2" height="4" fill="#09090B" />
+      <rect x="8" y="18" width="2" height="4" fill="#09090B" />
+
+      {/* Arms (raised high when lifting the trophy!) */}
+      {lifting ? (
+        <g>
+          <rect x="1" y="2" width="2" height="8" fill="#27272A" />
+          <rect x="11" y="2" width="2" height="8" fill="#27272A" />
+          <rect x="1" y="0" width="2" height="2" fill="#E5A97C" />
+          <rect x="11" y="0" width="2" height="2" fill="#E5A97C" />
+        </g>
+      ) : (
+        <g>
+          <rect x="1" y="9" width="2" height="6" fill="#27272A" />
+          <rect x="11" y="9" width="2" height="6" fill="#27272A" />
+          <rect x="1" y="14" width="2" height="2" fill="#E5A97C" />
+          <rect x="11" y="14" width="2" height="2" fill="#E5A97C" />
+        </g>
+      )}
+    </g>
+
+    {/* === PREMIER LEAGUE TROPHY (Lifts overhead cleanly on click!) === */}
+    <g
+      className="transition-transform duration-500 ease-out"
+      style={{
+        transform: lifting ? 'translate(-8px, -11px)' : 'translate(0px, 0px)',
+      }}
+    >
+      {/* Golden crown lid */}
+      <rect x="96" y="12" width="4" height="1" fill="#FACC15" />
+      <rect x="95" y="13" width="6" height="1" fill="#EAB308" />
+      {/* Silver cup body & handles */}
+      <rect x="95" y="14" width="6" height="5" fill="#E4E4E7" />
+      <rect x="96" y="14" width="2" height="5" fill="#FAFAFA" />
+      <rect x="94" y="15" width="1" height="3" fill="#A1A1AA" />
+      <rect x="101" y="15" width="1" height="3" fill="#A1A1AA" />
+      {/* Fluttering Man Utd Red & White Ribbons */}
+      <rect x="93" y="17" width="1" height="3" fill="#DA291C" />
+      <rect x="102" y="17" width="1" height="3" fill="#DA291C" />
+      <rect x="93" y="20" width="1" height="1" fill="#FAFAFA" />
+      <rect x="102" y="20" width="1" height="1" fill="#FAFAFA" />
+      {/* Stem & dark malachite base */}
+      <rect x="97" y="19" width="2" height="2" fill="#A1A1AA" />
+      <rect x="95" y="21" width="6" height="2" fill="#18181B" />
+    </g>
+
+    {/* Celebratory golden & red pixel sparks when lifting */}
+    {lifting && (
+      <g>
+        <rect x="78" y="4" width="2" height="2" fill="#FACC15" />
+        <rect x="101" y="3" width="2" height="2" fill="#DA291C" />
+        <rect x="74" y="11" width="1" height="1" fill="#DA291C" />
+        <rect x="106" y="9" width="1" height="1" fill="#FACC15" />
+        <rect x="90" y="0" width="2" height="1" fill="#FEF08A" />
+      </g>
+    )}
+  </svg>
+)
+
+/**
+ * Favourite Games Pixel Icons (32x32: bold, high-contrast, immediately recognizable)
  * - gta-sa: Retro pixel pistol + Grove Street green spray-paint can
  * - fifa-14: Iconic PlayStation DualShock controller with △ ○ × □ face buttons
  * - ac-syndicate: Signature pointed Assassin's Creed hood with shadowed eyes & crimson trim
@@ -1344,7 +1510,7 @@ export const PixelSprayCanMini: React.FC<{ className?: string; spraying?: boolea
 )
 
 /**
- * Rival Purple "BALLAS" Pixel Graffiti Tag (68x42 — exact same grid as PixelGroveGraffiti!)
+ * Rival Purple "BALLAS" Pixel Graffiti Tag (68x42: exact same grid as PixelGroveGraffiti!)
  * Clearly visible before spraying, and peeks through underneath the green GROVE ST. 4-LIFE tag after spraying!
  */
 export const PixelBallasTag: React.FC<{ className?: string }> = ({ className = '' }) => (

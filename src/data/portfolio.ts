@@ -81,8 +81,7 @@ export const PROFILE = {
   handle: '#CURIOUS-BUILDER',
   college: "QUEENS' COLLEGE, CAMBRIDGE",
   location: 'Cambridge, UK',
-  // Easily editable bio line
-  bio: "Curious person with a lot of interests, always eager to learn. Background in tech, drawn to product thinking—building small tools to scratch real itches, rowing on the Cam, and chasing good stories.",
+  bio: 'Curious person with a lot of interests, always eager to learn. I come from a tech background, enjoy building small tools for my own problems, row on the Cam, and read a bit of everything.',
   status: 'EXPLORING PRODUCT & BUILDING',
   email: 'nipuntewari11@gmail.com',
   resumeUrl: '/resume.pdf',
@@ -101,13 +100,12 @@ export const PROJECTS: ProjectItem[] = [
     tag: 'WEB APP · READING',
     status: 'COMING SOON',
     sprite: 'readingmap',
-    tagline: 'Turn scattered books and highlights into a visual map of ideas.',
+    tagline: 'A visual way to map out books, notes, and how ideas connect.',
     problem:
-      'Reading great books is easy to forget when notes live in isolated lists. I wanted a way to see how ideas, themes, and authors connect over time.',
+      'I read a lot, but my highlights end up buried in separate lists and I forget how different books tie together.',
     tradeoff:
-      'Prioritized a fast visual canvas and frictionless book logging over heavy social feeds or complex Goodreads imports in v1.',
-    whatsNext:
-      'Smart theme clustering across books and a lightweight shareable shelf embed.',
+      'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
+    whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
     stack: ['React', 'TypeScript', 'Tailwind'],
     demoUrl: '#demo-readingmap',
     accentHex: '#38BDF8',
@@ -118,13 +116,12 @@ export const PROJECTS: ProjectItem[] = [
     tag: 'AI TOOL · PODCASTS',
     status: 'COMING SOON',
     sprite: 'podmind',
-    tagline: 'Capture, synthesize, and revisit the best moments from long-form podcasts.',
+    tagline: 'Save and revisit the best parts of long-form podcasts.',
     problem:
-      'Long episodes (like Acquired or deep history dives) are packed with mental models that vanish the moment the episode ends.',
+      'Long episodes like Acquired or history deep dives are full of good ideas that I usually forget a week later.',
     tradeoff:
-      'Focused on crisp episode takeaways and searchable key moments rather than trying to replace a full podcast player.',
-    whatsNext:
-      'Cross-episode knowledge graph and spaced-repetition digest emails.',
+      'Focused on crisp episode takeaways and searchable moments rather than trying to build another podcast player.',
+    whatsNext: 'Linking related moments across episodes and a simple weekly recap.',
     stack: ['Next.js', 'AI', 'Postgres'],
     demoUrl: '#demo-podmind',
     accentHex: '#A78BFA',
@@ -135,13 +132,12 @@ export const PROJECTS: ProjectItem[] = [
     tag: 'WORKFLOW · CAREER',
     status: 'COMING SOON',
     sprite: 'jobpilot',
-    tagline: 'A calm, structured command center for tracking applications and outreach.',
+    tagline: 'A simple workspace for tracking applications, referrals, and follow-ups.',
     problem:
-      'Spreadsheets break down during an active PM job search—follow-ups slip, referral context gets lost, and prep feels chaotic.',
+      'Spreadsheets get messy fast during a job search. Follow-ups slip, referral notes get scattered, and prep feels chaotic.',
     tradeoff:
-      'Kept the pipeline intentionally opinionated with quick keyboard actions instead of bloated CRM customization.',
-    whatsNext:
-      'Interview prep rubrics per company and automated follow-up nudges.',
+      'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
+    whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
     stack: ['React', 'Node.js', 'SQL'],
     demoUrl: '#demo-jobpilot',
     accentHex: '#34D399',
@@ -152,13 +148,12 @@ export const PROJECTS: ProjectItem[] = [
     tag: 'CHROME EXT · LEARNING',
     status: 'COMING SOON',
     sprite: 'youtube-notes',
-    tagline: 'Timestamped, structured study notes right alongside any YouTube lecture.',
+    tagline: 'Take timestamped notes right beside any YouTube lecture.',
     problem:
-      'Switching tabs between a technical video and a notes app breaks flow and makes it painful to jump back to exact explanations.',
+      'Jumping back and forth between a lecture tab and a notes app breaks focus, and finding the exact timestamp later is annoying.',
     tradeoff:
-      'Designed as an ultra-lightweight side companion with instant timestamp capture rather than a full video editor.',
-    whatsNext:
-      'One-click Markdown/Notion export and AI chapter summaries.',
+      'Built it as a lightweight side panel with one-click timestamps rather than a bloated note editor.',
+    whatsNext: 'One-click Markdown export and quick chapter summaries.',
     stack: ['Chrome API', 'TypeScript', 'React'],
     demoUrl: '#demo-youtube-notes',
     accentHex: '#FB7185',
@@ -177,7 +172,7 @@ export const BOOKS: BookItem[] = [
     accentHex: '#EF4444',
     secondaryHex: '#F59E0B',
     takeaway:
-      'A masterclass in economy of language. Every sentence carries weight—a reminder that incentives and power dynamics quietly reshape every system.',
+      'Short, sharp, and hard to forget. Still the clearest book I have read on how power and incentives quietly twist even the best intentions.',
     favoriteLine: '“All animals are equal, but some animals are more equal than others.”',
   },
   {
@@ -191,7 +186,7 @@ export const BOOKS: BookItem[] = [
     accentHex: '#F59E0B',
     secondaryHex: '#38BDF8',
     takeaway:
-      'Unforgettable narrative perspective. Proof that framing and voice can turn even the heaviest moments in history into something deeply human.',
+      'Told from an unusual perspective, and it somehow makes a very dark period in history feel deeply personal and human.',
     favoriteLine: '“I have hated the words and I have loved them, and I hope I have made them right.”',
   },
   {
@@ -205,7 +200,7 @@ export const BOOKS: BookItem[] = [
     accentHex: '#10B981',
     secondaryHex: '#EAB308',
     takeaway:
-      'Razor-sharp wit wrapped around a timeless warning about vanity, aesthetics, and the hidden cost of chasing surface appearances.',
+      'Smart, funny, and uncomfortable in the best way. Wilde packs more into one sentence than most books fit into a chapter.',
     favoriteLine: '“To define is to limit.”',
   },
 ]
@@ -218,7 +213,7 @@ export const PODCASTS: PodcastItem[] = [
     category: 'HISTORY',
     accentHex: '#F97316',
     whyILoveIt:
-      'Deep, nuanced storytelling on pivotal historical turning points—shows how human psychology, incentives, and accidents shape the world.',
+      'Great storytelling on messy turning points in history. Very easy to get hooked on.',
     currentlyListening: true,
   },
   {
@@ -228,7 +223,7 @@ export const PODCASTS: PodcastItem[] = [
     category: 'BUSINESS & TECH',
     accentHex: '#38BDF8',
     whyILoveIt:
-      'The gold standard for dissecting how iconic companies and products were actually built—strategy, distribution, and lucky breaks.',
+      'Long, thorough breakdowns of how big companies actually got built. My go-to for long walks.',
   },
   {
     id: 'coffee-break-spanish',
@@ -237,7 +232,7 @@ export const PODCASTS: PodcastItem[] = [
     category: 'LANGUAGE',
     accentHex: '#FACC15',
     whyILoveIt:
-      'Bite-sized daily immersion—a great reminder that consistency beats intensity when learning anything new (plus, ¡Vamos Rafa!).',
+      'Short daily episodes that actually stick. A big part of keeping my Spanish going over the last few years.',
   },
 ]
 
@@ -246,8 +241,7 @@ export const ARTICLES: ArticleItem[] = [
     id: 'crumb-003',
     issue: '#03',
     title: 'audiocrumb#003: It Started With a Song on a Pen Drive. It Ended With the IRA.',
-    subtitle:
-      'A curiosity-led detour tracing an unexpected thread from a song on a pen drive all the way to the IRA.',
+    subtitle: 'Tracing an unexpected thread from a song on a pen drive all the way to the IRA.',
     date: 'Jun 2025',
     readTime: 'Audio Crumb',
     tag: 'HISTORY & MUSIC',
@@ -256,7 +250,7 @@ export const ARTICLES: ArticleItem[] = [
   {
     id: 'crumb-005',
     issue: '#05',
-    title: 'audiocrumb#005: Game, Set, Match — The Beauty and Brutality of Tennis',
+    title: 'audiocrumb#005: Game, Set, Match: The Beauty and Brutality of Tennis',
     subtitle: 'What Tennis Taught Me About Love, Loss, and Starting at Zero',
     date: 'Jun 2025',
     readTime: 'Audio Crumb',
@@ -266,9 +260,8 @@ export const ARTICLES: ArticleItem[] = [
   {
     id: 'crumb-007',
     issue: '#07',
-    title: 'crumb#007: Behind the Vault Door — The Real Story of Stockholm Syndrome',
-    subtitle:
-      'How a bank robbery became a nation’s live drama and the beginning of a legend.',
+    title: 'crumb#007: Behind the Vault Door: The Real Story of Stockholm Syndrome',
+    subtitle: 'How a bank robbery became a nation’s live drama and the beginning of a legend.',
     date: 'Jun 2025',
     readTime: '9 min read',
     tag: 'HISTORY & PSYCH',
@@ -285,33 +278,8 @@ export const LECTURES: LectureItem[] = [
     topic: 'POLITICAL ECONOMY',
     status: 'WATCHING',
     progress: 55,
-    takeaway:
-      'Tracing how modern institutions, political incentives, and global power shifts actually work beneath the headlines.',
+    takeaway: 'Good lectures on how institutions, elections, and global politics actually play out.',
     url: 'https://youtube.com/playlist?list=PLh9mgdi4rNeyViG2ar68jkgEi4y6doNZy&si=Wtuy4xECcFeuX_X1',
-  },
-  {
-    id: 'lec-3b1b-calculus',
-    courseCode: 'YT-02',
-    title: 'Essence of Calculus',
-    source: '3Blue1Brown',
-    topic: 'MATHEMATICS',
-    status: 'WATCHING',
-    progress: 60,
-    takeaway:
-      'Visual intuition over rote formulas—the gold standard for turning abstract ideas into crystal-clear mental models.',
-    url: 'https://youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr&si=YSkinORU9CsOyQB4',
-  },
-  {
-    id: 'lec-oxford-phil',
-    courseCode: 'YT-03',
-    title: 'General Philosophy',
-    source: 'University of Oxford',
-    topic: 'PHILOSOPHY',
-    status: 'COMPLETED',
-    progress: 100,
-    takeaway:
-      'Skepticism, knowledge, free will, and mind—a great workout in questioning first principles (even as a Cambridge student).',
-    url: 'https://youtube.com/playlist?list=PL2FEB728FF960FBD9&si=Zio6zkS1MIdYQR-t',
   },
 ]
 
@@ -322,20 +290,20 @@ export const CURRENTLY = {
     source: 'YaleCourses',
     topic: 'POLITICAL ECONOMY',
     progress: 55,
-    note: 'Tracing how modern institutions, political incentives, and global power shifts actually work beneath the headlines.',
+    note: 'Good lectures on how institutions, elections, and global politics actually play out.',
     url: 'https://youtube.com/playlist?list=PLh9mgdi4rNeyViG2ar68jkgEi4y6doNZy&si=Wtuy4xECcFeuX_X1',
   },
   reading: {
     title: 'The Master and Margarita',
     author: 'Mikhail Bulgakov',
     progress: 35,
-    note: 'Wickedly sharp Soviet satire, chaos, and surrealism—the devil arrives in Moscow with a giant talking black cat.',
+    note: 'Strange, funny Soviet satire about the devil showing up in Moscow with a giant talking black cat.',
   },
   listening: {
     title: 'Formula 1: The History and Business',
     show: 'Acquired',
     category: 'BUSINESS & SPORT',
-    note: 'How a niche European racing championship turned into a global media, engineering, and commercial juggernaut.',
+    note: 'How a European racing series turned into a massive global business.',
     url: 'https://podcasts.apple.com/in/podcast/acquired/id1050462261?i=1000752750417',
   },
 }
@@ -348,7 +316,7 @@ export const GAMES: GameItem[] = [
     year: '2004',
     tag: 'GROVE STREET · OPEN WORLD',
     accentHex: '#22C55E',
-    note: '“Grove Street, home.” Endless curiosity, cheat codes, Los Santos radio, and the first game world that felt truly alive.',
+    note: 'Grove Street, home. Cheat codes, Los Santos radio, and the first open world I got completely lost in.',
   },
   {
     id: 'fifa-14',
@@ -357,7 +325,7 @@ export const GAMES: GameItem[] = [
     year: '2013',
     tag: 'DREAMING · CAREER MODE',
     accentHex: '#38BDF8',
-    note: 'Peak FIFA soundtrack (Smallpools’ Dreaming on loop), late-night Career Mode rebuilds, and classic Rooney volleys.',
+    note: 'Peak FIFA soundtrack (Dreaming on loop), late-night Career Mode, and Rooney volleys.',
   },
   {
     id: 'ac-syndicate',
@@ -366,7 +334,7 @@ export const GAMES: GameItem[] = [
     year: '2015',
     tag: 'VICTORIAN LONDON',
     accentHex: '#EAB308',
-    note: 'Ziplining across Victorian London rooftops, industrial-era history, and the Thames rendered in unforgettable detail.',
+    note: 'Climbing around Victorian London rooftops and ziplining across the Thames.',
   },
 ]
 
@@ -376,8 +344,7 @@ export const FAVORITE_ART = {
   year: '1565',
   medium: 'Oil on wood',
   museum: 'Kunsthistorisches Museum, Vienna',
-  note:
-    'A whole winter world held inside a single frame—weary hunters and hounds descending past bare trees, the warmth of the inn fire on the left, tiny skaters across frozen ponds below, and jagged peaks rising into a cold pale sky. Every time you zoom in, there is another human story unfolding.',
+  note: 'There is an entire winter day happening inside one painting. Tired hunters walking down the hill, people warming up by the inn fire, tiny skaters on the frozen ponds below, and sharp mountains in the back. Every time you look closer, you spot something new.',
 }
 
 export const SPANISH_STREAK = '1,145'
@@ -386,11 +353,11 @@ export const SPANISH_XP = '390,355'
 export const LEXICON = {
   englishWord: {
     term: 'Cwtch',
-    note: 'A warm hug or a safe, cozy little haven',
+    note: 'A warm hug or a safe, cozy little spot',
   },
   spanishPhrase: {
     term: '¿Qué pasa?',
-    note: 'Effortless everyday Spanish',
+    note: 'Everyday Spanish',
   },
   motto: {
     term: '“Be curious, not judgmental.”',

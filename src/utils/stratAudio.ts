@@ -446,3 +446,65 @@ export function playUnitedChant() {
     [0.08, 0.32, 0.58, 1.04, 1.28, 1.54],
   )
 }
+
+/**
+ * Crisp tennis racquet string "POP!" for Rafa Nadal's left-handed topspin forehand winner.
+ */
+export function playTennisPop() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass()
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume()
+    }
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // Tight string-bed thwack
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(340, now)
+    osc.frequency.exponentialRampToValueAtTime(115, now + 0.085)
+
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.008)
+    gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.11)
+
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.12)
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+let missionAudio: HTMLAudioElement | null = null
+
+/**
+ * Plays the real GTA: San Andreas "MISSION PASSED! RESPECT +" audio clip (/mission-passed.mp3)
+ * when a visitor unlocks all 10/10 Easter eggs!
+ */
+export function playMissionPassed() {
+  try {
+    if (missionAudio) {
+      missionAudio.pause()
+      missionAudio.currentTime = 0
+    } else {
+      missionAudio = new Audio('/mission-passed.mp3')
+    }
+    missionAudio.volume = 0.75
+    missionAudio.play().catch(() => {
+      // Ignore autoplay errors if browser blocks audio
+    })
+  } catch {
+    // Ignore audio errors
+  }
+}

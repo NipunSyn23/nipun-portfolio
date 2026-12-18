@@ -8,21 +8,21 @@ const HEAVY_ROTATION = [
     index: '01',
     artist: 'RHCP',
     song: 'SNOW (HEY OH)',
-    reason: 'Snow (Hey Oh) — My favourite guitar riff of all time.',
+    reason: 'Snow (Hey Oh): My favourite guitar riff of all time.',
   },
   {
     id: 'beatles-all-my-loving',
     index: '02',
     artist: 'THE BEATLES',
     song: 'ALL MY LOVING',
-    reason: 'All My Loving — My favourite Beatles song.',
+    reason: 'All My Loving: My favourite Beatles song.',
   },
   {
     id: 'fifa-dreaming',
     index: '03',
     artist: 'SMALLPOOLS',
     song: 'DREAMING',
-    reason: 'Dreaming (FIFA 14) — My favourite FIFA song of all time.',
+    reason: 'Dreaming (FIFA 14): My favourite FIFA song of all time.',
   },
 ] as const
 
@@ -75,7 +75,7 @@ export const CassetteRack: React.FC<{ liveStreak?: number | null }> = ({ liveStr
                   ) : isSpanish ? (
                     <span
                       className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-pixel text-[9px] text-[var(--ink-primary)]"
-                      title="Duolingo Spanish streak — 3+ years daily"
+                      title="Duolingo Spanish streak (3+ years daily)"
                     >
                       <PixelFlame className="mono-to-color h-3 w-2.5" />
                       {streakLabel}
@@ -107,7 +107,7 @@ export const CassetteRack: React.FC<{ liveStreak?: number | null }> = ({ liveStr
         })}
       </div>
 
-      {/* On Repeat Music Strip — RHCP (Snow), The Beatles (All My Loving), & FIFA (Dreaming) */}
+      {/* On Repeat Music Strip: RHCP (Snow), The Beatles (All My Loving), & FIFA (Dreaming) */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         {HEAVY_ROTATION.map((track) => (
           <button

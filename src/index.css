@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Swiss Paper & Ink (Light Mode — Teenage Engineering / Geist / Kinfolk) */
+    /* Swiss Paper & Ink (Light Mode) */
     --bg-canvas: #F9F9F8;
     --bg-surface: #FFFFFF;
     --bg-elevated: #F2F2F0;
@@ -17,7 +17,7 @@
   }
 
   .dark {
-    /* Obsidian & Chalk (Dark Mode — Linear / Vercel / Nothing OS) */
+    /* Obsidian & Chalk (Dark Mode) */
     --bg-canvas: #09090B;
     --bg-surface: #111113;
     --bg-elevated: #18181B;
@@ -314,4 +314,63 @@
 
 .animate-graffiti-reveal {
   animation: graffitiSprayIn 1.1s linear forwards;
+}
+
+@keyframes forehandWinner {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(11px, -6px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(24px, -2px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes missionPassedPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  24% {
+    transform: scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+.animate-forehand-winner {
+  animation: forehandWinner 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@font-face {
+  font-family: 'Pricedown';
+  src: url('/fonts/pricedown-bl.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-gta {
+  font-family: 'Pricedown', Impact, 'Arial Black', sans-serif;
+  paint-order: stroke fill;
+  -webkit-font-smoothing: antialiased;
+}
+
+.animate-mission-passed {
+  animation: missionPassedPop 7.2s ease-out forwards;
 }

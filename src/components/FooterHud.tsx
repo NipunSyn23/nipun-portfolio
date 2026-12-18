@@ -1,10 +1,14 @@
 import React, { useState } from 'react'
 import { Github, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
-import { BadgeFootball, PixelClayTrophy, PixelChaiCup } from './PixelSprites'
-import { playRooneyChant, playUnitedChant } from '../utils/stratAudio'
+import type { EasterEggId } from '../data/easterEggs'
+import { BadgeFootball, PixelRafaForehand, PixelChaiCup } from './PixelSprites'
+import { playRooneyChant, playUnitedChant, playTennisPop } from '../utils/stratAudio'
 
-export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToast }) => {
+export const FooterHud: React.FC<{
+  onToast?: (msg: string) => void
+  onUnlockEgg?: (id: EasterEggId) => void
+}> = ({ onToast, onUnlockEgg }) => {
   const [juggles, setJuggles] = useState(0)
   const [bestJuggles, setBestJuggles] = useState<number>(() => {
     try {
@@ -16,20 +20,31 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
   })
   const [bouncing, setBouncing] = useState(false)
   const [vamosActive, setVamosActive] = useState(false)
+  const [rafaSwinging, setRafaSwinging] = useState(false)
   const [chaiCups, setChaiCups] = useState(1)
+
+  const handleRafaForehand = () => {
+    playTennisPop()
+    setVamosActive(true)
+    setRafaSwinging(false)
+    requestAnimationFrame(() => setRafaSwinging(true))
+    setTimeout(() => setRafaSwinging(false), 600)
+    onUnlockEgg?.('vamos-rafa')
+  }
   const [tummyUpset, setTummyUpset] = useState(false)
 
   const handleChaiClick = () => {
     if (chaiCups >= 6) {
       setTummyUpset(true)
-      onToast?.('Stop! 6 cups of chai is the limit — my tummy is upset now.')
+      onToast?.('Stop! 6 cups of chai is the limit. My tummy is upset now.')
       return
     }
     const next = chaiCups + 1
     setChaiCups(next)
     if (next === 6) {
       setTummyUpset(true)
-      onToast?.('6 cups of chai — okay, my tummy is upset now!')
+      onUnlockEgg?.('chai-limit')
+      onToast?.('6 cups of chai. Okay, my tummy is upset now!')
     }
   }
 
@@ -38,9 +53,11 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
       const next = j + 1
       if (next === 10) {
         playRooneyChant()
+        onUnlockEgg?.('rooney-10')
         onToast?.('♪ STRETFORD END: “ROO-NEY! ROO-NEY!” (#10) ♪')
       } else if (next === 20 || (next > 0 && next % 20 === 0)) {
         playUnitedChant()
+        onUnlockEgg?.('united-20')
         onToast?.('♪ OLD TRAFFORD: “U-NI-TED! U-NI-TED!” (20×) ♪')
       }
       if (next > bestJuggles) {
@@ -95,9 +112,9 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
                 {juggles === 0
                   ? 'Click to juggle · Hit 10 (Rooney) or 20 (GGMU)'
                   : isRooney
-                    ? '10 — Wayne Rooney. Overhead kick energy.'
+                    ? '10 · Wayne Rooney. Overhead kick energy.'
                     : isTwenty
-                      ? '20 — Theatre of Dreams. See you 27 Dec.'
+                      ? '20 · Theatre of Dreams. See you 27 Dec.'
                       : `Touches: ${juggles} · Left winger`}
               </p>
             </div>
@@ -114,14 +131,17 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
           </div>
         </button>
 
-        {/* Rafa Nadal 14x Clay Court Grit */}
+        {/* Rafa Nadal 14x Clay Court Forehand Winner */}
         <button
           type="button"
-          onClick={() => setVamosActive((v) => !v)}
-          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none"
+          onClick={handleRafaForehand}
+          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none cursor-pointer"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <PixelClayTrophy className="mono-to-color h-8 w-8 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+            <PixelRafaForehand
+              swinging={rafaSwinging}
+              className="mono-to-color h-9 w-11 shrink-0"
+            />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-xs text-[var(--ink-primary)]">
@@ -136,7 +156,7 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
               <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
                 {vamosActive
                   ? '“I play each point like my life depends on it.”'
-                  : 'Relentless point-by-point focus — click for mantra'}
+                  : 'Click for a left-handed topspin forehand winner'}
               </p>
             </div>
           </div>
@@ -159,8 +179,8 @@ export const FooterHud: React.FC<{ onToast?: (msg: string) => void }> = ({ onToa
             }`}
             title={
               tummyUpset
-                ? 'My tummy is upset now — no more chai!'
-                : 'Powered by chai — click to pour another cup'
+                ? 'My tummy is upset now. No more chai!'
+                : 'Powered by chai. Click to pour another cup'
             }
           >
             <PixelChaiCup className="mono-to-color h-4 w-4" />

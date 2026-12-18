@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, FileText, Linkedin } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
+import type { EasterEggId } from '../data/easterEggs'
 import {
   MathematicalBridgeBackdrop,
   PixelHeroAvatar,
@@ -26,7 +27,7 @@ const BADGES = [
   {
     id: 'rowing',
     label: 'QCBC · SEAT 2',
-    hint: "Queens' College Boat Club — Bow pair, Seat 2",
+    hint: "Queens' College Boat Club, Bow pair, Seat 2",
     href: '#shelf',
     icon: BadgeRowing,
     accentClass: 'hover:border-emerald-400/70',
@@ -42,7 +43,7 @@ const BADGES = [
   {
     id: 'tennis',
     label: 'POINT BY POINT',
-    hint: 'Rafael Nadal — 14× Roland-Garros grit',
+    hint: 'Rafael Nadal, 14× Roland-Garros',
     href: '#footer-hud',
     icon: BadgeTennis,
     accentClass: 'hover:border-orange-400/80',
@@ -70,18 +71,20 @@ function getOldTraffordStory(now: Date): string {
   const diffDays = Math.round((matchUtc - todayUtc) / 86400000)
 
   if (diffDays > 1) {
-    return `27 Dec — ${diffDays} days until my first ever match at Old Trafford! GGMU.`
+    return `27 Dec: ${diffDays} days until my first ever match at Old Trafford! GGMU.`
   }
   if (diffDays === 1) {
-    return '27 Dec — Tomorrow! First ever match at Old Trafford. GGMU!'
+    return '27 Dec: Tomorrow! First ever match at Old Trafford. GGMU!'
   }
   if (diffDays === 0) {
     return 'MATCHDAY AT OLD TRAFFORD! First ever game at the Theatre of Dreams. GGMU!'
   }
-  return '27 Dec 2026 — First ever match at Old Trafford. Theatre of Dreams.'
+  return '27 Dec 2026: First ever match at Old Trafford. Theatre of Dreams.'
 }
 
-export const HeroBanner: React.FC = () => {
+export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> = ({
+  onUnlockEgg,
+}) => {
   const [activeHint, setActiveHint] = useState<string | null>(null)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
   const [groveState, setGroveState] = useState<'idle' | 'spraying' | 'done'>('idle')
@@ -94,7 +97,8 @@ export const HeroBanner: React.FC = () => {
     setActiveTileStory('Spraying over rival turf...')
     setTimeout(() => {
       setGroveState('done')
-      setActiveTileStory('TAG SPRAYED · 1 OF 100 — GROVE ST. 4-LIFE · RESPECT +')
+      setActiveTileStory('TAG SPRAYED · 1 OF 100 · GROVE ST. 4-LIFE · RESPECT +')
+      onUnlockEgg?.('grove-street')
     }, 1120)
   }
   const [ballState, setBallState] = useState({ y: 0, rot: 0, footLift: 0 })
@@ -124,12 +128,15 @@ export const HeroBanner: React.FC = () => {
 
   const registerTouch = (nextCount: number) => {
     setHeroKicks(nextCount)
+    if (nextCount === 1) {
+      onUnlockEgg?.('hero-keepy-up')
+    }
     if (nextCount === 10) {
-      setActiveHint('10 KEEPY-UPS — ROONEY #10! GGMU!')
+      setActiveHint('10 KEEPY-UPS · ROONEY #10! GGMU!')
     } else if (nextCount === 20) {
-      setActiveHint('20 KEEPY-UPS — THEATRE OF DREAMS! SEE YOU 27 DEC.')
+      setActiveHint('20 KEEPY-UPS · THEATRE OF DREAMS! SEE YOU 27 DEC.')
     } else {
-      setActiveHint(`KEEPY-UP ×${nextCount} — Tap again as it drops!`)
+      setActiveHint(`KEEPY-UP ×${nextCount} · Tap again as it drops!`)
     }
   }
 
@@ -259,7 +266,7 @@ export const HeroBanner: React.FC = () => {
               onMouseEnter={() =>
                 setActiveHint(
                   heroKicks > 0
-                    ? `KEEPY-UP ×${heroKicks} — Click to kick again`
+                    ? `KEEPY-UP ×${heroKicks} · Click to kick again`
                     : 'Click the footballer to do a keepy-up!',
                 )
               }
@@ -296,9 +303,9 @@ export const HeroBanner: React.FC = () => {
                 <a
                   key={badge.id}
                   href={badge.href}
-                  onMouseEnter={() => setActiveHint(`${badge.label} — ${badge.hint}`)}
+                  onMouseEnter={() => setActiveHint(`${badge.label}: ${badge.hint}`)}
                   onMouseLeave={() => setActiveHint(null)}
-                  onFocus={() => setActiveHint(`${badge.label} — ${badge.hint}`)}
+                  onFocus={() => setActiveHint(`${badge.label}: ${badge.hint}`)}
                   onBlur={() => setActiveHint(null)}
                   className={`group/badge relative flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-lg transition-all duration-200 hover:-translate-y-1 ${badge.accentClass}`}
                   aria-label={badge.hint}
@@ -375,8 +382,8 @@ export const HeroBanner: React.FC = () => {
             onMouseEnter={() =>
               setActiveTileStory(
                 groveState === 'done'
-                  ? 'TAG SPRAYED · 1 OF 100 — GROVE ST. 4-LIFE · RESPECT +'
-                  : 'GTA: San Andreas — Click to spray Grove St. over the Ballas tag!',
+                  ? 'TAG SPRAYED · 1 OF 100 · GROVE ST. 4-LIFE · RESPECT +'
+                  : 'GTA: San Andreas · Click to spray Grove St. over the Ballas tag!',
               )
             }
             onMouseLeave={() => setActiveTileStory(null)}
@@ -385,7 +392,7 @@ export const HeroBanner: React.FC = () => {
                 ? 'border-[#39FF14]/60 bg-[#0B0A0D] shadow-[0_0_20px_rgba(57,255,20,0.14)]'
                 : 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-purple-500/70'
             }`}
-            title="GTA: San Andreas — Click to spray Grove St. 4-Life over the Ballas tag"
+            title="GTA: San Andreas · Click to spray Grove St. 4-Life over the Ballas tag"
           >
             {/* Layered Graffiti Wall: Monochrome BALLAS at rest -> Purple on hover + Green GROVE ST. 4-LIFE on spray! */}
             <div className="relative w-44 overflow-hidden rounded-sm border border-zinc-800/90">
@@ -447,11 +454,11 @@ export const HeroBanner: React.FC = () => {
             <button
               type="button"
               onMouseEnter={() =>
-                setActiveTileStory("Cambridge, UK — Queens' College · Bow pair, Seat 2 on the Cam")
+                setActiveTileStory("Cambridge, UK · Queens' College, Bow pair, Seat 2 on the Cam")
               }
               onMouseLeave={() => setActiveTileStory(null)}
               onClick={() =>
-                setActiveTileStory("Cambridge, UK — Queens' College · Bow pair, Seat 2 on the Cam")
+                setActiveTileStory("Cambridge, UK · Queens' College, Bow pair, Seat 2 on the Cam")
               }
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
             >
@@ -469,11 +476,11 @@ export const HeroBanner: React.FC = () => {
             <button
               type="button"
               onMouseEnter={() =>
-                setActiveTileStory('Nainital, India — Misty morning walks around Naini Lake (IST)')
+                setActiveTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
               }
               onMouseLeave={() => setActiveTileStory(null)}
               onClick={() =>
-                setActiveTileStory('Nainital, India — Misty morning walks around Naini Lake (IST)')
+                setActiveTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
               }
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
             >
@@ -490,9 +497,9 @@ export const HeroBanner: React.FC = () => {
             {/* Favourite Number: 23 */}
             <button
               type="button"
-              onMouseEnter={() => setActiveTileStory('23 — My favourite number')}
+              onMouseEnter={() => setActiveTileStory('23: My favourite number')}
               onMouseLeave={() => setActiveTileStory(null)}
-              onClick={() => setActiveTileStory('23 — My favourite number')}
+              onClick={() => setActiveTileStory('23: My favourite number')}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)]">23</div>

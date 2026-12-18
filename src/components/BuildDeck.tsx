@@ -114,7 +114,7 @@ export const BuildDeck: React.FC = () => {
                 NEXT SLOT // CHROME EXTENSIONS &amp; EXPERIMENTS
               </div>
               <p className="text-xs text-[var(--ink-muted)]">
-                Always tinkering—new demo links drop straight into this deck as they ship.
+                Always tinkering. New demo links will go here as they ship.
               </p>
             </div>
           </div>

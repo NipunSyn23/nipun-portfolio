@@ -53,7 +53,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-art',
         group: 'NAVIGATE',
-        label: '03 // Gallery — Hunters in the Snow',
+        label: '03 // Gallery: Hunters in the Snow',
         hint: 'Pieter Bruegel the Elder (1565)',
         run: () => {
           document.getElementById('art')?.scrollIntoView({ behavior: 'smooth' })
@@ -80,7 +80,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-lectures',
         group: 'NAVIGATE',
-        label: '06 // Now — What I’m Up To',
+        label: '06 // Now: What I’m Up To',
         hint: 'Current YouTube courses, book & podcast',
         run: () => {
           document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
@@ -89,7 +89,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-games',
         group: 'NAVIGATE',
-        label: '07 // Arcade — Favourite Games',
+        label: '07 // Arcade: Favourite Games',
         hint: 'GTA: San Andreas, FIFA 14, AC Syndicate',
         run: () => {
           document.getElementById('games')?.scrollIntoView({ behavior: 'smooth' })
@@ -159,7 +159,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         hint: 'Clean neck-pickup arpeggio',
         run: () => {
           playStratChord()
-          onToast('♪ Fender Stratocaster — Snow (Hey Oh) arpeggio')
+          onToast('♪ Fender Stratocaster: Snow (Hey Oh) arpeggio')
         },
       },
       {
@@ -168,7 +168,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         label: 'BELIEVE (Ted Lasso)',
         hint: 'Tap the yellow sign above the door',
         run: () => {
-          onToast('BELIEVE — “Be curious, not judgmental.” (Ted Lasso)')
+          onToast('BELIEVE · “Be curious, not judgmental.” (Ted Lasso)')
         },
       },
       {
@@ -177,7 +177,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         label: 'The Yellow Umbrella (HIMYM)',
         hint: 'Most rewatched comfort show',
         run: () => {
-          onToast('☂ Legen—wait for it—dary. (How I Met Your Mother)')
+          onToast('☂ Legen... wait for it... dary. (How I Met Your Mother)')
         },
       },
       {
@@ -195,7 +195,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         label: '1,145 Day Spanish Streak (@nipunsyn)',
         hint: '390,355 XP · 3+ years of daily Español',
         run: () => {
-          onToast('1,145 days on Duolingo (390,355 XP) — ¿Qué pasa?')
+          onToast('1,145 days on Duolingo (390,355 XP) · ¿Qué pasa?')
         },
       },
       {
@@ -204,7 +204,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         label: 'Wayne Rooney #10 · Old Trafford (27.12)',
         hint: 'Left winger · GGMU',
         run: () => {
-          onToast('GGMU! Rooney #10 · First match at Old Trafford — 27 Dec')
+          onToast('GGMU! Rooney #10 · First match at Old Trafford on 27 Dec')
         },
       },
       {
