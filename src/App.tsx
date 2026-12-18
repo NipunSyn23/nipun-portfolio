@@ -7,13 +7,15 @@ import { GallerySection } from './components/GallerySection'
 import { BookshelfSection } from './components/BookshelfSection'
 import { CassetteRack } from './components/CassetteRack'
 import { LecturesSection } from './components/LecturesSection'
+import { WorldMapSection } from './components/WorldMapSection'
 import { GamesSection } from './components/GamesSection'
 import { WorkWithMeSection } from './components/WorkWithMeSection'
 import { FooterHud } from './components/FooterHud'
 import { CommandPalette } from './components/CommandPalette'
 import { ScorecardModal } from './components/ScorecardModal'
+import { LeapOfFaithOverlay, type LeapOrigin } from './components/LeapOfFaithOverlay'
 import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
-import { playMissionPassed } from './utils/stratAudio'
+import { playMissionPassed, playLeapOfFaith } from './utils/stratAudio'
 import {
   AbbeyRoadDivider,
   DuolingoStreakDivider,
@@ -33,7 +35,9 @@ export const App: React.FC = () => {
       const raw = localStorage.getItem('nipun_eggs_v1')
       if (!raw) return []
       const parsed = JSON.parse(raw)
-      return Array.isArray(parsed) ? parsed : []
+      if (!Array.isArray(parsed)) return []
+      const validIds = new Set<string>(EASTER_EGGS.map((e) => e.id))
+      return parsed.filter((id): id is EasterEggId => typeof id === 'string' && validIds.has(id))
     } catch {
       return []
     }
@@ -43,6 +47,9 @@ export const App: React.FC = () => {
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
   const [duoRevealed, setDuoRevealed] = useState(false)
   const [safLifting, setSafLifting] = useState(false)
+  const [leapOrigin, setLeapOrigin] = useState<LeapOrigin | null>(null)
+  const [hayImpact, setHayImpact] = useState(false)
+  const [leapSynchronized, setLeapSynchronized] = useState(false)
 
   const triggerMissionPassed = useCallback(() => {
     playMissionPassed()
@@ -81,6 +88,26 @@ export const App: React.FC = () => {
     } catch {
       // Ignore
     }
+  }, [])
+
+  const triggerLeapOfFaith = useCallback((origin: LeapOrigin) => {
+    setLeapOrigin((current) => {
+      if (current) return current
+      playLeapOfFaith()
+      return origin
+    })
+  }, [])
+
+  const handleLeapLand = useCallback(() => {
+    setHayImpact(true)
+    setLeapSynchronized(true)
+    unlockEgg('leap-of-faith')
+    setToast('VIEWPOINT SYNCHRONIZED · Safe landing in the hay cart!')
+    setTimeout(() => setHayImpact(false), 950)
+  }, [unlockEgg])
+
+  const handleLeapFinish = useCallback(() => {
+    setLeapOrigin(null)
   }, [])
 
   // Silently hydrate live Duolingo streak when deployed with /api/live
@@ -176,27 +203,30 @@ export const App: React.FC = () => {
             NIPUN.EXE
           </a>
 
-          <nav className="hidden lg:flex items-center gap-3.5 font-mono-code text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-3 font-mono-code text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
             <a href="#builds" className="hover:text-[var(--ink-primary)] transition-colors">
               01.Builds
             </a>
             <a href="#writing" className="hover:text-[var(--ink-primary)] transition-colors">
               02.Writing
             </a>
+            <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
+              03.Now
+            </a>
             <a href="#art" className="hover:text-[var(--ink-primary)] transition-colors">
-              03.Art
+              04.Art
             </a>
             <a href="#shelf" className="hover:text-[var(--ink-primary)] transition-colors">
-              04.Books
+              05.Books
             </a>
             <a href="#podcasts" className="hover:text-[var(--ink-primary)] transition-colors">
-              05.Podcasts
+              06.Podcasts
             </a>
-            <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
-              06.Now
+            <a href="#travels" className="hover:text-[var(--ink-primary)] transition-colors">
+              07.Travels
             </a>
             <a href="#games" className="hover:text-[var(--ink-primary)] transition-colors">
-              07.Games
+              08.Roots
             </a>
           </nav>
 
@@ -260,7 +290,7 @@ export const App: React.FC = () => {
 
       {/* Main Content Container */}
       <main className="mx-auto max-w-4xl px-4 sm:px-6">
-        <HeroBanner onUnlockEgg={unlockEgg} />
+        <HeroBanner onUnlockEgg={unlockEgg} onToast={showToast} />
 
         {/* Sir Alex Ferguson: Click to Lift the Premier League Trophy Divider */}
         <button
@@ -296,6 +326,8 @@ export const App: React.FC = () => {
 
         <WritingSection />
 
+        <LecturesSection />
+
         {/* The Beatles: Abbey Road Pixel Crosswalk Divider (tap-friendly on mobile) */}
         <button
           type="button"
@@ -321,7 +353,7 @@ export const App: React.FC = () => {
 
         <BookshelfSection onUnlockEgg={unlockEgg} />
 
-        <CassetteRack liveStreak={liveStreak} />
+        <CassetteRack />
 
         {/* Duolingo / Español 1,145 Day Streak Pixel Divider (tap-friendly on mobile) */}
         <button
@@ -344,14 +376,30 @@ export const App: React.FC = () => {
           </span>
         </button>
 
-        <LecturesSection />
+        <WorldMapSection />
 
-        <GamesSection />
+        <GamesSection onUnlockEgg={unlockEgg} onToast={showToast} />
 
-        <WorkWithMeSection onToast={showToast} onUnlockEgg={unlockEgg} />
+        <WorkWithMeSection
+          onLeapOfFaith={triggerLeapOfFaith}
+          leaping={leapOrigin !== null}
+        />
 
-        <FooterHud onToast={showToast} onUnlockEgg={unlockEgg} />
+        <FooterHud
+          onToast={showToast}
+          onUnlockEgg={unlockEgg}
+          leaping={leapOrigin !== null}
+          hayImpact={hayImpact}
+          leapSynchronized={leapSynchronized}
+        />
       </main>
+
+      {/* Live-Page Assassin's Creed Leap of Faith Overlay */}
+      <LeapOfFaithOverlay
+        origin={leapOrigin}
+        onLand={handleLeapLand}
+        onFinish={handleLeapFinish}
+      />
 
       {/* Easter Egg Scorecard Modal */}
       <ScorecardModal

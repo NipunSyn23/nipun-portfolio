@@ -2,26 +2,27 @@ import React, { useState } from 'react'
 import { Github, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
-import { BadgeFootball, PixelRafaForehand, PixelChaiCup } from './PixelSprites'
-import { playRooneyChant, playUnitedChant, playTennisPop } from '../utils/stratAudio'
+import { PixelRafaForehand, PixelChaiCup, PixelHayCart, PixelBelieveSign } from './PixelSprites'
+import { playTennisPop } from '../utils/stratAudio'
 
 export const FooterHud: React.FC<{
   onToast?: (msg: string) => void
   onUnlockEgg?: (id: EasterEggId) => void
-}> = ({ onToast, onUnlockEgg }) => {
-  const [juggles, setJuggles] = useState(0)
-  const [bestJuggles, setBestJuggles] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem('nipun_keepy_uppy_best')
-      return saved ? parseInt(saved, 10) || 0 : 0
-    } catch {
-      return 0
-    }
-  })
-  const [bouncing, setBouncing] = useState(false)
+  leaping?: boolean
+  hayImpact?: boolean
+  leapSynchronized?: boolean
+}> = ({
+  onToast,
+  onUnlockEgg,
+  leaping = false,
+  hayImpact = false,
+  leapSynchronized = false,
+}) => {
   const [vamosActive, setVamosActive] = useState(false)
   const [rafaSwinging, setRafaSwinging] = useState(false)
   const [chaiCups, setChaiCups] = useState(1)
+  const [tummyUpset, setTummyUpset] = useState(false)
+  const [believeStraight, setBelieveStraight] = useState(false)
 
   const handleRafaForehand = () => {
     playTennisPop()
@@ -31,7 +32,6 @@ export const FooterHud: React.FC<{
     setTimeout(() => setRafaSwinging(false), 600)
     onUnlockEgg?.('vamos-rafa')
   }
-  const [tummyUpset, setTummyUpset] = useState(false)
 
   const handleChaiClick = () => {
     if (chaiCups >= 6) {
@@ -48,94 +48,16 @@ export const FooterHud: React.FC<{
     }
   }
 
-  const handleKeepyUppy = () => {
-    setJuggles((j) => {
-      const next = j + 1
-      if (next === 10) {
-        playRooneyChant()
-        onUnlockEgg?.('rooney-10')
-        onToast?.('♪ STRETFORD END: “ROO-NEY! ROO-NEY!” (#10) ♪')
-      } else if (next === 20 || (next > 0 && next % 20 === 0)) {
-        playUnitedChant()
-        onUnlockEgg?.('united-20')
-        onToast?.('♪ OLD TRAFFORD: “U-NI-TED! U-NI-TED!” (20×) ♪')
-      }
-      if (next > bestJuggles) {
-        setBestJuggles(next)
-        try {
-          localStorage.setItem('nipun_keepy_uppy_best', String(next))
-        } catch {
-          // Ignore storage quota errors
-        }
-      }
-      return next
-    })
-    setBouncing(false)
-    requestAnimationFrame(() => setBouncing(true))
-    setTimeout(() => setBouncing(false), 480)
-  }
-
-  const isRooney = juggles === 10
-  const isTwenty = juggles === 20 || (juggles > 0 && juggles % 20 === 0)
+  const showHayCart = leaping || hayImpact || leapSynchronized
 
   return (
     <footer id="footer-hud" className="mt-6 border-t border-[var(--border-subtle)] pt-8 pb-14">
-      {/* Interactive Easter Egg Strip (Man Utd Keepy-Uppy + Rafa 14x Clay) */}
+      {/* Interactive Footer Strip: Rafa 14x Clay Forehand + QCBC Rowing (transforms into Hay Cart on Leap of Faith!) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-        {/* Football / Left Winger / Wayne Rooney #10 Keepy-Uppy */}
-        <button
-          type="button"
-          onClick={handleKeepyUppy}
-          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-red-500/60 focus:outline-none"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className={bouncing ? 'animate-ball-bounce' : ''}>
-              <BadgeFootball className="mono-to-color h-8 w-8" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-pixel text-xs text-[var(--ink-primary)]">
-                  KEEPY-UPPY · LW
-                </span>
-                {isRooney && (
-                  <span className="rounded bg-[#DA291C] px-1.5 py-0.5 font-pixel text-[9px] text-white">
-                    ROONEY #10!
-                  </span>
-                )}
-                {isTwenty && (
-                  <span className="rounded bg-[#DA291C] px-1.5 py-0.5 font-pixel text-[9px] text-white">
-                    GGMU 20×
-                  </span>
-                )}
-              </div>
-              <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-                {juggles === 0
-                  ? 'Click to juggle · Hit 10 (Rooney) or 20 (GGMU)'
-                  : isRooney
-                    ? '10 · Wayne Rooney. Overhead kick energy.'
-                    : isTwenty
-                      ? '20 · Theatre of Dreams. See you 27 Dec.'
-                      : `Touches: ${juggles} · Left winger`}
-              </p>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="font-pixel text-base text-[var(--ink-primary)] tabular-nums">
-              {String(juggles).padStart(2, '0')}
-            </div>
-            {bestJuggles > 0 && (
-              <div className="font-mono-code text-[9px] text-[var(--ink-muted)]">
-                BEST {String(bestJuggles).padStart(2, '0')}
-              </div>
-            )}
-          </div>
-        </button>
-
-        {/* Rafa Nadal 14x Clay Court Forehand Winner */}
         <button
           type="button"
           onClick={handleRafaForehand}
-          className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none cursor-pointer"
+          className="group flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none cursor-pointer"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <PixelRafaForehand
@@ -145,7 +67,7 @@ export const FooterHud: React.FC<{
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-xs text-[var(--ink-primary)]">
-                  14× CLAY · RAFA
+                  POINT BY POINT
                 </span>
                 {vamosActive && (
                   <span className="rounded bg-[#C25927] px-1.5 py-0.5 font-pixel text-[9px] text-white">
@@ -156,14 +78,94 @@ export const FooterHud: React.FC<{
               <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
                 {vamosActive
                   ? '“I play each point like my life depends on it.”'
-                  : 'Click for a left-handed topspin forehand winner'}
+                  : 'Rafa’s mentality · Grit, patience, never giving up'}
               </p>
             </div>
           </div>
           <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
-            RG14
+            GRIT
           </span>
         </button>
+
+        {/* Right Footer Slot: Ted Lasso BELIEVE sign at rest -> transforms into the Hay Cart on Leap of Faith! */}
+        <div
+          id="hay-cart-landing"
+          className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 transition-all duration-300 ${
+            hayImpact
+              ? 'border-amber-400/80 bg-amber-500/10 shadow-[0_0_24px_rgba(250,204,21,0.18)]'
+              : showHayCart
+                ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-amber-500/60'
+                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-yellow-400/60'
+          }`}
+        >
+          {showHayCart ? (
+            <>
+              <div className="flex items-center gap-3.5 min-w-0">
+                <PixelHayCart
+                  impacting={hayImpact}
+                  synchronized={leapSynchronized}
+                  className={hayImpact ? 'h-9 w-13 shrink-0' : 'mono-to-color h-9 w-13 shrink-0'}
+                />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-pixel text-xs text-[var(--ink-primary)]">
+                      HAY CART
+                    </span>
+                    {leapSynchronized && (
+                      <span className="rounded border border-amber-500/60 bg-amber-500/15 px-1.5 py-0.5 font-pixel text-[8px] text-amber-300">
+                        SYNCHRONIZED
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
+                    {hayImpact
+                      ? 'Soft landing. Nothing is true, everything is permitted.'
+                      : leaping
+                        ? 'Incoming dive! Brace for impact...'
+                        : 'Leap of Faith landed. Safe and sound.'}
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+                AC
+              </span>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setBelieveStraight((s) => !s)}
+              className="flex w-full items-center justify-between gap-3 text-left focus:outline-none cursor-pointer"
+              title="Ted Lasso: Click to straighten the locker-room tape"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <PixelBelieveSign
+                  straightened={believeStraight}
+                  className="mono-to-color h-8 w-12 shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="font-pixel text-xs text-[var(--ink-primary)]">
+                      BELIEVE
+                    </span>
+                    {believeStraight && (
+                      <span className="rounded bg-yellow-400/20 border border-yellow-400/60 px-1.5 py-0.5 font-pixel text-[8px] text-yellow-300">
+                        TAPED
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
+                    {believeStraight
+                      ? 'Ted Lasso · Believe in believe.'
+                      : 'Click to straighten the locker-room tape'}
+                  </p>
+                </div>
+              </div>
+              <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+                AFC
+              </span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Bottom Metadata, Steaming Chai Cup & Links */}

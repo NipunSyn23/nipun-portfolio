@@ -51,9 +51,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
+        id: 'nav-lectures',
+        group: 'NAVIGATE',
+        label: '03 // Now: What I’m Up To',
+        hint: 'Current YouTube course, book & podcast',
+        run: () => {
+          document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
+        },
+      },
+      {
         id: 'nav-art',
         group: 'NAVIGATE',
-        label: '03 // Gallery: Hunters in the Snow',
+        label: '04 // Gallery: Hunters in the Snow',
         hint: 'Pieter Bruegel the Elder (1565)',
         run: () => {
           document.getElementById('art')?.scrollIntoView({ behavior: 'smooth' })
@@ -62,7 +71,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-books',
         group: 'NAVIGATE',
-        label: '04 // Bookshelf & Fender Stratocaster',
+        label: '05 // Bookshelf & Fender Stratocaster',
         hint: 'Animal Farm, Book Thief, Dorian Gray',
         run: () => {
           document.getElementById('shelf')?.scrollIntoView({ behavior: 'smooth' })
@@ -71,26 +80,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-podcasts',
         group: 'NAVIGATE',
-        label: '05 // Cassette Rack',
+        label: '06 // Cassette Rack',
         hint: 'Conflicted, Acquired, Coffee Break Spanish',
         run: () => {
           document.getElementById('podcasts')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
-        id: 'nav-lectures',
+        id: 'nav-travels',
         group: 'NAVIGATE',
-        label: '06 // Now: What I’m Up To',
-        hint: 'Current YouTube courses, book & podcast',
+        label: '07 // Travels: World Map',
+        hint: 'India (Home), England, Wales, Thailand, Vietnam',
         run: () => {
-          document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
+          document.getElementById('travels')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
         id: 'nav-games',
         group: 'NAVIGATE',
-        label: '07 // Arcade: Favourite Games',
-        hint: 'GTA: San Andreas, FIFA 14, AC Syndicate',
+        label: '08 // Growing Up',
+        hint: 'FIFA 14 & GTA: SA, Watching WWE, Courage the Cowardly Dog',
         run: () => {
           document.getElementById('games')?.scrollIntoView({ behavior: 'smooth' })
         },
@@ -102,6 +111,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         hint: 'Resume & contact',
         run: () => {
           document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+        },
+      },
+      {
+        id: 'act-calendar',
+        group: 'ACTIONS',
+        label: 'Book 15-min Intro Call',
+        hint: 'cal.com/nipun-tewari-yoykdn/15min',
+        run: () => {
+          window.open(PROFILE.links.calendar, '_blank', 'noopener,noreferrer')
         },
       },
       {

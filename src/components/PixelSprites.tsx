@@ -1,5 +1,12 @@
 import React from 'react'
 import type { ProjectSpriteKey } from '../data/portfolio'
+import {
+  MAP_WIDTH,
+  MAP_HEIGHT,
+  WORLD_SPANS,
+  COUNTRY_SPANS,
+  COUNTRY_BOUNDS,
+} from '../data/worldMapPixels'
 
 /**
  * Mathematical Bridge (Queens' College, Cambridge) Pixel Panorama
@@ -129,11 +136,22 @@ export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ c
 export const PixelHeroAvatar: React.FC<{
   className?: string
   ballOffsetY?: number
+  ballOffsetX?: number
   ballRotation?: number
   footLift?: number
-}> = ({ className = '', ballOffsetY = 0, ballRotation = 0, footLift = 0 }) => {
-  const isTapping = footLift > 0.25
+  activeFoot?: 'left' | 'right'
+}> = ({
+  className = '',
+  ballOffsetY = 0,
+  ballOffsetX = 0,
+  ballRotation = 0,
+  footLift = 0,
+  activeFoot = 'right',
+}) => {
+  const isTapping = footLift > 0.2
   const liftPx = Math.round(footLift * 4)
+  const leftLift = activeFoot === 'left' ? liftPx : 0
+  const rightLift = activeFoot === 'right' ? liftPx : 0
 
   return (
     <svg
@@ -152,11 +170,11 @@ export const PixelHeroAvatar: React.FC<{
       {/* Face */}
       <rect x="9" y="9" width="13" height="8" fill="#09090B" />
       <rect x="10" y="9" width="11" height="7" fill="#E5A97C" />
-      {/* Eyes focused on the ball */}
-      <rect x="13" y="11" width="2" height="2" fill="#09090B" />
-      <rect x="18" y="11" width="2" height="2" fill="#09090B" />
-      <rect x="14" y="11" width="1" height="1" fill="#FAFAFA" />
-      <rect x="19" y="11" width="1" height="1" fill="#FAFAFA" />
+      {/* Eyes tracking the ball (subtle glance left/right) */}
+      <rect x={activeFoot === 'left' && isTapping ? 12 : 13} y="11" width="2" height="2" fill="#09090B" />
+      <rect x={activeFoot === 'left' && isTapping ? 17 : 18} y="11" width="2" height="2" fill="#09090B" />
+      <rect x={activeFoot === 'left' && isTapping ? 12 : 14} y="11" width="1" height="1" fill="#FAFAFA" />
+      <rect x={activeFoot === 'left' && isTapping ? 17 : 19} y="11" width="1" height="1" fill="#FAFAFA" />
       {/* Confident grin */}
       <rect x="14" y="14" width="4" height="1" fill="#7C2D12" />
       <rect x="15" y="14" width="2" height="1" fill="#FAFAFA" />
@@ -174,14 +192,14 @@ export const PixelHeroAvatar: React.FC<{
       <rect x="9" y="19" width="3" height="1" fill="#DA291C" />
       <rect x="19" y="19" width="3" height="1" fill="#DA291C" />
 
-      {/* === ARMS OUT FOR BALANCE (subtle counter-balance on tap) === */}
-      <rect x="4" y={isTapping ? 19 : 21} width="5" height="4" fill="#09090B" />
-      <rect x="5" y={isTapping ? 20 : 22} width="4" height="2" fill="#27272A" />
-      <rect x="4" y={isTapping ? 20 : 22} width="2" height="2" fill="#E5A97C" />
+      {/* === ARMS OUT FOR BALANCE (alternating tilt with active leg) === */}
+      <rect x="4" y={isTapping && activeFoot === 'right' ? 19 : 21} width="5" height="4" fill="#09090B" />
+      <rect x="5" y={isTapping && activeFoot === 'right' ? 20 : 22} width="4" height="2" fill="#27272A" />
+      <rect x="4" y={isTapping && activeFoot === 'right' ? 20 : 22} width="2" height="2" fill="#E5A97C" />
 
-      <rect x="22" y={isTapping ? 18 : 20} width="5" height="4" fill="#09090B" />
-      <rect x="22" y={isTapping ? 19 : 21} width="3" height="2" fill="#27272A" />
-      <rect x="25" y={isTapping ? 19 : 21} width="2" height="2" fill="#E5A97C" />
+      <rect x="22" y={isTapping && activeFoot === 'left' ? 18 : 20} width="5" height="4" fill="#09090B" />
+      <rect x="22" y={isTapping && activeFoot === 'left' ? 19 : 21} width="3" height="2" fill="#27272A" />
+      <rect x="25" y={isTapping && activeFoot === 'left' ? 19 : 21} width="2" height="2" fill="#E5A97C" />
 
       {/* === SHORTS === */}
       <rect x="9" y="28" width="13" height="5" fill="#09090B" />
@@ -189,28 +207,48 @@ export const PixelHeroAvatar: React.FC<{
       <rect x="10" y="31" width="5" height="1" fill="#FAFAFA" opacity="0.7" />
       <rect x="16" y="31" width="5" height="1" fill="#FAFAFA" opacity="0.7" />
 
-      {/* === PLANTED LEFT LEG & BOOT === */}
-      <rect x="10" y="32" width="4" height="7" fill="#09090B" />
-      <rect x="11" y="33" width="2" height="3" fill="#E5A97C" />
-      <rect x="11" y="36" width="2" height="3" fill="#FAFAFA" />
-      <rect x="9" y="39" width="6" height="3" fill="#09090B" />
-      <rect x="10" y="40" width="4" height="1" fill="#DA291C" />
+      {/* === LEFT LEG & BOOT (lifts out when activeFoot === 'left') === */}
+      {leftLift > 0 ? (
+        <g transform={`translate(0, ${-leftLift})`}>
+          <rect x="8" y="31" width="5" height="4" fill="#09090B" />
+          <rect x="9" y="32" width="3" height="2" fill="#E5A97C" />
+          <rect x="7" y="34" width="4" height="4" fill="#09090B" />
+          <rect x="8" y="35" width="2" height="2" fill="#FAFAFA" />
+          <rect x="2" y="36" width="8" height="3" fill="#09090B" />
+          <rect x="3" y="37" width="6" height="1" fill="#DA291C" />
+        </g>
+      ) : (
+        <g>
+          <rect x="10" y="32" width="4" height="7" fill="#09090B" />
+          <rect x="11" y="33" width="2" height="3" fill="#E5A97C" />
+          <rect x="11" y="36" width="2" height="3" fill="#FAFAFA" />
+          <rect x="9" y="39" width="6" height="3" fill="#09090B" />
+          <rect x="10" y="40" width="4" height="1" fill="#DA291C" />
+        </g>
+      )}
 
-      {/* === RIGHT LEG & INSTEP DIRECTLY UNDERNEATH THE BALL (x=22..29) === */}
-      <g transform={`translate(0, ${-liftPx})`}>
-        {/* Bent knee lifting vertically */}
-        <rect x="18" y="31" width="5" height="4" fill="#09090B" />
-        <rect x="19" y="32" width="3" height="2" fill="#E5A97C" />
-        {/* Lower leg + sock */}
-        <rect x="20" y="34" width="4" height="4" fill="#09090B" />
-        <rect x="21" y="35" width="2" height="2" fill="#FAFAFA" />
-        {/* Flat instep boot positioned squarely under the football (x=21..29, y=36..39) */}
-        <rect x="21" y="36" width="8" height="3" fill="#09090B" />
-        <rect x="22" y="37" width="6" height="1" fill="#DA291C" />
-      </g>
+      {/* === RIGHT LEG & BOOT (lifts out when activeFoot === 'right' or at rest) === */}
+      {leftLift > 0 ? (
+        <g>
+          <rect x="17" y="32" width="4" height="7" fill="#09090B" />
+          <rect x="18" y="33" width="2" height="3" fill="#E5A97C" />
+          <rect x="18" y="36" width="2" height="3" fill="#FAFAFA" />
+          <rect x="16" y="39" width="6" height="3" fill="#09090B" />
+          <rect x="17" y="40" width="4" height="1" fill="#DA291C" />
+        </g>
+      ) : (
+        <g transform={`translate(0, ${-rightLift})`}>
+          <rect x="18" y="31" width="5" height="4" fill="#09090B" />
+          <rect x="19" y="32" width="3" height="2" fill="#E5A97C" />
+          <rect x="20" y="34" width="4" height="4" fill="#09090B" />
+          <rect x="21" y="35" width="2" height="2" fill="#FAFAFA" />
+          <rect x="21" y="36" width="8" height="3" fill="#09090B" />
+          <rect x="22" y="37" width="6" height="1" fill="#DA291C" />
+        </g>
+      )}
 
-      {/* === CLASSIC FOOTBALL (10x10) DIRECTLY OVER THE INSTEP (cx=26, cy=31) === */}
-      <g transform={`translate(0, ${ballOffsetY})`}>
+      {/* === CLASSIC FOOTBALL (10x10) ARCING BETWEEN LEFT & RIGHT INSTEP === */}
+      <g transform={`translate(${ballOffsetX}, ${ballOffsetY})`}>
         <g transform={`rotate(${ballRotation} 26 31)`}>
           {/* Crisp black outer outline */}
           <rect x="23" y="26" width="6" height="10" fill="#09090B" />
@@ -296,6 +334,59 @@ export const BadgeTennis: React.FC<{ className?: string }> = ({ className = '' }
     <rect x="10" y="4" width="1" height="4" fill="#FAFAFA" />
     <rect x="6" y="5" width="1" height="2" fill="#FAFAFA" />
     <rect x="9" y="5" width="1" height="2" fill="#FAFAFA" />
+  </svg>
+)
+
+export const BadgeStrat: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-label="Fender Stratocaster">
+    {/* Maple headstock (top-right) */}
+    <rect x="12" y="1" width="3" height="2" fill="#FDE047" />
+    <rect x="11" y="2" width="2" height="2" fill="#EAB308" />
+    {/* Tuning pegs */}
+    <rect x="12" y="0" width="1" height="1" fill="#E4E4E7" />
+    <rect x="14" y="0" width="1" height="1" fill="#E4E4E7" />
+    {/* Rosewood neck running diagonally */}
+    <rect x="10" y="3" width="2" height="2" fill="#78350F" />
+    <rect x="9" y="4" width="2" height="2" fill="#78350F" />
+    <rect x="8" y="5" width="2" height="2" fill="#78350F" />
+    <rect x="7" y="6" width="2" height="2" fill="#78350F" />
+    {/* Strings / fret glint */}
+    <rect x="10" y="4" width="1" height="1" fill="#E4E4E7" />
+    <rect x="8" y="6" width="1" height="1" fill="#E4E4E7" />
+    {/* Double-cutaway Sunburst Strat body (bottom-left) */}
+    <rect x="4" y="6" width="2" height="2" fill="#9A3412" />
+    <rect x="8" y="8" width="2" height="2" fill="#9A3412" />
+    <rect x="3" y="8" width="7" height="5" fill="#9A3412" />
+    <rect x="2" y="9" width="7" height="5" fill="#9A3412" />
+    <rect x="3" y="13" width="5" height="2" fill="#9A3412" />
+    {/* Warm sunburst amber center */}
+    <rect x="3" y="9" width="5" height="4" fill="#EA580C" />
+    {/* Crisp white Strat pickguard */}
+    <rect x="5" y="8" width="3" height="3" fill="#FAFAFA" />
+    <rect x="4" y="10" width="3" height="2" fill="#FAFAFA" />
+    {/* Bridge & pickup accents */}
+    <rect x="6" y="9" width="1" height="1" fill="#27272A" />
+    <rect x="4" y="11" width="2" height="1" fill="#D4D4D8" />
+  </svg>
+)
+
+export const BadgeGlobe: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 16 16" className={`pixel-art ${className}`} aria-label="Pixel world globe">
+    {/* Ocean sphere */}
+    <rect x="5" y="1" width="6" height="14" fill="#0284C7" />
+    <rect x="3" y="2" width="10" height="12" fill="#0284C7" />
+    <rect x="2" y="3" width="12" height="10" fill="#0369A1" />
+    <rect x="1" y="5" width="14" height="6" fill="#0369A1" />
+    {/* Bright ocean highlight */}
+    <rect x="4" y="3" width="4" height="2" fill="#38BDF8" />
+    {/* Pixel continents (Americas, Europe/Africa, Asia) */}
+    <rect x="3" y="4" width="3" height="3" fill="#4ADE80" />
+    <rect x="4" y="7" width="2" height="4" fill="#22C55E" />
+    <rect x="8" y="3" width="4" height="3" fill="#4ADE80" />
+    <rect x="9" y="6" width="3" height="5" fill="#22C55E" />
+    <rect x="11" y="5" width="3" height="3" fill="#38BDF8" />
+    {/* Crisp equator / highlight glint */}
+    <rect x="2" y="8" width="12" height="1" fill="#FAFAFA" opacity="0.2" />
   </svg>
 )
 
@@ -1726,3 +1817,491 @@ export const PixelGroveGraffiti: React.FC<{ className?: string }> = ({ className
     <rect x="64" y="34" width="1" height="1" fill="#4ADE80" />
   </svg>
 )
+
+/**
+ * Tiny Hooded Pixel Assassin perched on a card ledge (20x22)
+ */
+export const PixelAssassinPerch: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 20 22"
+    className={`pixel-art ${className}`}
+    aria-label="Perched pixel Assassin ready for Leap of Faith"
+  >
+    {/* Pointed white Assassin's hood */}
+    <rect x="9" y="1" width="3" height="2" fill="#09090B" />
+    <rect x="7" y="3" width="7" height="4" fill="#09090B" />
+    <rect x="9" y="2" width="3" height="1" fill="#FAFAFA" />
+    <rect x="8" y="3" width="5" height="3" fill="#FAFAFA" />
+    {/* Shadowed face opening */}
+    <rect x="9" y="5" width="3" height="2" fill="#09090B" />
+    <rect x="10" y="4" width="1" height="2" fill="#E4E4E7" />
+    {/* Crouched white robes + fluttering tail */}
+    <rect x="5" y="7" width="10" height="7" fill="#09090B" />
+    <rect x="6" y="8" width="8" height="5" fill="#FAFAFA" />
+    <rect x="4" y="10" width="3" height="5" fill="#09090B" />
+    <rect x="5" y="11" width="2" height="3" fill="#E4E4E7" />
+    {/* Signature crimson belt sash */}
+    <rect x="6" y="12" width="8" height="2" fill="#DC2626" />
+    <rect x="12" y="14" width="2" height="3" fill="#B91C1C" />
+    {/* Crouched dark boots gripping the ledge */}
+    <rect x="6" y="14" width="4" height="5" fill="#09090B" />
+    <rect x="7" y="15" width="2" height="3" fill="#27272A" />
+    <rect x="10" y="14" width="4" height="5" fill="#09090B" />
+    <rect x="11" y="15" width="2" height="3" fill="#27272A" />
+    <rect x="6" y="19" width="8" height="2" fill="#18181B" />
+  </svg>
+)
+
+/**
+ * Spread-Eagle Diving Pixel Assassin for the Live-Page Leap of Faith (24x24)
+ */
+export const PixelAssassinDive: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    className={`pixel-art ${className}`}
+    aria-label="Diving pixel Assassin"
+  >
+    {/* Wide outstretched arms (iconic swan dive silhouette) */}
+    <rect x="1" y="8" width="22" height="4" fill="#09090B" />
+    <rect x="2" y="9" width="20" height="2" fill="#FAFAFA" />
+    <rect x="1" y="9" width="2" height="2" fill="#27272A" />
+    <rect x="21" y="9" width="2" height="2" fill="#27272A" />
+    {/* Pointed hood */}
+    <rect x="9" y="3" width="6" height="5" fill="#09090B" />
+    <rect x="10" y="4" width="4" height="3" fill="#FAFAFA" />
+    <rect x="11" y="6" width="2" height="2" fill="#09090B" />
+    {/* Flowing white cloak & torso */}
+    <rect x="7" y="7" width="10" height="9" fill="#09090B" />
+    <rect x="8" y="8" width="8" height="7" fill="#FAFAFA" />
+    <rect x="6" y="11" width="12" height="4" fill="#E4E4E7" />
+    {/* Crimson sash trailing in the wind */}
+    <rect x="8" y="12" width="8" height="2" fill="#DC2626" />
+    <rect x="10" y="14" width="4" height="3" fill="#B91C1C" />
+    {/* Trailing boots */}
+    <rect x="8" y="16" width="3" height="5" fill="#09090B" />
+    <rect x="13" y="16" width="3" height="5" fill="#09090B" />
+    <rect x="9" y="17" width="1" height="3" fill="#3F3F46" />
+    <rect x="14" y="17" width="1" height="3" fill="#3F3F46" />
+  </svg>
+)
+
+/**
+ * Soaring Pixel Eagle gliding across the screen during Leap of Faith (24x12)
+ */
+export const PixelEagle: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 24 12" className={`pixel-art ${className}`} aria-hidden="true">
+    <rect x="1" y="3" width="6" height="2" fill="#3F3F46" />
+    <rect x="5" y="4" width="14" height="3" fill="#27272A" />
+    <rect x="17" y="3" width="6" height="2" fill="#3F3F46" />
+    <rect x="10" y="5" width="4" height="4" fill="#52525B" />
+    <rect x="11" y="2" width="3" height="3" fill="#FAFAFA" />
+    <rect x="14" y="3" width="2" height="1" fill="#FACC15" />
+  </svg>
+)
+
+/**
+ * Classic Wooden Hay Cart Landing Pad for the Footer (44x28)
+ */
+export const PixelHayCart: React.FC<{
+  impacting?: boolean
+  synchronized?: boolean
+  className?: string
+}> = ({ impacting = false, synchronized = false, className = '' }) => (
+  <svg
+    viewBox="0 0 44 28"
+    className={`pixel-art overflow-visible ${className}`}
+    aria-label="Pixel wooden hay cart landing pad"
+  >
+    {/* Golden straw burst pixels on impact! */}
+    {impacting && (
+      <g className="animate-hay-burst" style={{ animationDelay: '0s' }}>
+        <rect x="6" y="4" width="2" height="2" fill="#FDE047" />
+        <rect x="14" y="1" width="3" height="2" fill="#FACC15" />
+        <rect x="22" y="0" width="2" height="2" fill="#FEF08A" />
+        <rect x="30" y="2" width="3" height="2" fill="#FACC15" />
+        <rect x="37" y="5" width="2" height="2" fill="#EAB308" />
+        <rect x="18" y="5" width="2" height="1" fill="#FDE047" />
+        <rect x="27" y="5" width="2" height="1" fill="#FEF08A" />
+      </g>
+    )}
+
+    {/* Subtle Animus sync pulse ring on impact */}
+    {impacting && (
+      <rect
+        x="16"
+        y="6"
+        width="12"
+        height="12"
+        fill="none"
+        stroke="#FACC15"
+        strokeWidth="1"
+        className="animate-sync-pulse"
+        style={{ animationDelay: '0s' }}
+      />
+    )}
+
+    {/* Overflowing golden haystack */}
+    <rect x="9" y="8" width="26" height="3" fill="#CA8A04" />
+    <rect x="7" y="10" width="30" height="5" fill="#EAB308" />
+    <rect x="10" y="9" width="22" height="4" fill="#FACC15" />
+    <rect x="13" y="8" width="14" height="2" fill="#FDE047" />
+    {/* Straw texture flecks */}
+    <rect x="11" y="11" width="3" height="1" fill="#FEF08A" />
+    <rect x="20" y="10" width="4" height="1" fill="#FEF08A" />
+    <rect x="29" y="12" width="3" height="1" fill="#A16207" />
+
+    {/* Tiny white hood peeking out once synchronized! */}
+    {synchronized && !impacting && (
+      <g>
+        <rect x="20" y="6" width="4" height="3" fill="#09090B" />
+        <rect x="21" y="7" width="2" height="2" fill="#FAFAFA" />
+      </g>
+    )}
+
+    {/* Sturdy Wooden Cart Frame */}
+    <rect x="6" y="14" width="32" height="8" fill="#451A03" />
+    <rect x="7" y="15" width="30" height="6" fill="#78350F" />
+    {/* Horizontal timber slats */}
+    <rect x="7" y="17" width="30" height="1" fill="#451A03" />
+    <rect x="7" y="19" width="30" height="1" fill="#451A03" />
+    {/* Vertical corner posts */}
+    <rect x="7" y="14" width="2" height="8" fill="#451A03" />
+    <rect x="21" y="14" width="2" height="8" fill="#451A03" />
+    <rect x="35" y="14" width="2" height="8" fill="#451A03" />
+    {/* Cart handle shafts */}
+    <rect x="1" y="17" width="5" height="2" fill="#78350F" />
+
+    {/* Twin Spoked Wooden Wheels */}
+    <rect x="10" y="21" width="6" height="6" fill="#09090B" />
+    <rect x="11" y="22" width="4" height="4" fill="#78350F" />
+    <rect x="12" y="23" width="2" height="2" fill="#D4D4D8" />
+
+    <rect x="28" y="21" width="6" height="6" fill="#09090B" />
+    <rect x="29" y="22" width="4" height="4" fill="#78350F" />
+    <rect x="30" y="23" width="2" height="2" fill="#D4D4D8" />
+  </svg>
+)
+
+/**
+ * Ted Lasso Iconic Taped Yellow "BELIEVE" Locker-Room Sign (44x26)
+ * Slightly crooked at rest; clicking straightens the tape!
+ */
+export const PixelBelieveSign: React.FC<{
+  straightened?: boolean
+  className?: string
+}> = ({ straightened = false, className = '' }) => (
+  <svg
+    viewBox="0 0 44 26"
+    className={`pixel-art transition-transform duration-200 ${
+      straightened ? 'rotate-0' : '-rotate-3'
+    } ${className}`}
+    aria-label="Ted Lasso taped yellow BELIEVE locker-room sign"
+  >
+    {/* Top-left & top-right masking tape strips */}
+    <rect x="4" y="1" width="6" height="3" fill="#E4E4E7" opacity="0.85" />
+    <rect x="34" y="1" width="6" height="3" fill="#E4E4E7" opacity="0.85" />
+
+    {/* Outer black border & iconic bright Ted Lasso yellow poster */}
+    <rect x="2" y="3" width="40" height="20" fill="#09090B" />
+    <rect x="3" y="4" width="38" height="18" fill="#FACC15" />
+    {/* Subtle paper highlight & bottom crease */}
+    <rect x="3" y="4" width="38" height="2" fill="#FEF08A" />
+    <rect x="3" y="20" width="38" height="2" fill="#EAB308" />
+
+    {/* Bold AFC Richmond Navy Pixel "BELIEVE" lettering (7 letters, 5px tall) */}
+    <g fill="#1E3A8A">
+      {/* B */}
+      <rect x="6" y="9" width="1" height="7" />
+      <rect x="7" y="9" width="2" height="1" />
+      <rect x="7" y="12" width="2" height="1" />
+      <rect x="7" y="15" width="2" height="1" />
+      <rect x="9" y="10" width="1" height="2" />
+      <rect x="9" y="13" width="1" height="2" />
+
+      {/* E */}
+      <rect x="12" y="9" width="1" height="7" />
+      <rect x="13" y="9" width="2" height="1" />
+      <rect x="13" y="12" width="2" height="1" />
+      <rect x="13" y="15" width="2" height="1" />
+
+      {/* L */}
+      <rect x="17" y="9" width="1" height="7" />
+      <rect x="18" y="15" width="2" height="1" />
+
+      {/* I */}
+      <rect x="22" y="9" width="1" height="7" />
+
+      {/* E */}
+      <rect x="25" y="9" width="1" height="7" />
+      <rect x="26" y="9" width="2" height="1" />
+      <rect x="26" y="12" width="2" height="1" />
+      <rect x="26" y="15" width="2" height="1" />
+
+      {/* V */}
+      <rect x="30" y="9" width="1" height="5" />
+      <rect x="32" y="9" width="1" height="5" />
+      <rect x="31" y="14" width="1" height="2" />
+
+      {/* E */}
+      <rect x="35" y="9" width="1" height="7" />
+      <rect x="36" y="9" width="2" height="1" />
+      <rect x="36" y="12" width="2" height="1" />
+      <rect x="36" y="15" width="2" height="1" />
+    </g>
+
+    {/* Bottom-center tiny tape patch */}
+    <rect x="19" y="22" width="6" height="2" fill="#E4E4E7" opacity="0.75" />
+  </svg>
+)
+
+export type TravelCountryId = 'india' | 'england' | 'wales' | 'thailand' | 'vietnam'
+
+const COUNTRY_COLORS: Record<TravelCountryId, { rest: string; selected: string; stroke: string }> = {
+  india: { rest: '#38BDF8', selected: '#7DD3FC', stroke: '#BAE6FD' },
+  england: { rest: '#F59E0B', selected: '#FDE047', stroke: '#FEF08A' },
+  wales: { rest: '#FB923C', selected: '#FDE047', stroke: '#FEF08A' },
+  thailand: { rest: '#F59E0B', selected: '#FDE047', stroke: '#FEF08A' },
+  vietnam: { rest: '#FB923C', selected: '#FDE047', stroke: '#FEF08A' },
+}
+
+const COUNTRY_ORDER: TravelCountryId[] = ['india', 'england', 'wales', 'thailand', 'vietnam']
+
+/**
+ * High-Density 240x114 Pixelated World Map (rasterized from Natural Earth 110m boundaries)
+ * Monochrome at rest (mono-to-color), reveals India in signature Home Blue (#38BDF8)
+ * and visited countries (England, Wales, Thailand, Vietnam) in warm Amber/Gold (#F59E0B).
+ */
+export const PixelWorldMap: React.FC<{
+  selectedCountry: TravelCountryId | null
+  onSelectCountry: (id: TravelCountryId) => void
+  className?: string
+}> = ({ selectedCountry, onSelectCountry, className = '' }) => {
+  return (
+    <svg
+      viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`}
+      preserveAspectRatio="xMidYMid meet"
+      className={`pixel-art w-full h-auto block ${className}`}
+      aria-label="High-density pixelated world map highlighting India, England, Wales, Thailand, and Vietnam"
+    >
+      {/* Subtle ocean background & lat/lon pixel gridlines */}
+      <rect x="0" y="0" width={MAP_WIDTH} height={MAP_HEIGHT} fill="#09090B" />
+      <rect x="0" y="28" width={MAP_WIDTH} height="1" fill="#18181B" />
+      <rect x="0" y="66" width={MAP_WIDTH} height="1" fill="#27272A" opacity="0.55" />
+      <rect x="0" y="92" width={MAP_WIDTH} height="1" fill="#18181B" />
+      <rect x="60" y="0" width="1" height={MAP_HEIGHT} fill="#18181B" />
+      <rect x="120" y="0" width="1" height={MAP_HEIGHT} fill="#18181B" />
+      <rect x="180" y="0" width="1" height={MAP_HEIGHT} fill="#18181B" />
+
+      {/* Base World Continents (Natural Earth 110m pixel scanlines) */}
+      <g fill="#3F3F46">
+        {WORLD_SPANS.map(([x, y, w], idx) => (
+          <rect key={idx} x={x} y={y} width={w} height={1} />
+        ))}
+      </g>
+
+      {/* Highlighted Countries (India in Blue + England, Wales, Thailand, Vietnam in Amber) */}
+      {COUNTRY_ORDER.map((id) => {
+        const isSel = selectedCountry === id
+        const palette = COUNTRY_COLORS[id]
+        const bounds = COUNTRY_BOUNDS[id]
+        return (
+          <g
+            key={id}
+            onClick={() => onSelectCountry(id)}
+            className="cursor-pointer transition-opacity hover:opacity-100"
+          >
+            {/* Generous transparent hit area so small countries like Wales & England are easy to click */}
+            <rect
+              x={bounds.x - 1}
+              y={bounds.y - 1}
+              width={bounds.w + 2}
+              height={bounds.h + 2}
+              fill="transparent"
+            />
+            {COUNTRY_SPANS[id].map(([x, y, w], idx) => (
+              <rect
+                key={idx}
+                x={x}
+                y={y}
+                width={w}
+                height={1}
+                fill={isSel ? palette.selected : palette.rest}
+              />
+            ))}
+            {/* Crisp Nainital home pixel inside India (29.38N, 79.45E -> x=171, y=41) */}
+            {id === 'india' && <rect x="171" y="41" width="1" height="1" fill="#FAFAFA" />}
+            {isSel && (
+              <rect
+                x={bounds.x}
+                y={bounds.y}
+                width={bounds.w}
+                height={bounds.h}
+                fill="none"
+                stroke={palette.stroke}
+                strokeWidth="0.9"
+              />
+            )}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+/**
+ * John Cena's Iconic WWE Spinner Championship Belt (32x32)
+ * Clicking spins the gold W center plate!
+ */
+export const PixelSpinnerBelt: React.FC<{
+  spinning?: boolean
+  className?: string
+}> = ({ spinning = false, className = '' }) => (
+  <svg
+    viewBox="0 0 32 32"
+    className={`pixel-art ${className}`}
+    aria-label="WWE Spinner Championship Belt"
+  >
+    {/* Black leather championship strap */}
+    <rect x="1" y="11" width="30" height="10" fill="#09090B" />
+    <rect x="2" y="12" width="28" height="8" fill="#18181B" />
+    {/* Gold side plates */}
+    <rect x="3" y="13" width="4" height="6" fill="#CA8A04" />
+    <rect x="4" y="14" width="2" height="4" fill="#FACC15" />
+    <rect x="25" y="13" width="4" height="6" fill="#CA8A04" />
+    <rect x="26" y="14" width="2" height="4" fill="#FACC15" />
+
+    {/* Large ornate gold center plate backing */}
+    <rect x="9" y="6" width="14" height="20" fill="#09090B" />
+    <rect x="10" y="7" width="12" height="18" fill="#CA8A04" />
+    <rect x="11" y="8" width="10" height="16" fill="#FACC15" />
+    {/* Diamond-studded top & bottom rims */}
+    <rect x="12" y="7" width="8" height="1" fill="#FEF08A" />
+    <rect x="12" y="24" width="8" height="1" fill="#FEF08A" />
+    <rect x="13" y="8" width="6" height="1" fill="#FAFAFA" />
+    <rect x="13" y="23" width="6" height="1" fill="#FAFAFA" />
+
+    {/* Spinning Center Plate with Iconic "W" Emblem */}
+    <g className={spinning ? 'animate-belt-spin' : ''}>
+      <rect x="11" y="11" width="10" height="10" fill="#18181B" />
+      <rect x="12" y="12" width="8" height="8" fill="#EAB308" />
+      {/* Crisp pixel "W" */}
+      <rect x="13" y="13" width="1" height="5" fill="#FAFAFA" />
+      <rect x="14" y="17" width="1" height="2" fill="#FAFAFA" />
+      <rect x="15" y="15" width="2" height="2" fill="#FAFAFA" />
+      <rect x="17" y="17" width="1" height="2" fill="#FAFAFA" />
+      <rect x="18" y="13" width="1" height="5" fill="#FAFAFA" />
+      {/* Red underline swoosh */}
+      <rect x="13" y="19" width="6" height="1" fill="#DC2626" />
+    </g>
+  </svg>
+)
+
+/**
+ * Courage the Cowardly Dog (at rest) -> Eustace's Giant Green "OOGA BOOGA!" Mask (on click!) (32x32)
+ */
+export const PixelCourageMask: React.FC<{
+  scaring?: boolean
+  className?: string
+}> = ({ scaring = false, className = '' }) =>
+  scaring ? (
+    <svg
+      viewBox="0 0 32 32"
+      className={`pixel-art animate-mask-scare ${className}`}
+      aria-label="Eustace's giant green scary mask from Courage the Cowardly Dog"
+    >
+      {/* Wild tribal feathers / spikes on top of Eustace's mask */}
+      <rect x="7" y="2" width="3" height="5" fill="#DC2626" />
+      <rect x="12" y="1" width="3" height="6" fill="#FACC15" />
+      <rect x="17" y="1" width="3" height="6" fill="#DC2626" />
+      <rect x="22" y="2" width="3" height="5" fill="#FACC15" />
+
+      {/* Giant carved green tribal mask face */}
+      <rect x="5" y="6" width="22" height="22" fill="#09090B" />
+      <rect x="6" y="7" width="20" height="20" fill="#15803D" />
+      <rect x="7" y="8" width="18" height="18" fill="#22C55E" />
+      {/* Carved brow & cheek stripes */}
+      <rect x="7" y="9" width="18" height="2" fill="#14532D" />
+      <rect x="7" y="16" width="3" height="2" fill="#FACC15" />
+      <rect x="22" y="16" width="3" height="2" fill="#FACC15" />
+
+      {/* Glowing furious yellow eyes */}
+      <rect x="8" y="11" width="6" height="4" fill="#09090B" />
+      <rect x="9" y="12" width="4" height="2" fill="#FEF08A" />
+      <rect x="11" y="12" width="1" height="2" fill="#DC2626" />
+
+      <rect x="18" y="11" width="6" height="4" fill="#09090B" />
+      <rect x="19" y="12" width="4" height="2" fill="#FEF08A" />
+      <rect x="20" y="12" width="1" height="2" fill="#DC2626" />
+
+      {/* Wide screaming jagged mouth with white fangs ("OOGA BOOGA BOOGA!") */}
+      <rect x="8" y="19" width="16" height="7" fill="#09090B" />
+      <rect x="9" y="20" width="14" height="5" fill="#991B1B" />
+      {/* Sharp teeth */}
+      <rect x="9" y="19" width="2" height="2" fill="#FAFAFA" />
+      <rect x="13" y="19" width="2" height="2" fill="#FAFAFA" />
+      <rect x="17" y="19" width="2" height="2" fill="#FAFAFA" />
+      <rect x="21" y="19" width="2" height="2" fill="#FAFAFA" />
+      <rect x="11" y="24" width="2" height="2" fill="#FAFAFA" />
+      <rect x="15" y="24" width="2" height="2" fill="#FAFAFA" />
+      <rect x="19" y="24" width="2" height="2" fill="#FAFAFA" />
+    </svg>
+  ) : (
+    <svg
+      viewBox="0 0 32 32"
+      className={`pixel-art ${className}`}
+      aria-label="Courage the Cowardly Dog pixel portrait"
+    >
+      {/* Iconic thin drooping jet-black ears sticking out from the top of Courage's head */}
+      <rect x="3" y="4" width="6" height="2" fill="#09090B" />
+      <rect x="2" y="6" width="4" height="3" fill="#09090B" />
+      <rect x="3" y="9" width="2" height="3" fill="#09090B" />
+      <rect x="4" y="5" width="4" height="1" fill="#27272A" />
+
+      <rect x="23" y="4" width="6" height="2" fill="#09090B" />
+      <rect x="26" y="6" width="4" height="3" fill="#09090B" />
+      <rect x="27" y="9" width="2" height="3" fill="#09090B" />
+      <rect x="24" y="5" width="4" height="1" fill="#27272A" />
+
+      {/* Narrow top of Courage's pink head */}
+      <rect x="10" y="3" width="12" height="4" fill="#09090B" />
+      <rect x="11" y="4" width="10" height="3" fill="#F9A8D4" />
+
+      {/* Main pink face & wide rounded cheeks/muzzle */}
+      <rect x="8" y="7" width="16" height="11" fill="#09090B" />
+      <rect x="9" y="7" width="14" height="10" fill="#F472B6" />
+      <rect x="7" y="13" width="18" height="6" fill="#09090B" />
+      <rect x="8" y="13" width="16" height="5" fill="#F9A8D4" />
+
+      {/* Huge nervous wide white oval eyes touching at the bridge */}
+      <rect x="9" y="7" width="6" height="6" fill="#09090B" />
+      <rect x="10" y="8" width="4" height="4" fill="#FAFAFA" />
+      <rect x="12" y="9" width="1" height="2" fill="#09090B" />
+
+      <rect x="17" y="7" width="6" height="6" fill="#09090B" />
+      <rect x="18" y="8" width="4" height="4" fill="#FAFAFA" />
+      <rect x="19" y="9" width="1" height="2" fill="#09090B" />
+
+      {/* Big iconic rounded black dog nose perched on the snout */}
+      <rect x="13" y="12" width="6" height="3" fill="#09090B" />
+      <rect x="14" y="15" width="4" height="1" fill="#09090B" />
+      <rect x="14" y="12" width="2" height="1" fill="#52525B" />
+
+      {/* Nervous chattering wide mouth with white teeth (including signature gap) */}
+      <rect x="10" y="16" width="12" height="3" fill="#09090B" />
+      <rect x="11" y="17" width="2" height="1" fill="#FAFAFA" />
+      <rect x="14" y="17" width="2" height="1" fill="#FAFAFA" />
+      <rect x="17" y="17" width="1" height="1" fill="#F43F5E" />
+      <rect x="19" y="17" width="2" height="1" fill="#FAFAFA" />
+
+      {/* Little pear-shaped pink body + signature black back spot */}
+      <rect x="9" y="19" width="14" height="8" fill="#09090B" />
+      <rect x="10" y="19" width="12" height="7" fill="#F472B6" />
+      <rect x="17" y="21" width="4" height="3" fill="#18181B" />
+
+      {/* Thin little pink legs & tiny feet */}
+      <rect x="11" y="27" width="3" height="4" fill="#09090B" />
+      <rect x="12" y="27" width="1" height="3" fill="#F9A8D4" />
+      <rect x="18" y="27" width="3" height="4" fill="#09090B" />
+      <rect x="19" y="27" width="1" height="3" fill="#F9A8D4" />
+    </svg>
+  )

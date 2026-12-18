@@ -10,10 +10,10 @@ import {
   PixelGroveGraffiti,
   BadgeBuilder,
   BadgeRowing,
-  BadgeFootball,
-  BadgeTennis,
+  BadgeStrat,
+  BadgeGlobe,
 } from './PixelSprites'
-import { playSprayHiss } from '../utils/stratAudio'
+import { playSprayHiss, playRooneyChant, playUnitedChant } from '../utils/stratAudio'
 
 const BADGES = [
   {
@@ -21,32 +21,36 @@ const BADGES = [
     label: 'BUILDER · PM',
     hint: 'Click to jump to Builds',
     href: '#builds',
+    external: false,
     icon: BadgeBuilder,
     accentClass: 'hover:border-sky-400/70',
   },
   {
     id: 'rowing',
     label: 'QCBC · SEAT 2',
-    hint: "Queens' College Boat Club, Bow pair, Seat 2",
-    href: '#shelf',
+    hint: "Queens' College Boat Club, Bow pair, Seat 2 (opens qcbc.org.uk)",
+    href: 'https://www.qcbc.org.uk/',
+    external: true,
     icon: BadgeRowing,
     accentClass: 'hover:border-emerald-400/70',
   },
   {
-    id: 'football',
-    label: 'LW · ROONEY #10',
-    hint: 'Left winger · Wayne Rooney fan · Man Utd',
-    href: '#footer-hud',
-    icon: BadgeFootball,
-    accentClass: 'hover:border-red-500/80',
+    id: 'strat',
+    label: 'STRATOCASTER',
+    hint: 'Fender Stratocaster · Click to jump to Snow (Hey Oh) riff',
+    href: '#strat-riff',
+    external: false,
+    icon: BadgeStrat,
+    accentClass: 'hover:border-amber-400/80',
   },
   {
-    id: 'tennis',
-    label: 'POINT BY POINT',
-    hint: 'Rafael Nadal, 14× Roland-Garros',
-    href: '#footer-hud',
-    icon: BadgeTennis,
-    accentClass: 'hover:border-orange-400/80',
+    id: 'travels',
+    label: 'WORLD MAP',
+    hint: 'Places I have travelled to · Jump to World Map',
+    href: '#travels',
+    external: false,
+    icon: BadgeGlobe,
+    accentClass: 'hover:border-sky-400/80',
   },
 ]
 
@@ -82,9 +86,10 @@ function getOldTraffordStory(now: Date): string {
   return '27 Dec 2026: First ever match at Old Trafford. Theatre of Dreams.'
 }
 
-export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> = ({
-  onUnlockEgg,
-}) => {
+export const HeroBanner: React.FC<{
+  onUnlockEgg?: (id: EasterEggId) => void
+  onToast?: (msg: string) => void
+}> = ({ onUnlockEgg, onToast }) => {
   const [activeHint, setActiveHint] = useState<string | null>(null)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
   const [groveState, setGroveState] = useState<'idle' | 'spraying' | 'done'>('idle')
@@ -101,18 +106,27 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
       onUnlockEgg?.('grove-street')
     }, 1120)
   }
-  const [ballState, setBallState] = useState({ y: 0, rot: 0, footLift: 0 })
+  const [ballState, setBallState] = useState<{
+    y: number
+    x: number
+    rot: number
+    footLift: number
+    activeFoot: 'left' | 'right'
+  }>({ y: 0, x: 0, rot: 0, footLift: 0, activeFoot: 'right' })
   const [now, setNow] = useState<Date>(() => new Date())
 
-  // Real gravity physics state for tight, controlled keepy-ups
-  // A click only imparts velocity when the ball is within the boot's strike zone;
-  // clicking while mid-air queues the next touch cleanly so the ball NEVER flies away!
+  // Snappy alternating-leg gravity physics for fast, controlled keepy-ups!
+  // Ball arcs briskly (~0.36s per touch) between right instep (x=0) and left instep (x=-20).
   const physRef = useRef({
-    y: 0, // SVG units (0 = resting on instep, negative = up in the air)
-    vy: 0, // SVG units / sec
+    y: 0,
+    x: 0,
+    targetX: 0,
+    vy: 0,
     rot: 0,
     vrot: 0,
     footLift: 0,
+    activeFoot: 'right' as 'left' | 'right',
+    touchCount: 0,
     queuedKicks: 0,
     active: false,
     lastTime: 0,
@@ -128,29 +142,35 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
 
   const registerTouch = (nextCount: number) => {
     setHeroKicks(nextCount)
-    if (nextCount === 1) {
-      onUnlockEgg?.('hero-keepy-up')
-    }
     if (nextCount === 10) {
-      setActiveHint('10 KEEPY-UPS · ROONEY #10! GGMU!')
-    } else if (nextCount === 20) {
+      playRooneyChant()
+      onUnlockEgg?.('hero-juggle')
+      onToast?.('♪ STRETFORD END: “ROO-NEY! ROO-NEY!” (#10) ♪')
+      setActiveHint('10 KEEPY-UPS · ROONEY #10! Keep going to 20 for United!')
+    } else if (nextCount === 20 || (nextCount > 0 && nextCount % 20 === 0)) {
+      playUnitedChant()
+      onUnlockEgg?.('hero-juggle')
+      onToast?.('♪ OLD TRAFFORD: “U-NI-TED! U-NI-TED!” (20×) ♪')
       setActiveHint('20 KEEPY-UPS · THEATRE OF DREAMS! SEE YOU 27 DEC.')
     } else {
-      setActiveHint(`KEEPY-UP ×${nextCount} · Tap again as it drops!`)
+      setActiveHint(`KEEPY-UP ×${nextCount} · Tap fast to alternate feet!`)
     }
   }
 
   const executeBootTap = () => {
     const p = physRef.current
+    p.touchCount += 1
+    // Alternate right -> left -> right -> left for fast two-footed juggling
+    const kickingFoot: 'left' | 'right' = p.touchCount % 2 === 1 ? 'right' : 'left'
+    p.activeFoot = kickingFoot
+    p.x = kickingFoot === 'right' ? 0 : -20
+    // Arc the ball toward the opposite foot for the next touch (or settle back on right if idle)
+    p.targetX = kickingFoot === 'right' ? -20 : 0
     p.footLift = 1
-    p.y = -2 // Contact directly on the raised instep
-    p.vy = -88 - Math.random() * 8 // Controlled ~19-21px keepy-up apex
-    p.vrot = -195 // Crisp realistic backspin
-    setHeroKicks((prev) => {
-      const next = prev + 1
-      registerTouch(next)
-      return next
-    })
+    p.y = -2
+    p.vy = -114 - Math.random() * 8 // Brisk ~0.36s keepy-up cadence
+    p.vrot = kickingFoot === 'right' ? -260 : 260
+    registerTouch(p.touchCount)
   }
 
   const startPhysicsLoop = () => {
@@ -163,45 +183,53 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
       const dt = Math.min(0.033, (ts - p.lastTime) / 1000)
       p.lastTime = ts
 
-      // Gravity pulls the ball smoothly down (hang-time at apex, accelerate on drop)
-      const GRAVITY = 215
+      const GRAVITY = 640
       p.vy += GRAVITY * dt
       p.y += p.vy * dt
       p.rot += p.vrot * dt
 
-      // Hard physical ceiling so the ball can never leave the player's reach
-      if (p.y < -26) {
-        p.y = -26
+      // Smoothly glide ball horizontally toward the waiting foot when chaining, or back to right boot when settling
+      const destX = p.queuedKicks > 0 || p.vy < 0 ? p.targetX : 0
+      p.x += (destX - p.x) * Math.min(1, dt * 8.5)
+
+      if (p.y < -22) {
+        p.y = -22
         if (p.vy < 0) p.vy = 0
       }
 
-      // Smoothly lower the lifted foot after contact
       if (p.footLift > 0) {
-        p.footLift = Math.max(0, p.footLift - dt * 5.8)
+        p.footLift = Math.max(0, p.footLift - dt * 9.5)
       }
 
-      // When ball drops back to the boot's strike zone (y >= -2, moving downward)
-      if (p.y >= -2 && p.vy > 0 && p.queuedKicks > 0) {
+      // Chain next alternating-foot kick as soon as ball re-enters strike zone
+      if (p.y >= -3 && p.vy > 0 && p.queuedKicks > 0) {
         p.queuedKicks -= 1
         executeBootTap()
       } else if (p.y >= 0) {
         p.y = 0
-        if (Math.abs(p.vy) > 20) {
-          // Natural soft cushion settle on the boot
-          p.vy = -p.vy * 0.22
+        if (Math.abs(p.vy) > 26) {
+          p.vy = -p.vy * 0.2
           p.vrot *= 0.35
         } else {
           p.vy = 0
           p.vrot = 0
+          p.x = 0
+          p.activeFoot = 'right'
           p.footLift = 0
           p.queuedKicks = 0
           p.active = false
-          setBallState({ y: 0, rot: p.rot, footLift: 0 })
+          setBallState({ y: 0, x: 0, rot: p.rot, footLift: 0, activeFoot: 'right' })
           return
         }
       }
 
-      setBallState({ y: p.y, rot: p.rot, footLift: p.footLift })
+      setBallState({
+        y: p.y,
+        x: p.x,
+        rot: p.rot,
+        footLift: p.footLift,
+        activeFoot: p.activeFoot,
+      })
       p.rafId = requestAnimationFrame(step)
     }
 
@@ -210,13 +238,11 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
 
   const handleHeroKick = () => {
     const p = physRef.current
-    // Only kick immediately if the ball is near the boot (resting or dropping into strike zone)
-    if (p.y >= -6 && p.vy >= -10) {
+    if (p.y >= -6 && p.vy >= -15) {
       executeBootTap()
       startPhysicsLoop()
     } else {
-      // Ball is still mid-air: queue at most 2 upcoming keepy-ups so spam-clicking chains naturally
-      p.queuedKicks = Math.min(2, p.queuedKicks + 1)
+      p.queuedKicks = Math.min(3, p.queuedKicks + 1)
       startPhysicsLoop()
     }
   }
@@ -288,8 +314,10 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
               )}
               <PixelHeroAvatar
                 ballOffsetY={ballState.y}
+                ballOffsetX={ballState.x}
                 ballRotation={ballState.rot}
                 footLift={ballState.footLift}
+                activeFoot={ballState.activeFoot}
                 className="mono-to-color w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
               />
             </button>
@@ -303,6 +331,8 @@ export const HeroBanner: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> =
                 <a
                   key={badge.id}
                   href={badge.href}
+                  target={badge.external ? '_blank' : undefined}
+                  rel={badge.external ? 'noreferrer' : undefined}
                   onMouseEnter={() => setActiveHint(`${badge.label}: ${badge.hint}`)}
                   onMouseLeave={() => setActiveHint(null)}
                   onFocus={() => setActiveHint(`${badge.label}: ${badge.hint}`)}

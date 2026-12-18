@@ -508,3 +508,91 @@ export function playMissionPassed() {
     // Ignore audio errors
   }
 }
+
+/**
+ * Plays a crisp metallic ratchet spin + arena bell ding for John Cena's WWE Spinner Belt!
+ */
+export function playSpinnerBelt() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // Rapid metallic ratchet clicks slowing down as the center plate spins
+    const clickOffsets = [0, 0.05, 0.1, 0.16, 0.23, 0.31, 0.41, 0.53, 0.68]
+    clickOffsets.forEach((off, idx) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(1200 + (idx % 2) * 320, now + off)
+      osc.frequency.exponentialRampToValueAtTime(420, now + off + 0.03)
+      gain.gain.setValueAtTime(0.08, now + off)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + off + 0.035)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(now + off)
+      osc.stop(now + off + 0.04)
+    })
+
+    // Crisp ringside bell ding at the lock-in
+    const bell = ctx.createOscillator()
+    const bellGain = ctx.createGain()
+    bell.type = 'sine'
+    bell.frequency.setValueAtTime(1046.5, now + 0.72)
+    bellGain.gain.setValueAtTime(0.1, now + 0.72)
+    bellGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25)
+    bell.connect(bellGain)
+    bellGain.connect(ctx.destination)
+    bell.start(now + 0.72)
+    bell.stop(now + 1.28)
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Plays a playful retro cartoon "Ooga Booga!" scare brass sting for Eustace's Mask!
+ */
+export function playEustaceMask() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // Spooky retro cartoon "OOGA BOOGA!" 3-beat staccato sawtooth horn
+    const notes = [
+      { t: 0.0, f1: 155, f2: 110, d: 0.14 },
+      { t: 0.16, f1: 196, f2: 130, d: 0.14 },
+      { t: 0.34, f1: 233, f2: 82, d: 0.34 },
+    ]
+    notes.forEach(({ t, f1, f2, d }) => {
+      const osc = ctx.createOscillator()
+      const filter = ctx.createBiquadFilter()
+      const gain = ctx.createGain()
+      osc.type = 'sawtooth'
+      osc.frequency.setValueAtTime(f1, now + t)
+      osc.frequency.exponentialRampToValueAtTime(f2, now + t + d)
+      filter.type = 'lowpass'
+      filter.frequency.setValueAtTime(1100, now + t)
+      gain.gain.setValueAtTime(0.11, now + t)
+      gain.gain.exponentialRampToValueAtTime(0.001, now + t + d)
+      osc.connect(filter)
+      filter.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(now + t)
+      osc.stop(now + t + d + 0.02)
+    })
+  } catch {
+    // Ignore audio errors
+  }
+}

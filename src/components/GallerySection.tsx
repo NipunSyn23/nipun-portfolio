@@ -68,7 +68,7 @@ export const GallerySection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [03 // GALLERY]
+            [04 // GALLERY]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             Favourite Painting

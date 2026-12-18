@@ -10,7 +10,7 @@ export const LecturesSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [06 // NOW]
+            [03 // NOW]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             What I’m Up To

@@ -1,12 +1,12 @@
 export type EasterEggId =
-  | 'hero-keepy-up'
+  | 'hero-juggle'
   | 'grove-street'
   | 'sir-alex'
   | 'bruegel-detail'
   | 'stratocaster'
+  | 'wwe-spinner'
+  | 'eustace-mask'
   | 'leap-of-faith'
-  | 'rooney-10'
-  | 'united-20'
   | 'vamos-rafa'
   | 'chai-limit'
 
@@ -19,9 +19,9 @@ export interface EasterEggDef {
 
 export const EASTER_EGGS: EasterEggDef[] = [
   {
-    id: 'hero-keepy-up',
-    title: 'Bridge Keepy-Up',
-    hint: 'Tap the pixel footballer on the top banner.',
+    id: 'hero-juggle',
+    title: 'Rooney #10 & United 20×',
+    hint: 'Hit 10 rapid keepy-ups with the pixel footballer in the top banner (20 for United!).',
     area: 'HERO',
   },
   {
@@ -49,27 +49,27 @@ export const EASTER_EGGS: EasterEggDef[] = [
     area: 'SHELF',
   },
   {
+    id: 'wwe-spinner',
+    title: 'WWE Spinner Belt',
+    hint: 'Click the WWE Championship belt in Things I Grew Up On to spin it.',
+    area: 'GROWING UP',
+  },
+  {
+    id: 'eustace-mask',
+    title: 'Ooga Booga Mask',
+    hint: 'Click Courage the Cowardly Dog to trigger Eustace’s scary mask.',
+    area: 'GROWING UP',
+  },
+  {
     id: 'leap-of-faith',
-    title: 'St. Joseph’s Leap of Faith',
-    hint: 'Jump from the highest spire below Work With Me.',
+    title: 'Leap of Faith',
+    hint: 'Click the perched Assassin or "Take the leap of faith" on Work With Me.',
     area: 'CONTACT',
-  },
-  {
-    id: 'rooney-10',
-    title: 'Rooney #10 Chant',
-    hint: 'Reach 10 touches on the Keepy-Uppy card in the footer.',
-    area: 'FOOTER',
-  },
-  {
-    id: 'united-20',
-    title: 'United 20× Chant',
-    hint: 'Keep juggling in the footer all the way to 20.',
-    area: 'FOOTER',
   },
   {
     id: 'vamos-rafa',
     title: '¡Vamos Rafa!',
-    hint: 'Click the 14× Clay card in the footer.',
+    hint: 'Click the Point by Point card in the footer.',
     area: 'FOOTER',
   },
   {

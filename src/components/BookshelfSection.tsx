@@ -28,7 +28,7 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [04 // BOOKSHELF]
+            [05 // BOOKSHELF]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             All-Time Favourite Books
@@ -96,7 +96,7 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
             </div>
 
             {/* Easter Egg: Fender Stratocaster propped against the right side */}
-            <div className="relative flex flex-col items-center">
+            <div id="strat-riff" className="relative flex flex-col items-center scroll-mt-32">
               {/* Floating pixel musical notes on click */}
               {notes.map((id, idx) => (
                 <span

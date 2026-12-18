@@ -374,3 +374,43 @@
 .animate-mission-passed {
   animation: missionPassedPop 2.6s ease-out forwards;
 }
+
+@keyframes beltSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1080deg);
+  }
+}
+
+.animate-belt-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beltSpin 0.95s cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes maskScare {
+  0% {
+    transform: scale(0.75) rotate(-8deg);
+  }
+  20% {
+    transform: scale(1.18) rotate(8deg);
+  }
+  40% {
+    transform: scale(1.14) rotate(-7deg);
+  }
+  60% {
+    transform: scale(1.16) rotate(6deg);
+  }
+  80% {
+    transform: scale(1.06) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-mask-scare {
+  animation: maskScare 0.65s ease-out forwards;
+}

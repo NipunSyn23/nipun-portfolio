@@ -89,6 +89,7 @@ export const PROFILE = {
     github: 'https://github.com/NipunSyn23',
     linkedin: 'https://www.linkedin.com/in/nipun-tewari/',
     substack: 'https://nipuntewari.substack.com/',
+    calendar: 'https://cal.com/nipun-tewari-yoykdn/15min',
     email: 'mailto:nipuntewari11@gmail.com',
   },
 }
@@ -106,7 +107,7 @@ export const PROJECTS: ProjectItem[] = [
     tradeoff:
       'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
     whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
-    stack: ['React', 'TypeScript', 'Tailwind'],
+    stack: ['Personal Itch', 'Visual Notes', 'Book Nerd'],
     demoUrl: '#demo-readingmap',
     accentHex: '#38BDF8',
   },
@@ -122,7 +123,7 @@ export const PROJECTS: ProjectItem[] = [
     tradeoff:
       'Focused on crisp episode takeaways and searchable moments rather than trying to build another podcast player.',
     whatsNext: 'Linking related moments across episodes and a simple weekly recap.',
-    stack: ['Next.js', 'AI', 'Postgres'],
+    stack: ['3hr Podcasts', 'Memory', 'Idea Capture'],
     demoUrl: '#demo-podmind',
     accentHex: '#A78BFA',
   },
@@ -138,7 +139,7 @@ export const PROJECTS: ProjectItem[] = [
     tradeoff:
       'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
     whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
-    stack: ['React', 'Node.js', 'SQL'],
+    stack: ['MBA Job Hunt', 'No Spreadsheets', 'Daily Habit'],
     demoUrl: '#demo-jobpilot',
     accentHex: '#34D399',
   },
@@ -154,7 +155,7 @@ export const PROJECTS: ProjectItem[] = [
     tradeoff:
       'Built it as a lightweight side panel with one-click timestamps rather than a bloated note editor.',
     whatsNext: 'One-click Markdown export and quick chapter summaries.',
-    stack: ['Chrome API', 'TypeScript', 'React'],
+    stack: ['Yale Lectures', 'One Click', 'Stay In Flow'],
     demoUrl: '#demo-youtube-notes',
     accentHex: '#FB7185',
   },
