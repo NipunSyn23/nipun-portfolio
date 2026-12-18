@@ -47,7 +47,7 @@ export const App: React.FC = () => {
   const triggerMissionPassed = useCallback(() => {
     playMissionPassed()
     setMissionPassedVisible(true)
-    setTimeout(() => setMissionPassedVisible(false), 7300)
+    setTimeout(() => setMissionPassedVisible(false), 2700)
   }, [])
 
   const unlockEgg = useCallback(

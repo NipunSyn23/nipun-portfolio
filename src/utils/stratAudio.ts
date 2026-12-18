@@ -498,7 +498,7 @@ export function playMissionPassed() {
       missionAudio.pause()
       missionAudio.currentTime = 0
     } else {
-      missionAudio = new Audio('/mission-passed.mp3')
+      missionAudio = new Audio('/mission-passed.mp3?v=retro')
     }
     missionAudio.volume = 0.75
     missionAudio.play().catch(() => {
