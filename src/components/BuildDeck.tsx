@@ -183,7 +183,7 @@ export const BuildDeck: React.FC = () => {
                   </span>
                 ))}
               </div>
-              {selected.demoUrl.startsWith('http') ? (
+              {selected.demoUrl.startsWith('http') || selected.demoUrl.startsWith('/') ? (
                 <a
                   href={selected.demoUrl}
                   target="_blank"

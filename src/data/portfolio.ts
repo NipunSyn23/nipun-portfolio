@@ -102,7 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'readingmap',
     name: 'ReadingMap',
     tag: 'WEB APP · READING',
-    status: 'COMING SOON',
+    status: 'LIVE DEMO',
     sprite: 'readingmap',
     tagline: 'A visual way to map out books, notes, and how ideas connect.',
     problem:
@@ -111,14 +111,14 @@ export const PROJECTS: ProjectItem[] = [
       'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
     whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
     stack: ['Personal Itch', 'Visual Notes', 'Book Nerd'],
-    demoUrl: '#demo-readingmap',
+    demoUrl: '/demos/readingmap/',
     accentHex: '#38BDF8',
   },
   {
     id: 'podmind',
     name: 'PodMind',
     tag: 'AI TOOL · PODCASTS',
-    status: 'COMING SOON',
+    status: 'LIVE DEMO',
     sprite: 'podmind',
     tagline: 'Save and revisit the best parts of long-form podcasts.',
     problem:
@@ -127,14 +127,14 @@ export const PROJECTS: ProjectItem[] = [
       'Focused on crisp episode takeaways and searchable moments rather than trying to build another podcast player.',
     whatsNext: 'Linking related moments across episodes and a simple weekly recap.',
     stack: ['3hr Podcasts', 'Memory', 'Idea Capture'],
-    demoUrl: '#demo-podmind',
+    demoUrl: '/demos/podmind/',
     accentHex: '#A78BFA',
   },
   {
     id: 'jobpilot',
     name: 'JobPilot',
     tag: 'WORKFLOW · CAREER',
-    status: 'COMING SOON',
+    status: 'LIVE DEMO',
     sprite: 'jobpilot',
     tagline: 'A simple workspace for tracking applications, referrals, and follow-ups.',
     problem:
@@ -143,14 +143,14 @@ export const PROJECTS: ProjectItem[] = [
       'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
     whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
     stack: ['MBA Job Hunt', 'No Spreadsheets', 'Daily Habit'],
-    demoUrl: '#demo-jobpilot',
+    demoUrl: '/demos/jobpilot/',
     accentHex: '#34D399',
   },
   {
     id: 'youtube-study-notes',
     name: 'YouTube Study Notes',
     tag: 'CHROME EXT · LEARNING',
-    status: 'COMING SOON',
+    status: 'LIVE DEMO',
     sprite: 'youtube-notes',
     tagline: 'Take timestamped notes right beside any YouTube lecture.',
     problem:
@@ -159,7 +159,7 @@ export const PROJECTS: ProjectItem[] = [
       'Built it as a lightweight side panel with one-click timestamps rather than a bloated note editor.',
     whatsNext: 'One-click Markdown export and quick chapter summaries.',
     stack: ['Yale Lectures', 'One Click', 'Stay In Flow'],
-    demoUrl: '#demo-youtube-notes',
+    demoUrl: '/demos/youtube-study-notes/',
     accentHex: '#FB7185',
   },
 ]

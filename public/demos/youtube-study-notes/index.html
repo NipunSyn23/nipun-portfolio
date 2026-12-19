@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Study Notes — Interactive Extension Demo</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #0f172a;
+      --elevated: #1e293b;
+      --border: #334155;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .back-link {
+      font-size: 12px;
+      color: #fde047;
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      background: rgba(253, 224, 71, 0.08);
+    }
+    .back-link:hover { background: rgba(253, 224, 71, 0.16); }
+
+    .layout {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .lecture-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: rgba(99, 102, 241, 0.14);
+    }
+
+    .yt-frame {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .yt-chrome {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #111827;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: #334155; }
+    .url-bar {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 4px 10px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .video-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 60%, #172554 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+    }
+    .video-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 600;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .video-title { font-size: 22px; font-weight: 700; max-width: 620px; line-height: 1.25; }
+    .video-meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .yt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .yt-inject-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .yt-inject-btn:hover { background: var(--accent-hover); }
+
+    /* Real Chrome Extension Popup Card */
+    .ext-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ext-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ext-url-box {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .ext-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #818cf8;
+      margin-bottom: 3px;
+    }
+    .ext-val {
+      font-size: 12px;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field span { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .field input {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      color: var(--ink);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+    .primary-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent-hover);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary-btn:hover { background: #4338ca; }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status-box {
+      background: var(--elevated);
+      border-radius: 8px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+    }
+    .status-box.success { border-left-color: var(--green); }
+    .status-title { font-weight: 600; color: var(--ink); }
+    .status-detail { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Generated Study Notes & Auto-Filing Output */
+    .output-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .paper {
+      background: #fffdf9;
+      color: #171513;
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .paper-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #e5e0d8;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .paper-eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      font-weight: 700;
+    }
+    .paper h2 { font-size: 21px; margin-top: 4px; letter-spacing: -0.02em; }
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d8;
+      background: #171513;
+      color: #fffdf9;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .note-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .note-block {
+      background: #f8f6f1;
+      border: 1px solid #e5e0d8;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .note-block h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: #4f46e5; margin-bottom: 8px; }
+    .note-block ul { padding-left: 18px; font-size: 13px; color: #3f3f46; display: flex; flex-direction: column; gap: 6px; }
+    .ts {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 4px;
+      font-weight: 600;
+    }
+    .tree-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .tree-box .hl { color: #34d399; font-weight: 700; }
+
+    @media print {
+      .topbar, .lecture-tabs, .yt-frame, .ext-card, .tree-box, .print-btn { display: none !important; }
+      body { background: white; }
+      .layout { display: block; padding: 0; }
+      .paper { box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>YouTube Study Notes</h1>
+      <span class="pill">INTERACTIVE DEMO</span>
+    </div>
+    <a href="/" class="back-link">← Back to Nipun Tewari</a>
+  </header>
+
+  <main class="layout">
+    <div>
+      <div class="lecture-tabs" id="lecture-tabs"></div>
+
+      <div class="yt-frame">
+        <div class="yt-chrome">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="url-bar" id="browser-url">https://www.youtube.com/watch?v=4eUS8trd_yI</div>
+        </div>
+        <div class="video-stage">
+          <span class="video-tag" id="video-course">YALECOURSES · POLITICAL ECONOMY</span>
+          <div>
+            <div class="video-title" id="video-title">Power and Politics in Today's World</div>
+            <div class="video-meta" id="video-meta">Prof. Ian Shapiro · 48:12 · Transcript &amp; Chapters Ready</div>
+          </div>
+        </div>
+        <div class="yt-actions">
+          <span style="font-size:12px;color:var(--muted);">Injected Chrome Extension button inside YouTube player bar:</span>
+          <button class="yt-inject-btn" id="inline-generate-btn">✨ Create Study Notes</button>
+        </div>
+      </div>
+
+      <div class="output-grid" id="output-area"></div>
+    </div>
+
+    <aside class="ext-card" aria-label="Chrome Extension Popup">
+      <div class="ext-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <strong style="font-size:14px;">Extension Popup</strong>
+        </div>
+        <span class="pill">Backend Online</span>
+      </div>
+
+      <div class="ext-url-box">
+        <div class="ext-label">Detected YouTube Lecture</div>
+        <div class="ext-val" id="popup-url">youtube.com/watch?v=4eUS8trd_yI</div>
+      </div>
+
+      <label class="field">
+        <span>Optional Topic / Folder Hint</span>
+        <input id="topic-input" type="text" placeholder="e.g. Corporate Finance, Geopolitics, AI SIG" />
+      </label>
+
+      <button class="primary-btn" id="popup-generate-btn">Create Study Notes</button>
+
+      <div class="status-box" id="status-box">
+        <div class="status-title" id="status-title">Ready to synthesize</div>
+        <div class="status-detail" id="status-detail">Click "Create Study Notes" to run the Gemini + PDF auto-filing pipeline.</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const LECTURES = [
+      {
+        id: 'yale',
+        tab: 'Yale: Power & Politics',
+        course: 'YALECOURSES · POLITICAL ECONOMY',
+        title: "Power and Politics in Today's World (Lecture 1)",
+        meta: 'Prof. Ian Shapiro · 48:12 · Transcript & Chapters Ready',
+        url: 'https://www.youtube.com/watch?v=4eUS8trd_yI',
+        folder: '~/Documents/05_Study_Notes/Political_Economy/',
+        filename: 'Yale_Power_and_Politics_L01.pdf',
+        thesis: 'Post-1989 institutions assumed economic integration would automatically stabilize democracies; instead, rising inequality and weakened labor power reshaped domestic coalitions across the West.',
+        pillars: [
+          { ts: '04:18', text: 'Why 1989 was a false end-of-history turning point for democratic stability.' },
+          { ts: '16:42', text: 'Middle-class wage stagnation vs. capital mobility creates voter backlash.' },
+          { ts: '31:05', text: 'Institutional accountability fails when parties stop competing for median voters.' },
+        ],
+        mentalModels: [
+          'Competitive Democracy vs. Cartelized Party Systems',
+          'Downward Mobility Risk as a Political Catalyst',
+          'Exit vs. Voice in Globalized Labor Markets',
+        ],
+        questions: [
+          'Which domestic coalitions benefit most when trade shocks hit unevenly?',
+          'How do institutions self-correct before polarization hardens?',
+        ],
+      },
+      {
+        id: '3b1b',
+        tab: '3Blue1Brown: Neural Nets',
+        course: '3BLUE1BROWN · MACHINE LEARNING',
+        title: 'But what is a Neural Network? (Deep Learning Ch. 1)',
+        meta: 'Grant Sanderson · 19:13 · Visual Math Intuition',
+        url: 'https://www.youtube.com/watch?v=aircAruvnKk',
+        folder: '~/Documents/01_Cambridge_MBA/Program_and_Clubs/AI_SIG/',
+        filename: '3B1B_Neural_Networks_Ch01.pdf',
+        thesis: 'A multilayer perceptron is a composable function mapping raw pixel activations into hierarchical edge, loop, and digit representations via weighted sums and nonlinearities.',
+        pillars: [
+          { ts: '03:10', text: 'Each neuron holds an activation in [0, 1] representing visual feature strength.' },
+          { ts: '09:44', text: 'Weights encode spatial edge detectors; biases set activation thresholds.' },
+          { ts: '14:20', text: 'Matrix multiplication compactly expresses a full layer transition: σ(Wa + b).' },
+        ],
+        mentalModels: [
+          'Compositional Feature Hierarchy (Pixels -> Edges -> Loops -> Digits)',
+          'Linear Projection + Nonlinear Squashing (ReLU / Sigmoid)',
+          'Parameters as Knobs Tuned by Gradient Descent',
+        ],
+        questions: [
+          'Why do modern networks prefer ReLU over Sigmoid in deep hidden layers?',
+          'How does weight sharing in CNNs improve on dense digit recognition?',
+        ],
+      },
+      {
+        id: 'finance',
+        tab: 'Cambridge: Corporate Finance',
+        course: 'CAMBRIDGE MBA · CORPORATE FINANCE',
+        title: 'Capital Allocation, WACC & Value Creation',
+        meta: 'MBA Core Lecture · 54:00 · Case Discussion',
+        url: 'https://www.youtube.com/watch?v=corporate-finance-demo',
+        folder: '~/Documents/01_Cambridge_MBA/Courses/Corporate_Finance/',
+        filename: 'MBA_Capital_Allocation_WACC.pdf',
+        thesis: 'Growth only creates shareholder value when Return on Invested Capital (ROIC) exceeds the Weighted Average Cost of Capital (WACC); otherwise, scaling destroys capital.',
+        pillars: [
+          { ts: '08:15', text: 'Separating operating performance (NOPAT) from capital structure choices.' },
+          { ts: '24:50', text: 'Tax shield benefits of debt vs. financial distress costs in cyclical markets.' },
+          { ts: '41:30', text: 'Why high-growth companies still trade down when unit economics lag WACC.' },
+        ],
+        mentalModels: [
+          'ROIC > WACC Value Creation Rule',
+          'Modigliani-Miller Baseline + Real-World Frictions',
+          'Free Cash Flow as the Ground Truth of Valuation',
+        ],
+        questions: [
+          'When should a profitable tech firm return cash via buybacks vs. reinvest in R&D?',
+          'How does rising interest-rate regime shift hurdle rates for 0-to-1 bets?',
+        ],
+      },
+    ];
+
+    let active = LECTURES[0];
+    let busy = false;
+
+    const tabsEl = document.getElementById('lecture-tabs');
+    const outputEl = document.getElementById('output-area');
+    const statusBox = document.getElementById('status-box');
+    const statusTitle = document.getElementById('status-title');
+    const statusDetail = document.getElementById('status-detail');
+    const topicInput = document.getElementById('topic-input');
+
+    function renderLecture() {
+      tabsEl.innerHTML = LECTURES.map(l =>
+        `<button class="tab-btn ${l.id === active.id ? 'active' : ''}" data-id="${l.id}">${l.tab}</button>`
+      ).join('');
+      tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.onclick = () => {
+          active = LECTURES.find(x => x.id === btn.dataset.id);
+          renderLecture();
+          renderOutput(false);
+        };
+      });
+      document.getElementById('browser-url').textContent = active.url;
+      document.getElementById('popup-url').textContent = active.url.replace('https://www.', '');
+      document.getElementById('video-course').textContent = active.course;
+      document.getElementById('video-title').textContent = active.title;
+      document.getElementById('video-meta').textContent = active.meta;
+    }
+
+    function renderOutput(generated) {
+      const customFolder = topicInput.value.trim();
+      const targetPath = customFolder
+        ? `~/Documents/05_Study_Notes/${customFolder.replace(/\s+/g, '_')}/${active.filename}`
+        : `${active.folder}${active.filename}`;
+
+      if (!generated) {
+        outputEl.innerHTML = `
+          <div class="tree-box">
+            <div>Click <strong>Create Study Notes</strong> to preview generated university-level notes &amp; auto-filing into <span class="hl">${targetPath}</span></div>
+          </div>`;
+        return;
+      }
+
+      outputEl.innerHTML = `
+        <article class="paper">
+          <div class="paper-head">
+            <div>
+              <div class="paper-eyebrow">UNIVERSITY-LEVEL NON-LINEAR STUDY NOTES · ${active.course}</div>
+              <h2>${active.title}</h2>
+            </div>
+            <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+          </div>
+          <p style="font-size:14px;color:#27272a;margin-bottom:18px;padding:12px 14px;background:#f4f4f5;border-left:3px solid #4f46e5;border-radius:6px;">
+            <strong>Core Thesis:</strong> ${active.thesis}
+          </p>
+          <div class="note-columns">
+            <div class="note-block">
+              <h3>Timestamped Key Insights</h3>
+              <ul>
+                ${active.pillars.map(p => `<li><span class="ts">${p.ts}</span>${p.text}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="note-block">
+              <h3>Mental Models &amp; Frameworks</h3>
+              <ul>
+                ${active.mentalModels.map(m => `<li>${m}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="note-block">
+              <h3>Active Recall Questions</h3>
+              <ul>
+                ${active.questions.map(q => `<li>${q}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+        <div class="tree-box">
+          <div style="color:#94a3b8;margin-bottom:6px;">AUTO-FILED TO ~/Documents &amp; APPENDED TO Knowledge_Index.md</div>
+          <div>└── <span class="hl">${targetPath}</span> (Saved · PDF Rendered)</div>
+          <div style="margin-top:6px;color:#94a3b8;">Knowledge_Index.md → <code>- [${active.title}](${targetPath}) — ${active.thesis.slice(0, 78)}...</code></div>
+        </div>`;
+    }
+
+    function runPipeline() {
+      if (busy) return;
+      busy = true;
+      const btn = document.getElementById('popup-generate-btn');
+      btn.disabled = true;
+      statusBox.className = 'status-box';
+
+      const steps = [
+        ['1/3 · Fetching YouTube transcript...', 'Parsing timestamps & chapter boundaries'],
+        ['2/3 · Synthesizing with Gemini...', 'Structuring thesis, mental models & active recall questions'],
+        ['3/3 · Auto-filing & rendering PDF...', 'Matching ~/Documents folder hierarchy & updating Knowledge_Index.md'],
+      ];
+
+      steps.forEach(([t, d], idx) => {
+        setTimeout(() => {
+          statusTitle.textContent = t;
+          statusDetail.textContent = d;
+        }, idx * 450);
+      });
+
+      setTimeout(() => {
+        statusBox.className = 'status-box success';
+        statusTitle.textContent = '✓ Study notes PDF generated & filed';
+        statusDetail.textContent = active.filename;
+        renderOutput(true);
+        btn.disabled = false;
+        busy = false;
+      }, 1450);
+    }
+
+    document.getElementById('popup-generate-btn').onclick = runPipeline;
+    document.getElementById('inline-generate-btn').onclick = runPipeline;
+
+    renderLecture();
+    renderOutput(true);
+  </script>
+  <div style="position:fixed;bottom:14px;right:14px;z-index:99999;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:999px;background:rgba(13,12,11,0.92);color:#F3EFE7;border:1px solid rgba(255,255,255,0.16);font:500 12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+    <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:999px;background:#34D399;display:inline-block;"></span>YOUTUBE STUDY NOTES DEMO</span>
+    <span style="opacity:0.35;">|</span>
+    <a href="/" style="color:#E5A84B;text-decoration:none;font-weight:600;">← Nipun Tewari</a>
+  </div>
+</body>
+</html>
