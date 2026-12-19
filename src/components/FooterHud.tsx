@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Github, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
-import { PixelRafaForehand, PixelChaiCup, PixelHayCart, PixelBelieveSign } from './PixelSprites'
+import { PixelRafaForehand, PixelChaiCup, PixelHayCart, PixelBelieveSign, type RafaShot } from './PixelSprites'
 import { playTennisPop, playTapePress } from '../utils/stratAudio'
 
 export const FooterHud: React.FC<{
@@ -18,19 +18,23 @@ export const FooterHud: React.FC<{
   hayImpact = false,
   leapSynchronized = false,
 }) => {
-  const [vamosActive, setVamosActive] = useState(false)
-  const [rafaSwinging, setRafaSwinging] = useState(false)
+  const [rallyStep, setRallyStep] = useState<0 | 1 | 2 | 3>(0)
+  const [rafaShot, setRafaShot] = useState<RafaShot>('idle')
   const [chaiCups, setChaiCups] = useState(1)
   const [tummyUpset, setTummyUpset] = useState(false)
   const [believeStraight, setBelieveStraight] = useState(false)
 
-  const handleRafaForehand = () => {
+  const handleRafaRally = () => {
     playTennisPop()
-    setVamosActive(true)
-    setRafaSwinging(false)
-    requestAnimationFrame(() => setRafaSwinging(true))
-    setTimeout(() => setRafaSwinging(false), 600)
-    onUnlockEgg?.('vamos-rafa')
+    const nextStep: 1 | 2 | 3 = rallyStep === 1 ? 2 : rallyStep === 2 ? 3 : 1
+    const shotName: RafaShot = nextStep === 1 ? 'serve' : nextStep === 2 ? 'backhand' : 'forehand'
+    setRallyStep(nextStep)
+    setRafaShot('idle')
+    requestAnimationFrame(() => setRafaShot(shotName))
+    setTimeout(() => setRafaShot('idle'), 600)
+    if (nextStep === 3) {
+      onUnlockEgg?.('vamos-rafa')
+    }
   }
 
   const handleChaiClick = () => {
@@ -56,12 +60,12 @@ export const FooterHud: React.FC<{
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         <button
           type="button"
-          onClick={handleRafaForehand}
+          onClick={handleRafaRally}
           className="group flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5 text-left transition-colors hover:border-orange-500/60 focus:outline-none cursor-pointer"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <PixelRafaForehand
-              swinging={rafaSwinging}
+              shot={rafaShot}
               className="mono-to-color h-9 w-11 shrink-0"
             />
             <div className="min-w-0">
@@ -69,16 +73,30 @@ export const FooterHud: React.FC<{
                 <span className="font-pixel text-xs text-[var(--ink-primary)]">
                   POINT BY POINT
                 </span>
-                {vamosActive && (
+                {rallyStep === 1 && (
+                  <span className="rounded border border-orange-400/60 bg-orange-500/15 px-1.5 py-0.5 font-pixel text-[8px] text-orange-300">
+                    1/3 SERVE
+                  </span>
+                )}
+                {rallyStep === 2 && (
+                  <span className="rounded border border-orange-400/60 bg-orange-500/15 px-1.5 py-0.5 font-pixel text-[8px] text-orange-300">
+                    2/3 BACKHAND
+                  </span>
+                )}
+                {rallyStep === 3 && (
                   <span className="rounded bg-[#C25927] px-1.5 py-0.5 font-pixel text-[9px] text-white">
                     ¡VAMOS!
                   </span>
                 )}
               </div>
               <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-                {vamosActive
-                  ? '“I play each point like my life depends on it.”'
-                  : 'Rafa’s mentality · Grit, patience, never giving up'}
+                {rallyStep === 1
+                  ? 'Left-handed slice serve wide. Tap for the return.'
+                  : rallyStep === 2
+                    ? 'Two-handed backhand deep! Tap for the winner.'
+                    : rallyStep === 3
+                      ? 'Forehand winner! “I play each point like my life depends on it.”'
+                      : 'Rafa’s mentality · Tap to play a 3-shot rally'}
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowDownRight, ArrowUpRight, FileText, Linkedin } from 'lucide-react'
-import { PROFILE } from '../data/portfolio'
+import { PROFILE, FORMAL_DINNERS_COUNT } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
 import {
   MathematicalBridgeBackdrop,
@@ -263,11 +263,20 @@ export const HeroBanner: React.FC<{
             {/* Subtle editorial vignette for crisp legibility */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/20 to-transparent pointer-events-none" />
 
-            {/* Top-left coordinate stamp */}
-            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 max-w-[58%] sm:max-w-none">
+            {/* Top-left coordinate stamp & Top-right Cambridge Formal Hall counter */}
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-2 max-w-[56%] sm:max-w-none">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700/80 bg-zinc-950/80 backdrop-blur-sm px-2 py-1 sm:px-2.5 font-pixel text-[8px] sm:text-[10px] text-zinc-200 tracking-wider truncate">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="truncate">{PROFILE.college}</span>
+              </span>
+            </div>
+
+            <div
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 flex items-center"
+              title={`Cambridge Formal Halls attended so far: ${FORMAL_DINNERS_COUNT}`}
+            >
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700/80 bg-zinc-950/80 backdrop-blur-sm px-2 py-1 sm:px-2.5 font-pixel text-[8px] sm:text-[10px] text-zinc-200 tracking-wider">
+                FORMALS: {String(FORMAL_DINNERS_COUNT).padStart(2, '0')}
               </span>
             </div>
 
@@ -369,11 +378,15 @@ export const HeroBanner: React.FC<{
             <button
               type="button"
               onMouseEnter={() =>
-                setActiveTileStory("Cambridge, UK · Queens' College, Bow pair, Seat 2 on the Cam")
+                setActiveTileStory(
+                  `Cambridge, UK · Queens' College · ${FORMAL_DINNERS_COUNT} Formal Halls attended`,
+                )
               }
               onMouseLeave={() => setActiveTileStory(null)}
               onClick={() =>
-                setActiveTileStory("Cambridge, UK · Queens' College, Bow pair, Seat 2 on the Cam")
+                setActiveTileStory(
+                  `Cambridge, UK · Queens' College · ${FORMAL_DINNERS_COUNT} Formal Halls attended`,
+                )
               }
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >

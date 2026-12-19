@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { CURRENTLY } from '../data/portfolio'
+import { CURRENTLY, CD_TRACKS } from '../data/portfolio'
 import {
   PixelLectureMonitor,
   PixelOpenBook,
@@ -9,30 +9,6 @@ import {
   PixelRhcpAsterisk,
 } from './PixelSprites'
 import { playCdClick } from '../utils/stratAudio'
-
-const CD_TRACKS = [
-  {
-    id: 'rhcp-snow',
-    index: '01',
-    artist: 'RHCP',
-    song: 'SNOW (HEY OH)',
-    reason: 'Snow (Hey Oh): My favourite guitar riff of all time.',
-  },
-  {
-    id: 'beatles-all-my-loving',
-    index: '02',
-    artist: 'THE BEATLES',
-    song: 'ALL MY LOVING',
-    reason: 'All My Loving: My favourite Beatles song.',
-  },
-  {
-    id: 'fifa-dreaming',
-    index: '03',
-    artist: 'SMALLPOOLS',
-    song: 'DREAMING',
-    reason: 'Dreaming (FIFA 14): My favourite FIFA song of all time.',
-  },
-] as const
 
 export const LecturesSection: React.FC = () => {
   const [activeTrackId, setActiveTrackId] = useState<(typeof CD_TRACKS)[number]['id'] | null>(null)

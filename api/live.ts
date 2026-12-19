@@ -76,13 +76,20 @@ async function getDuolingoStats() {
     )
     if (!res.ok) return null
     const data = (await res.json()) as {
-      users?: Array<{ streak?: number; totalXp?: number; learningLanguage?: string }>
+      users?: Array<{
+        streak?: number
+        totalXp?: number
+        learningLanguage?: string
+        courses?: Array<{ learningLanguage?: string; xp?: number }>
+      }>
     }
     const user = data?.users?.[0]
     if (!user || typeof user.streak !== 'number') return null
+    const spanishCourse = user.courses?.find((c) => c.learningLanguage === 'es')
     return {
       streak: user.streak,
       totalXp: user.totalXp ?? null,
+      spanishXp: spanishCourse?.xp ?? null,
       learningLanguage: user.learningLanguage ?? 'es',
     }
   } catch {

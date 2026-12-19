@@ -61,7 +61,7 @@ const STOPS: JourneyStop[] = [
     place: "Queens' College · Cambridge MBA",
     role: 'MBA Distinction Award Scholar',
     summary:
-      'Here in Cambridge sharpening my product instincts, rowing Bow pair Seat 2 on the Cam, and building small tools to bridge engineering depth with product thinking.',
+      'Here in Cambridge sharpening my product instincts, connecting with and making friends from around the world, and building small tools to bridge engineering depth with product thinking.',
     accentClass: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-300',
   },
 ]

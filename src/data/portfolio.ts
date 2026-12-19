@@ -75,11 +75,13 @@ export interface GameItem {
 
 export const SUBSTACK_URL = 'https://nipuntewari.substack.com/'
 export const DUOLINGO_USERNAME = 'nipunsyn'
+export const FORMAL_DINNERS_COUNT = 6
+export const SPANISH_XP_FALLBACK = '358,424'
 
 export const PROFILE = {
   name: 'Nipun Tewari',
   handle: 'PRODUCT & ML',
-  role: 'Cambridge MBA Distinction Scholar · Ex-ML Engineer at Groww & JioHotstar',
+  role: 'Cambridge MBA Distinction Scholar · Ex-ML Engineer',
   college: "QUEENS' COLLEGE, CAMBRIDGE",
   location: 'Cambridge, UK',
   bio: 'Transitioning from machine learning engineering into Product Management. I enjoy turning messy problems into simple tools, rowing on the Cam, and reading a bit of everything.',
@@ -349,7 +351,31 @@ export const FAVORITE_ART = {
   note: 'There is an entire winter day happening inside one painting. Tired hunters walking down the hill, people warming up by the inn fire, tiny skaters on the frozen ponds below, and sharp mountains in the back. Every time you look closer, you spot something new.',
 }
 
-export const SPANISH_STREAK = '1,145'
+export const SPANISH_STREAK = '1,146'
+
+export const CD_TRACKS = [
+  {
+    id: 'rhcp-snow',
+    index: '01',
+    artist: 'RHCP',
+    song: 'SNOW (HEY OH)',
+    reason: 'Snow (Hey Oh): My favourite guitar riff of all time.',
+  },
+  {
+    id: 'beatles-all-my-loving',
+    index: '02',
+    artist: 'THE BEATLES',
+    song: 'ALL MY LOVING',
+    reason: 'All My Loving: My favourite Beatles song.',
+  },
+  {
+    id: 'fifa-dreaming',
+    index: '03',
+    artist: 'SMALLPOOLS',
+    song: 'DREAMING',
+    reason: 'Dreaming (FIFA 14): My favourite FIFA song of all time.',
+  },
+] as const
 export const SPANISH_XP = '390,355'
 
 export const LEXICON = {

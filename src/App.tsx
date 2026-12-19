@@ -15,6 +15,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { ScorecardModal } from './components/ScorecardModal'
 import { LeapOfFaithOverlay, type LeapOrigin } from './components/LeapOfFaithOverlay'
 import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
+import { SPANISH_STREAK, SPANISH_XP_FALLBACK } from './data/portfolio'
 import { playMissionPassed, playLeapOfFaith, setSoundMuted } from './utils/stratAudio'
 import {
   AbbeyRoadDivider,
@@ -46,6 +47,7 @@ export const App: React.FC = () => {
   })
   const [toast, setToast] = useState<string | null>(null)
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
+  const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
   const [duoRevealed, setDuoRevealed] = useState(false)
   const [safLifting, setSafLifting] = useState(false)
@@ -121,6 +123,9 @@ export const App: React.FC = () => {
         if (cancelled || !data) return
         if (typeof data.duolingo?.streak === 'number') {
           setLiveStreak(data.duolingo.streak)
+        }
+        if (typeof data.duolingo?.spanishXp === 'number') {
+          setLiveSpanishXp(data.duolingo.spanishXp)
         }
       })
       .catch(() => {
@@ -394,7 +399,9 @@ export const App: React.FC = () => {
             <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
           </div>
           <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
-            DUOLINGO ESPAÑOL · {liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : '1,145 DAY STREAK'}
+            DUOLINGO ESPAÑOL ·{' '}
+            {liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : `${SPANISH_STREAK} DAY STREAK`} ·{' '}
+            {liveSpanishXp ? `${liveSpanishXp.toLocaleString()} XP` : `${SPANISH_XP_FALLBACK} XP`}
           </span>
         </button>
 

@@ -759,70 +759,100 @@ export const PixelRowingShell: React.FC<{ className?: string }> = ({ className =
  * When `swinging` is true, Rafa whips his left-handed buggy-whip forehand overhead
  * and launches a neon-yellow pixel tennis ball across the clay baseline!
  */
-export const PixelRafaForehand: React.FC<{ swinging: boolean; className?: string }> = ({
-  swinging,
-  className = '',
-}) => (
-  <svg
-    viewBox="0 0 32 24"
-    className={`pixel-art overflow-visible ${className}`}
-    aria-label="Rafa Nadal hitting a left-handed forehand winner on clay"
-  >
-    {/* Roland-Garros Terracotta Clay Court Baseline */}
-    <rect x="1" y="19" width="30" height="4" fill="#C25927" />
-    <rect x="2" y="20" width="28" height="1" fill="#FAFAFA" opacity="0.8" />
+export type RafaShot = 'idle' | 'serve' | 'backhand' | 'forehand'
 
-    {/* === PIXEL RAFA NADAL (Left-handed, bandana, sleeveless kit) === */}
-    {/* Head + iconic headband / bandana */}
-    <rect x="8" y="4" width="4" height="4" fill="#E5A97C" />
-    <rect x="7" y="3" width="6" height="2" fill="#27272A" />
-    {/* Signature white bandana + trailing knot */}
-    <rect x="7" y="4" width="6" height="1" fill="#FAFAFA" />
-    <rect x="6" y="5" width="1" height="1" fill="#FAFAFA" />
+export const PixelRafaForehand: React.FC<{
+  shot?: RafaShot
+  swinging?: boolean
+  className?: string
+}> = ({ shot = 'idle', swinging = false, className = '' }) => {
+  const activeShot: RafaShot = shot !== 'idle' ? shot : swinging ? 'forehand' : 'idle'
 
-    {/* Sleeveless clay-court kit */}
-    <rect x="7" y="8" width="6" height="6" fill="#18181B" />
-    <rect x="8" y="9" width="4" height="4" fill="#F97316" />
+  return (
+    <svg
+      viewBox="0 0 32 24"
+      className={`pixel-art overflow-visible ${className}`}
+      aria-label="Rafa Nadal playing a 3-shot clay-court rally: serve, backhand, and forehand winner"
+    >
+      {/* Roland-Garros Terracotta Clay Court Baseline */}
+      <rect x="1" y="19" width="30" height="4" fill="#C25927" />
+      <rect x="2" y="20" width="28" height="1" fill="#FAFAFA" opacity="0.8" />
 
-    {/* Athletic shorts & clay-court stance */}
-    <rect x="7" y="14" width="6" height="3" fill="#FAFAFA" />
-    <rect x="7" y="17" width="2" height="3" fill="#E5A97C" />
-    <rect x="11" y="17" width="2" height="3" fill="#E5A97C" />
-    <rect x="6" y="19" width="3" height="1" fill="#FAFAFA" />
-    <rect x="11" y="19" width="3" height="1" fill="#FAFAFA" />
+      {/* === PIXEL RAFA NADAL (Left-handed, bandana, sleeveless kit) === */}
+      <rect x="8" y="4" width="4" height="4" fill="#E5A97C" />
+      <rect x="7" y="3" width="6" height="2" fill="#27272A" />
+      {/* Signature white bandana + trailing knot */}
+      <rect x="7" y="4" width="6" height="1" fill="#FAFAFA" />
+      <rect x="6" y="5" width="1" height="1" fill="#FAFAFA" />
 
-    {/* Left-Handed Racquet Arm + Buggy-Whip Follow-Through! */}
-    {swinging ? (
-      <g>
-        {/* Left arm whipped high overhead (signature buggy-whip forehand!) */}
-        <rect x="12" y="5" width="2" height="4" fill="#E5A97C" />
-        {/* Racquet handle & head whipped above head */}
-        <rect x="12" y="2" width="1" height="3" fill="#18181B" />
-        <rect x="10" y="0" width="5" height="3" fill="#FACC15" />
-        <rect x="11" y="1" width="3" height="1" fill="#18181B" />
-      </g>
-    ) : (
-      <g>
-        {/* Ready forehand coil */}
-        <rect x="13" y="9" width="2" height="3" fill="#E5A97C" />
-        <rect x="15" y="10" width="2" height="1" fill="#18181B" />
-        <rect x="17" y="8" width="3" height="4" fill="#FACC15" />
-        <rect x="18" y="9" width="1" height="2" fill="#18181B" />
-      </g>
-    )}
+      {/* Sleeveless clay-court kit */}
+      <rect x="7" y="8" width="6" height="6" fill="#18181B" />
+      <rect x="8" y="9" width="4" height="4" fill="#F97316" />
 
-    {/* Neon-Yellow Pixel Tennis Ball launching as a forehand winner! */}
-    {swinging ? (
-      <g className="animate-forehand-winner">
-        {/* Topspin motion trail */}
-        <rect x="15" y="10" width="2" height="1" fill="#BEF264" opacity="0.55" />
-        <rect x="18" y="9" width="2" height="2" fill="#D9F99D" />
-      </g>
-    ) : (
-      <rect x="22" y="11" width="2" height="2" fill="#BEF264" />
-    )}
-  </svg>
-)
+      {/* Athletic shorts & clay-court stance */}
+      <rect x="7" y="14" width="6" height="3" fill="#FAFAFA" />
+      <rect x="7" y="17" width="2" height="3" fill="#E5A97C" />
+      <rect x="11" y="17" width="2" height="3" fill="#E5A97C" />
+      <rect x="6" y="19" width="3" height="1" fill="#FAFAFA" />
+      <rect x="11" y="19" width="3" height="1" fill="#FAFAFA" />
+
+      {/* Dynamic Racquet Pose for Serve -> Backhand -> Forehand Winner! */}
+      {activeShot === 'serve' ? (
+        <g>
+          {/* High overhead left-handed trophy serve reach */}
+          <rect x="10" y="1" width="2" height="4" fill="#E5A97C" />
+          <rect x="11" y="-2" width="1" height="3" fill="#18181B" />
+          <rect x="10" y="-5" width="4" height="3" fill="#FACC15" />
+          <rect x="11" y="-4" width="2" height="1" fill="#18181B" />
+        </g>
+      ) : activeShot === 'backhand' ? (
+        <g>
+          {/* Two-handed backhand drive across the body */}
+          <rect x="4" y="9" width="3" height="3" fill="#E5A97C" />
+          <rect x="2" y="8" width="2" height="2" fill="#18181B" />
+          <rect x="0" y="6" width="3" height="4" fill="#FACC15" />
+          <rect x="1" y="7" width="1" height="2" fill="#18181B" />
+        </g>
+      ) : activeShot === 'forehand' ? (
+        <g>
+          {/* Left arm whipped high overhead (signature buggy-whip forehand winner!) */}
+          <rect x="12" y="5" width="2" height="4" fill="#E5A97C" />
+          <rect x="12" y="2" width="1" height="3" fill="#18181B" />
+          <rect x="10" y="0" width="5" height="3" fill="#FACC15" />
+          <rect x="11" y="1" width="3" height="1" fill="#18181B" />
+        </g>
+      ) : (
+        <g>
+          {/* Ready clay-court stance */}
+          <rect x="13" y="9" width="2" height="3" fill="#E5A97C" />
+          <rect x="15" y="10" width="2" height="1" fill="#18181B" />
+          <rect x="17" y="8" width="3" height="4" fill="#FACC15" />
+          <rect x="18" y="9" width="1" height="2" fill="#18181B" />
+        </g>
+      )}
+
+      {/* Neon-Yellow Pixel Tennis Ball Trajectory */}
+      {activeShot === 'serve' ? (
+        <g className="animate-forehand-winner">
+          <rect x="15" y="2" width="2" height="1" fill="#BEF264" opacity="0.55" />
+          <rect x="18" y="4" width="2" height="2" fill="#D9F99D" />
+        </g>
+      ) : activeShot === 'backhand' ? (
+        <g className="animate-forehand-winner">
+          <rect x="14" y="12" width="3" height="1" fill="#BEF264" opacity="0.55" />
+          <rect x="18" y="11" width="2" height="2" fill="#D9F99D" />
+        </g>
+      ) : activeShot === 'forehand' ? (
+        <g className="animate-forehand-winner">
+          <rect x="15" y="10" width="2" height="1" fill="#BEF264" opacity="0.65" />
+          <rect x="18" y="9" width="2" height="2" fill="#D9F99D" />
+        </g>
+      ) : (
+        <rect x="22" y="11" width="2" height="2" fill="#BEF264" />
+      )}
+    </svg>
+  )
+}
 
 /**
  * Rafa Nadal Clay Court 14x Trophy Pixel Sprite

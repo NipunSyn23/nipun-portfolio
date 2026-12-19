@@ -69,7 +69,7 @@ export const EASTER_EGGS: EasterEggDef[] = [
   {
     id: 'vamos-rafa',
     title: '¡Vamos Rafa!',
-    hint: 'Click the Point by Point card in the footer.',
+    hint: 'Play all 3 shots (serve, backhand, forehand winner) on Point by Point in the footer.',
     area: 'FOOTER',
   },
   {
