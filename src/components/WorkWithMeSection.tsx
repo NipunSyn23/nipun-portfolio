@@ -135,20 +135,28 @@ export const WorkWithMeSection: React.FC<{
           className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono-code text-[11px] text-[var(--ink-muted)]"
         >
           <div className="flex flex-col gap-1.5">
-            {/* Hand-drawn cursive "Nipun" ink signature that draws itself on scroll */}
+            {/* Single continuous fountain-pen "Nipun" signature (pathLength=100 for zero glitch) */}
             <svg
-              viewBox="0 0 132 34"
+              viewBox="0 0 136 36"
               className="h-7 w-auto text-[var(--ink-primary)]/85"
               fill="none"
               aria-label="Nipun signature"
             >
               <path
-                d="M8 26 C10 14, 13 6, 15 6 C17 6, 21 24, 24 24 C27 24, 30 8, 33 7 M39 24 C40 20, 41 16, 42 15 M42 10 L42 11 M48 29 C50 20, 52 14, 54 14 C59 14, 60 20, 53 21 M63 16 C62 21, 64 24, 67 24 C70 24, 72 19, 73 16 C73 20, 74 24, 76 24 M82 24 C83 18, 85 15, 87 15 C89 15, 90 19, 90 23 C92 17, 95 15, 97 15 C99 15, 100 22, 103 23 C107 24, 114 21, 122 19"
+                pathLength={100}
+                d="M8 27 C10 15, 13 6, 15 6 C17 6, 20 25, 23 25 C26 25, 29 9, 32 7 C31 14, 32 23, 35 23 C37 23, 39 17, 41 15 C40 19, 41 23, 44 23 C46 23, 48 18, 50 15 C49 20, 48 27, 47 31 C49 24, 51 15, 55 14 C59 14, 59 21, 53 22 C56 23, 60 20, 62 16 C61 20, 63 23, 66 23 C69 23, 71 19, 73 16 C72 20, 74 23, 77 23 C79 23, 81 18, 83 15 C82 19, 82 23, 84 23 C86 19, 89 15, 92 15 C94 15, 95 21, 98 22 C104 24, 114 21, 126 19"
                 stroke="currentColor"
-                strokeWidth="1.9"
+                strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className={`signature-path ${sigVisible ? 'drawn' : ''}`}
+              />
+              <circle
+                cx="41.5"
+                cy="10"
+                r="1.15"
+                fill="currentColor"
+                className={`signature-dot ${sigVisible ? 'drawn' : ''}`}
               />
             </svg>
             <span>Thanks for reading all the way down here.</span>
