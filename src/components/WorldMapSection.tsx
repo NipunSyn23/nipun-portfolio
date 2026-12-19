@@ -64,15 +64,14 @@ export const WorldMapSection: React.FC = () => {
         </p>
       </div>
 
-      {/* Pixel World Map Card */}
-      <div className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
-        <div className="relative overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[#09090B]">
+      {/* Open Studio-Wall Pixel World Map (breaks the rounded-card grid!) */}
+      <div className="group">
+        <div className="relative overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[#09090B]">
           <PixelWorldMap
             selectedCountry={selected}
             onSelectCountry={(id) => setSelected((cur) => (cur === id ? null : id))}
-            className="mono-to-color"
           />
-          <div className="dither-overlay absolute inset-0 pointer-events-none opacity-35" />
+          <div className="dither-overlay absolute inset-0 pointer-events-none opacity-30" />
         </div>
 
         {/* Interactive Country Legend & Selector Pills */}
@@ -86,12 +85,12 @@ export const WorldMapSection: React.FC = () => {
                   type="button"
                   onClick={() => setSelected((cur) => (cur === place.id ? null : place.id))}
                   onMouseEnter={() => setSelected(place.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono-code text-[11px] transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono-code text-xs transition-colors cursor-pointer ${
                     isSelected
                       ? place.isHome
                         ? 'border-sky-400/80 bg-sky-500/15 text-sky-300'
                         : 'border-amber-400/80 bg-amber-500/15 text-amber-300'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   <span
@@ -108,7 +107,7 @@ export const WorldMapSection: React.FC = () => {
             })}
           </div>
 
-          <div className="flex items-center gap-3 font-mono-code text-[10px] text-[var(--ink-muted)]">
+          <div className="flex items-center gap-3 font-mono-code text-[11px] text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-xs bg-sky-400" />
               Home
@@ -121,7 +120,7 @@ export const WorldMapSection: React.FC = () => {
         </div>
 
         {/* Contextual Note Strip */}
-        <div className="mt-3 min-h-[20px] border-t border-[var(--border-subtle)] pt-3 font-mono-code text-[11px] text-[var(--ink-muted)]">
+        <div className="mt-3 min-h-[20px] border-t border-[var(--border-subtle)] pt-3 font-mono-code text-xs text-[var(--ink-muted)]">
           {activePlace ? (
             <span>
               <span className="text-[var(--ink-primary)]">
@@ -130,7 +129,7 @@ export const WorldMapSection: React.FC = () => {
               {activePlace.note}
             </span>
           ) : (
-            <span>&gt; Hover the map to reveal color · Select a country for notes</span>
+            <span>&gt; Select any highlighted country for a short note</span>
           )}
         </div>
       </div>

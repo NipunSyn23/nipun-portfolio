@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Moon, Sun, Sparkles, Command, Trophy } from 'lucide-react'
+import { Moon, Sun, Sparkles, Command, Trophy, Volume2, VolumeX } from 'lucide-react'
 import { HeroBanner } from './components/HeroBanner'
 import { BuildDeck } from './components/BuildDeck'
 import { WritingSection } from './components/WritingSection'
@@ -15,7 +15,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { ScorecardModal } from './components/ScorecardModal'
 import { LeapOfFaithOverlay, type LeapOrigin } from './components/LeapOfFaithOverlay'
 import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
-import { playMissionPassed, playLeapOfFaith } from './utils/stratAudio'
+import { playMissionPassed, playLeapOfFaith, setSoundMuted } from './utils/stratAudio'
 import {
   AbbeyRoadDivider,
   DuolingoStreakDivider,
@@ -26,6 +26,8 @@ import {
 export const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(true)
   const [colorAlways, setColorAlways] = useState(false)
+  const [muted, setMuted] = useState(false)
+  const [blueprintMode, setBlueprintMode] = useState(false)
   const [scrollPct, setScrollPct] = useState(0)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [scorecardOpen, setScorecardOpen] = useState(false)
@@ -176,7 +178,15 @@ export const App: React.FC = () => {
   }, [])
 
   return (
-    <div className={colorAlways ? 'color-always' : ''}>
+    <div className={`${colorAlways ? 'color-always' : ''} ${blueprintMode ? 'blueprint-mode' : ''}`}>
+      {/* Skip to Main Content (Keyboard & Screen Reader Accessibility) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-lg focus:bg-[var(--ink-primary)] focus:px-3.5 focus:py-2 focus:font-mono-code focus:text-xs focus:text-[var(--bg-canvas)] focus:shadow-xl"
+      >
+        Skip to content
+      </a>
+
       {/* Top River Cam Scroll Progress Track with Gliding QCBC Rowing Shell */}
       <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
         <div className="relative h-[2px] w-full bg-[var(--border-subtle)]/70">
@@ -193,9 +203,9 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {/* Minimal Top Bar */}
-      <header className="sticky top-[2px] z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 h-13">
+      {/* Minimal Top Bar (Apple-clean 6 destinations + accessible touch targets) */}
+      <header className="sticky top-[2px] z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 h-14">
           <a
             href="#top"
             className="shrink-0 whitespace-nowrap font-pixel text-xs tracking-wider text-[var(--ink-primary)] hover:opacity-80"
@@ -203,30 +213,27 @@ export const App: React.FC = () => {
             NIPUN.EXE
           </a>
 
-          <nav className="hidden lg:flex items-center gap-3 font-mono-code text-[11px] text-[var(--ink-muted)] whitespace-nowrap">
+          <nav
+            aria-label="Primary"
+            className="hidden md:flex items-center gap-5 font-mono-code text-xs text-[var(--ink-muted)] whitespace-nowrap"
+          >
+            <a href="#journey" className="hover:text-[var(--ink-primary)] transition-colors">
+              Journey
+            </a>
             <a href="#builds" className="hover:text-[var(--ink-primary)] transition-colors">
-              01.Builds
+              Builds
             </a>
             <a href="#writing" className="hover:text-[var(--ink-primary)] transition-colors">
-              02.Writing
+              Writing
             </a>
             <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
-              03.Now
+              Now
             </a>
-            <a href="#art" className="hover:text-[var(--ink-primary)] transition-colors">
-              04.Art
+            <a href="#beyond-work" className="hover:text-[var(--ink-primary)] transition-colors">
+              Beyond
             </a>
-            <a href="#shelf" className="hover:text-[var(--ink-primary)] transition-colors">
-              05.Books
-            </a>
-            <a href="#journey" className="hover:text-[var(--ink-primary)] transition-colors">
-              06.Journey
-            </a>
-            <a href="#travels" className="hover:text-[var(--ink-primary)] transition-colors">
-              07.Travels
-            </a>
-            <a href="#games" className="hover:text-[var(--ink-primary)] transition-colors">
-              08.Roots
+            <a href="#contact" className="hover:text-[var(--ink-primary)] transition-colors">
+              Contact
             </a>
           </nav>
 
@@ -235,7 +242,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => setScorecardOpen(true)}
-              className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 font-pixel text-[10px] transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-md border px-2.5 py-1 font-pixel text-[10px] transition-colors cursor-pointer ${
                 unlockedEggs.length === EASTER_EGGS.length
                   ? 'border-emerald-500/70 bg-emerald-500/15 text-emerald-400'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
@@ -243,7 +250,7 @@ export const App: React.FC = () => {
               title="Easter Egg Scorecard"
               aria-label="Open Easter Egg Scorecard"
             >
-              <Trophy className="h-3 w-3 text-amber-400" />
+              <Trophy className="h-3.5 w-3.5 text-amber-400" />
               <span>
                 {unlockedEggs.length}/{EASTER_EGGS.length}
               </span>
@@ -252,24 +259,25 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 font-mono-code text-[10px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[34px] items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
               title="Open Command Palette (⌘K)"
               aria-label="Open Command Palette"
             >
-              <Command className="h-3 w-3" />
-              <span className="hidden lg:inline">K</span>
-              <span className="lg:hidden font-pixel text-[9px]">MENU</span>
+              <Command className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">K</span>
+              <span className="md:hidden font-pixel text-[9px]">MENU</span>
             </button>
 
             <button
               type="button"
               onClick={() => setColorAlways((c) => !c)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-pixel text-[10px] transition-colors ${
+              className={`hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-md border px-2.5 py-1 font-pixel text-[10px] transition-colors cursor-pointer ${
                 colorAlways
                   ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
               }`}
               title="Toggle between 1-bit monochrome (color on hover) and always-on pixel color"
+              aria-pressed={colorAlways}
             >
               <Sparkles className="h-3 w-3" />
               {colorAlways ? 'COLOR' : '1-BIT'}
@@ -277,19 +285,37 @@ export const App: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => {
+                setMuted((m) => {
+                  const next = !m
+                  setSoundMuted(next)
+                  showToast(next ? 'Sound muted' : 'Sound on')
+                  return next
+                })
+              }}
+              className="hidden sm:inline-flex h-[34px] w-[34px] items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
+              aria-label={muted ? 'Unmute site sound effects' : 'Mute site sound effects'}
+              title={muted ? 'Unmute site sound effects' : 'Mute site sound effects'}
+              aria-pressed={muted}
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setDarkMode((d) => !d)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
               aria-label={darkMode ? 'Switch to Swiss Paper light mode' : 'Switch to Obsidian dark mode'}
               title={darkMode ? 'Switch to Swiss Paper light mode' : 'Switch to Obsidian dark mode'}
             >
-              {darkMode ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Content Container */}
-      <main className="mx-auto max-w-4xl px-4 sm:px-6">
+      <main id="main-content" className="mx-auto max-w-4xl px-4 sm:px-6">
         <HeroBanner onUnlockEgg={unlockEgg} onToast={showToast} />
 
         {/* Sir Alex Ferguson: Click to Lift the Premier League Trophy Divider */}
@@ -303,24 +329,23 @@ export const App: React.FC = () => {
               showToast('"Football, bloody hell." - Sir Alex Ferguson')
             }
           }}
-          className="group my-2 flex w-full flex-col items-center justify-center py-4 focus:outline-none cursor-pointer"
+          className="group my-2 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
           title="Sir Alex Ferguson: The leader I admire the most (click to lift the trophy)"
         >
           <div className="flex w-full items-center gap-4">
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
             <SirAlexDivider lifting={safLifting} className={safLifting ? '' : 'mono-to-color'} />
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
           </div>
-          <span
-            className={`mt-1 font-mono-code text-[10px] text-[var(--ink-muted)] transition-opacity duration-200 ${
-              safLifting ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-            }`}
-          >
+          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
             {safLifting
               ? '"FOOTBALL, BLOODY HELL." · SIR ALEX FERGUSON'
-              : 'SIR ALEX FERGUSON · THE LEADER I ADMIRE THE MOST (CLICK TO LIFT)'}
+              : 'SIR ALEX FERGUSON · TAP TO LIFT THE TROPHY'}
           </span>
         </button>
+
+        {/* === ACT I: WORK & STORY === */}
+        <JourneyRiverSection />
 
         <BuildDeck />
 
@@ -328,51 +353,48 @@ export const App: React.FC = () => {
 
         <LecturesSection />
 
-        {/* The Beatles: Abbey Road Pixel Crosswalk Divider (tap-friendly on mobile) */}
-        <button
-          type="button"
-          onClick={() => setAbbeyRevealed((v) => !v)}
-          className="group my-4 flex w-full flex-col items-center justify-center py-4 focus:outline-none"
-          title="Abbey Road, The Beatles"
-        >
-          <div className="flex w-full items-center gap-4">
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
-            <AbbeyRoadDivider className={abbeyRevealed ? '' : 'mono-to-color'} />
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+        {/* === ACT II CHAPTER BREAK: BEYOND WORK (The Beatles Abbey Road) === */}
+        <section id="beyond-work" className="pt-6 pb-2">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <span className="font-pixel text-[10px] tracking-[0.2em] text-[var(--ink-muted)]">
+              CHAPTER II · BEYOND WORK
+            </span>
           </div>
-          <span
-            className={`mt-1 font-mono-code text-[10px] text-[var(--ink-muted)] transition-opacity duration-200 ${
-              abbeyRevealed ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-            }`}
+          <button
+            type="button"
+            onClick={() => setAbbeyRevealed((v) => !v)}
+            className="group flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
+            title="Abbey Road, The Beatles"
           >
-            ABBEY ROAD · 1969
-          </span>
-        </button>
+            <div className="flex w-full items-center gap-4">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
+              <AbbeyRoadDivider className={abbeyRevealed ? '' : 'mono-to-color'} />
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
+            </div>
+            <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
+              ABBEY ROAD · 1969
+            </span>
+          </button>
+        </section>
 
         <GallerySection onUnlockEgg={unlockEgg} />
 
         <BookshelfSection onUnlockEgg={unlockEgg} />
 
-        <JourneyRiverSection />
-
-        {/* Duolingo / Español 1,145 Day Streak Pixel Divider (tap-friendly on mobile) */}
+        {/* Duolingo / Español 1,145 Day Streak Pixel Divider */}
         <button
           type="button"
           onClick={() => setDuoRevealed((v) => !v)}
-          className="group my-4 flex w-full flex-col items-center justify-center py-4 focus:outline-none"
+          className="group my-3 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
           title="Duolingo Español · 1,145 day streak · ¿Qué pasa?"
         >
           <div className="flex w-full items-center gap-4">
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
             <DuolingoStreakDivider className={duoRevealed ? '' : 'mono-to-color'} />
-            <div className="h-px flex-1 bg-[var(--border-subtle)]" />
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
           </div>
-          <span
-            className={`mt-1 font-mono-code text-[10px] text-[var(--ink-muted)] transition-opacity duration-200 ${
-              duoRevealed ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-            }`}
-          >
-            ESPAÑOL · {liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : '1,145 DAY STREAK'} · ¿QUÉ PASA?
+          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
+            DUOLINGO ESPAÑOL · {liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : '1,145 DAY STREAK'}
           </span>
         </button>
 
@@ -450,8 +472,34 @@ export const App: React.FC = () => {
         onClose={() => setPaletteOpen(false)}
         onToggleTheme={() => setDarkMode((d) => !d)}
         onToggleColor={() => setColorAlways((c) => !c)}
+        onToggleMute={() => {
+          setMuted((m) => {
+            const next = !m
+            setSoundMuted(next)
+            showToast(next ? 'Sound muted' : 'Sound on')
+            return next
+          })
+        }}
+        onToggleBlueprint={() => {
+          setBlueprintMode((b) => {
+            const next = !b
+            showToast(next ? 'BLUEPRINT SPEC MODE · ON' : 'BLUEPRINT SPEC MODE · OFF')
+            return next
+          })
+        }}
         onToast={showToast}
       />
+
+      {/* Floating Blueprint Mode Exit Pill */}
+      {blueprintMode && (
+        <button
+          type="button"
+          onClick={() => setBlueprintMode(false)}
+          className="fixed bottom-5 left-5 z-50 rounded-lg border border-sky-400/70 bg-zinc-950/90 px-3 py-1.5 font-mono-code text-[11px] text-sky-300 shadow-xl hover:bg-sky-500/20 cursor-pointer"
+        >
+          BLUEPRINT SPEC MODE · EXIT
+        </button>
+      )}
 
       {/* Minimal Pixel Toast */}
       {toast && (

@@ -16,6 +16,8 @@ interface CommandPaletteProps {
   onClose: () => void
   onToggleTheme: () => void
   onToggleColor: () => void
+  onToggleMute: () => void
+  onToggleBlueprint: () => void
   onToast: (message: string) => void
 }
 
@@ -24,6 +26,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onClose,
   onToggleTheme,
   onToggleColor,
+  onToggleMute,
+  onToggleBlueprint,
   onToast,
 }) => {
   const [query, setQuery] = useState('')
@@ -33,9 +37,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const commands: CommandItem[] = useMemo(
     () => [
       {
+        id: 'nav-journey',
+        group: 'NAVIGATE',
+        label: '01 // The Voyage: Four Cities, One River',
+        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge MBA',
+        run: () => {
+          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
+        },
+      },
+      {
         id: 'nav-builds',
         group: 'NAVIGATE',
-        label: '01 // Build Deck',
+        label: '02 // Build Deck',
         hint: 'ReadingMap, PodMind, JobPilot, YouTube Notes',
         run: () => {
           document.getElementById('builds')?.scrollIntoView({ behavior: 'smooth' })
@@ -44,7 +57,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-writing',
         group: 'NAVIGATE',
-        label: '02 // Substack Writing',
+        label: '03 // Substack Writing',
         hint: 'Essays & notes',
         run: () => {
           document.getElementById('writing')?.scrollIntoView({ behavior: 'smooth' })
@@ -53,8 +66,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-lectures',
         group: 'NAVIGATE',
-        label: '03 // Now: What I’m Up To',
-        hint: 'Current YouTube course, book & podcast',
+        label: '04 // Now: What I’m Up To & CD Deck',
+        hint: 'Current YouTube course, book, podcast & favourite tracks',
         run: () => {
           document.getElementById('lectures')?.scrollIntoView({ behavior: 'smooth' })
         },
@@ -62,7 +75,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-art',
         group: 'NAVIGATE',
-        label: '04 // Gallery: Hunters in the Snow',
+        label: '05 // Gallery: Hunters in the Snow',
         hint: 'Pieter Bruegel the Elder (1565)',
         run: () => {
           document.getElementById('art')?.scrollIntoView({ behavior: 'smooth' })
@@ -71,19 +84,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-books',
         group: 'NAVIGATE',
-        label: '05 // Bookshelf & Fender Stratocaster',
+        label: '06 // Bookshelf & Fender Stratocaster',
         hint: 'Animal Farm, Book Thief, Dorian Gray',
         run: () => {
           document.getElementById('shelf')?.scrollIntoView({ behavior: 'smooth' })
-        },
-      },
-      {
-        id: 'nav-journey',
-        group: 'NAVIGATE',
-        label: '06 // The Voyage: Four Cities, One River',
-        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge MBA',
-        run: () => {
-          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
@@ -171,6 +175,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
+        id: 'act-mute',
+        group: 'ACTIONS',
+        label: 'Toggle Sound Effects (Mute / Unmute)',
+        hint: 'Control all site audio',
+        run: () => {
+          onToggleMute()
+        },
+      },
+      {
+        id: 'act-blueprint',
+        group: 'ACTIONS',
+        label: 'Toggle Blueprint / X-Ray Spec Mode',
+        hint: 'CAD grid overlay for product & design nerds',
+        run: () => {
+          onToggleBlueprint()
+        },
+      },
+      {
         id: 'egg-strat',
         group: 'EASTER EGGS',
         label: 'Play "Snow (Hey Oh)" on Stratocaster ♪',
@@ -235,7 +257,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
     ],
-    [onToggleColor, onToggleTheme, onToast],
+    [onToggleColor, onToggleTheme, onToggleMute, onToggleBlueprint, onToast],
   )
 
   const filtered = useMemo(() => {

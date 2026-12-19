@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { BOOKS, LEXICON, type BookItem } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
 import { PixelStratocaster } from './PixelSprites'
-import { playStratChord } from '../utils/stratAudio'
+import { playStratChord, playPageTurn } from '../utils/stratAudio'
 
 export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void }> = ({
   onUnlockEgg,
@@ -28,7 +28,7 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [05 // BOOKSHELF]
+            [06 // BOOKSHELF]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             All-Time Favourite Books
@@ -40,8 +40,8 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-        {/* Left: Visual Pixel Bookshelf + Fender Stratocaster */}
-        <div className="md:col-span-6 flex flex-col justify-end rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 pt-8 pb-5 relative overflow-hidden">
+        {/* Left: Visual Pixel Bookshelf + Fender Stratocaster (generous top breathing room) */}
+        <div className="md:col-span-6 flex flex-col justify-end rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 pt-12 pb-5 relative overflow-hidden">
           <div className="flex items-end justify-between gap-4">
             {/* Book Spines */}
             <div className="flex items-end gap-2.5 sm:gap-3.5">
@@ -51,7 +51,10 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
                   <button
                     key={book.id}
                     type="button"
-                    onClick={() => setActiveBook(book)}
+                    onClick={() => {
+                      playPageTurn()
+                      setActiveBook(book)
+                    }}
                     style={{
                       height: `${book.spineHeight}px`,
                       width: `${book.spineWidth}px`,

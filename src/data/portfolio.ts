@@ -77,12 +77,13 @@ export const SUBSTACK_URL = 'https://nipuntewari.substack.com/'
 export const DUOLINGO_USERNAME = 'nipunsyn'
 
 export const PROFILE = {
-  name: 'Nipun',
-  handle: '#CURIOUS-BUILDER',
+  name: 'Nipun Tewari',
+  handle: 'PRODUCT & ML',
+  role: 'Cambridge MBA Distinction Scholar · Ex-ML Engineer at Groww & JioHotstar',
   college: "QUEENS' COLLEGE, CAMBRIDGE",
   location: 'Cambridge, UK',
-  bio: 'Curious person with a lot of interests, always eager to learn. I come from a tech background, enjoy building small tools for my own problems, row on the Cam, and read a bit of everything.',
-  status: 'EXPLORING PRODUCT & BUILDING',
+  bio: 'Transitioning from machine learning engineering into Product Management. I enjoy turning messy problems into simple tools, rowing on the Cam, and reading a bit of everything.',
+  status: 'OPEN TO PRODUCT ROLES',
   email: 'nipuntewari11@gmail.com',
   resumeUrl: '/resume.pdf',
   links: {

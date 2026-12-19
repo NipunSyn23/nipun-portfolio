@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
 import { PixelRafaForehand, PixelChaiCup, PixelHayCart, PixelBelieveSign } from './PixelSprites'
-import { playTennisPop } from '../utils/stratAudio'
+import { playTennisPop, playTapePress } from '../utils/stratAudio'
 
 export const FooterHud: React.FC<{
   onToast?: (msg: string) => void
@@ -133,7 +133,10 @@ export const FooterHud: React.FC<{
           ) : (
             <button
               type="button"
-              onClick={() => setBelieveStraight((s) => !s)}
+              onClick={() => {
+                playTapePress()
+                setBelieveStraight((s) => !s)
+              }}
               className="flex w-full items-center justify-between gap-3 text-left focus:outline-none cursor-pointer"
               title="Ted Lasso: Click to straighten the locker-room tape"
             >
@@ -155,8 +158,8 @@ export const FooterHud: React.FC<{
                   </div>
                   <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
                     {believeStraight
-                      ? 'Ted Lasso · Believe in believe.'
-                      : 'Click to straighten the locker-room tape'}
+                      ? 'Ted Lasso · Taped back together. Believe in believe.'
+                      : 'Torn in half · Tap to tape it back together'}
                   </p>
                 </div>
               </div>
@@ -198,59 +201,43 @@ export const FooterHud: React.FC<{
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          {PROFILE.links.github ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {PROFILE.links.github && (
             <a
               href={PROFILE.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
             </a>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-muted)]"
-              title="GitHub link coming soon"
-            >
-              <Github className="h-3.5 w-3.5" />
-              GitHub · Soon
-            </span>
           )}
 
-          {PROFILE.links.linkedin ? (
+          {PROFILE.links.linkedin && (
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
               <Linkedin className="h-3.5 w-3.5" />
               LinkedIn
             </a>
-          ) : (
-            <span
-              className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-muted)]"
-              title="LinkedIn link coming soon"
-            >
-              <Linkedin className="h-3.5 w-3.5" />
-              LinkedIn · Soon
-            </span>
           )}
 
           <a
             href={PROFILE.links.substack}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             Substack
           </a>
 
           <a
             href={PROFILE.links.email}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 sm:px-3 font-mono-code text-[10px] sm:text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <Mail className="h-3.5 w-3.5" />
             Email

@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    /* Swiss Paper & Ink (Light Mode) */
-    --bg-canvas: #F9F9F8;
-    --bg-surface: #FFFFFF;
-    --bg-elevated: #F2F2F0;
-    --border-subtle: #E4E4E7;
-    --border-strong: #D4D4D8;
-    --ink-primary: #0A0A0A;
-    --ink-secondary: #525252;
-    --ink-muted: #8A8A8E;
-    --dot-color: rgba(10, 10, 10, 0.08);
+    /* Warm Swiss Paper & Espresso Ink (Light Mode, Soft & WCAG AA) */
+    --bg-canvas: #F8F6F1;
+    --bg-surface: #FFFDF9;
+    --bg-elevated: #EFECE6;
+    --border-subtle: #E5E0D8;
+    --border-strong: #CFC8BC;
+    --ink-primary: #171513;
+    --ink-secondary: #4A453F;
+    --ink-muted: #635D55;
+    --dot-color: rgba(23, 21, 19, 0.055);
   }
 
   .dark {
-    /* Obsidian & Chalk (Dark Mode) */
-    --bg-canvas: #09090B;
-    --bg-surface: #111113;
-    --bg-elevated: #18181B;
-    --border-subtle: #27272A;
-    --border-strong: #3F3F46;
-    --ink-primary: #FAFAFA;
-    --ink-secondary: #A1A1AA;
-    --ink-muted: #71717A;
-    --dot-color: rgba(250, 250, 250, 0.075);
+    /* Warm Obsidian & Alabaster Chalk (Dark Mode, Soft & WCAG AA) */
+    --bg-canvas: #0D0C0B;
+    --bg-surface: #151412;
+    --bg-elevated: #1E1C1A;
+    --border-subtle: #292623;
+    --border-strong: #3E3A35;
+    --ink-primary: #F6F4F0;
+    --ink-secondary: #CFCAC2;
+    --ink-muted: #A39D94;
+    --dot-color: rgba(246, 244, 240, 0.055);
   }
 
   html {
@@ -36,6 +36,18 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ink-primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
   body {
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
@@ -43,6 +55,19 @@
     background-size: 20px 20px;
     min-height: 100vh;
     overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -61,16 +86,37 @@
   shape-rendering: crispEdges;
 }
 
-/* 1-Bit Monochrome at rest -> Full Color on hover */
+/* 1-Bit Monochrome at rest -> Full Color on hover (Desktop) */
 .mono-to-color {
-  filter: grayscale(100%) contrast(1.12);
-  transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .mono-to-color,
 .mono-to-color:hover,
 .color-always .mono-to-color {
   filter: grayscale(0%) contrast(1);
+}
+
+/* On touch devices (no hover), gently reveal full warm pixel color automatically */
+@media (hover: none) {
+  .mono-to-color {
+    filter: grayscale(0%) contrast(1);
+  }
+}
+
+/* Subtle Apple-style machined top specular edge on dark surfaces + soft gallery shadow in light mode */
+.dark .rounded-xl.border {
+  box-shadow: inset 0 1px 0 rgba(255, 248, 238, 0.055);
+}
+
+:root:not(.dark) .rounded-xl.border {
+  box-shadow: 0 1px 3px rgba(23, 21, 19, 0.04);
+}
+
+/* Tactile press feedback for phone thumbs */
+button:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 /* Subtle scanline / dither overlay for Clash-style banner texture */
@@ -444,4 +490,104 @@
   transform-box: fill-box;
   transform-origin: 50% 20%;
   animation: oarDip 0.42s ease-in-out infinite;
+}
+
+/* Living Bruegel: gentle falling 1px snow & flickering inn fire */
+@keyframes snowDrift {
+  0% {
+    transform: translate(0px, -6px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-5px, 68px);
+    opacity: 0;
+  }
+}
+
+.animate-snow-drift {
+  animation: snowDrift 5.5s linear infinite;
+}
+
+@keyframes fireFlicker {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleY(0.82);
+  }
+}
+
+.animate-fire-flicker {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: fireFlicker 0.85s ease-in-out infinite;
+}
+
+/* Mathematical Bridge night fireflies over the River Cam */
+@keyframes fireflyGlow {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+    opacity: 0.25;
+  }
+  45% {
+    transform: translate(3px, -3px);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translate(-2px, -1px);
+    opacity: 0.5;
+  }
+}
+
+.animate-firefly {
+  animation: fireflyGlow 3.6s ease-in-out infinite;
+}
+
+/* Self-drawing gallery ink signature on Work With Me */
+@keyframes drawSignature {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signature-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+
+.signature-path.drawn {
+  animation: drawSignature 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hidden Blueprint / X-Ray CAD Spec Mode (toggle via Cmd+K) */
+.blueprint-mode {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.09) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+}
+
+.blueprint-mode section,
+.blueprint-mode footer,
+.blueprint-mode header {
+  outline: 1px dashed rgba(56, 189, 248, 0.42);
+  outline-offset: -2px;
+}
+
+.blueprint-mode button,
+.blueprint-mode a {
+  outline: 1px dotted rgba(56, 189, 248, 0.28);
 }

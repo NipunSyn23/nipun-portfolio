@@ -68,14 +68,14 @@ export const GallerySection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [04 // GALLERY]
+            [05 // GALLERY]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             Favourite Painting
           </h2>
         </div>
         <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          Hover for Bruegel’s palette · Click the 4 pins to inspect details
+          Select any of the 4 numbered pins to inspect details
         </p>
       </div>
 
@@ -97,7 +97,7 @@ export const GallerySection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void 
                     type="button"
                     onClick={() => handleSelectPin(pin)}
                     style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-sm border font-pixel text-[8px] shadow-md transition-all duration-150 focus:outline-none ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 flex h-7 w-7 sm:h-6 sm:w-6 items-center justify-center rounded-sm border font-pixel text-[9px] shadow-md transition-all duration-150 focus:outline-none cursor-pointer ${
                       isSelected
                         ? 'scale-115 border-amber-400 bg-zinc-950 text-amber-300 ring-2 ring-amber-400/40'
                         : 'border-zinc-200/80 bg-zinc-950/80 text-zinc-100 hover:scale-110 hover:border-white'

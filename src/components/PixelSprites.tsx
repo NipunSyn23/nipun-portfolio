@@ -10,61 +10,97 @@ import {
 
 /**
  * Mathematical Bridge (Queens' College, Cambridge) Pixel Panorama
- * Crisp 160x64 pixel-art backdrop for the Clash-style hero banner.
+ * Live sky & Queens' College lighting shifts dynamically with real Cambridge time!
  */
-export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg
-    viewBox="0 0 160 64"
-    preserveAspectRatio="xMidYMid slice"
-    className={`pixel-art w-full h-full ${className}`}
-    aria-label="Pixel art of the Mathematical Bridge at Queens' College, Cambridge"
-  >
-    {/* Night Sky gradient bands */}
-    <rect x="0" y="0" width="160" height="40" fill="#0B0C10" />
-    <rect x="0" y="24" width="160" height="16" fill="#12141C" />
-    <rect x="0" y="34" width="160" height="6" fill="#181B26" />
+export const MathematicalBridgeBackdrop: React.FC<{
+  cambridgeHour?: number
+  className?: string
+}> = ({ cambridgeHour = 21, className = '' }) => {
+  const mode: 'dawn' | 'day' | 'dusk' | 'night' =
+    cambridgeHour >= 5 && cambridgeHour <= 8
+      ? 'dawn'
+      : cambridgeHour >= 9 && cambridgeHour <= 16
+        ? 'day'
+        : cambridgeHour >= 17 && cambridgeHour <= 19
+          ? 'dusk'
+          : 'night'
 
-    {/* Pixel Stars & Crescent Moon */}
-    <rect x="14" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
-    <rect x="34" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
-    <rect x="62" y="5" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
-    <rect x="108" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
-    <rect x="144" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
-    <rect x="132" y="14" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
-    {/* Moon */}
-    <rect x="138" y="7" width="4" height="4" fill="#F4F4F5" />
-    <rect x="140" y="7" width="2" height="3" fill="#0B0C10" />
+  const sky = {
+    dawn: { top: '#1E1B4B', mid: '#4C1D95', low: '#9D174D', water: '#1E293B', lit: true, stars: true },
+    day: { top: '#0369A1', mid: '#0284C7', low: '#38BDF8', water: '#0F4C81', lit: false, stars: false },
+    dusk: { top: '#1E1B4B', mid: '#7C2D12', low: '#D97706', water: '#1E293B', lit: true, stars: false },
+    night: { top: '#0B0C10', mid: '#12141C', low: '#181B26', water: '#0F172A', lit: true, stars: true },
+  }[mode]
 
-    {/* Left Queens' College Brick Building (President's Lodge / Old Court) */}
-    <rect x="0" y="12" width="28" height="32" fill="#272022" />
-    <rect x="0" y="10" width="26" height="2" fill="#3B2D30" />
-    <rect x="4" y="6" width="5" height="4" fill="#272022" />
-    <rect x="16" y="7" width="4" height="3" fill="#272022" />
-    {/* Warm lit Tudor windows */}
-    <rect x="5" y="16" width="3" height="4" fill="#F59E0B" opacity="0.85" />
-    <rect x="13" y="16" width="3" height="4" fill="#FBBF24" opacity="0.7" />
-    <rect x="21" y="16" width="3" height="4" fill="#18181B" />
-    <rect x="5" y="25" width="3" height="4" fill="#18181B" />
-    <rect x="13" y="25" width="3" height="4" fill="#F59E0B" opacity="0.75" />
-    <rect x="21" y="25" width="3" height="4" fill="#FBBF24" opacity="0.65" />
+  const winWarm = sky.lit ? '#F59E0B' : '#1E293B'
+  const winGold = sky.lit ? '#FBBF24' : '#334155'
 
-    {/* Right Queens' College Bank Building */}
-    <rect x="132" y="14" width="28" height="30" fill="#231D1F" />
-    <rect x="134" y="11" width="26" height="3" fill="#362A2D" />
-    <rect x="138" y="18" width="3" height="4" fill="#F59E0B" opacity="0.8" />
-    <rect x="146" y="18" width="3" height="4" fill="#18181B" />
-    <rect x="153" y="18" width="3" height="4" fill="#FBBF24" opacity="0.7" />
-    <rect x="138" y="27" width="3" height="4" fill="#FBBF24" opacity="0.6" />
-    <rect x="146" y="27" width="3" height="4" fill="#F59E0B" opacity="0.85" />
+  return (
+    <svg
+      viewBox="0 0 160 64"
+      preserveAspectRatio="xMidYMid slice"
+      className={`pixel-art w-full h-full ${className}`}
+      aria-label="Pixel art of the Mathematical Bridge at Queens' College, Cambridge"
+    >
+      {/* Live Cambridge Sky gradient bands */}
+      <rect x="0" y="0" width="160" height="40" fill={sky.top} />
+      <rect x="0" y="24" width="160" height="16" fill={sky.mid} />
+      <rect x="0" y="34" width="160" height="6" fill={sky.low} opacity={mode === 'day' ? 0.6 : 0.85} />
 
-    {/* Distant Willow Tree silhouettes along the Cam */}
-    <rect x="30" y="26" width="12" height="12" fill="#141E19" />
-    <rect x="32" y="22" width="8" height="4" fill="#182620" />
-    <rect x="118" y="27" width="12" height="11" fill="#141E19" />
-    <rect x="120" y="23" width="8" height="4" fill="#182620" />
+      {/* Stars & Crescent Moon (Night / Dawn) OR Pixel Clouds & Sun (Day / Dusk) */}
+      {sky.stars ? (
+        <g>
+          <rect x="14" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
+          <rect x="34" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
+          <rect x="62" y="5" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
+          <rect x="108" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
+          <rect x="144" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
+          <rect x="132" y="14" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
+          <rect x="138" y="7" width="4" height="4" fill="#F4F4F5" />
+          <rect x="140" y="7" width="2" height="3" fill={sky.top} />
+        </g>
+      ) : (
+        <g>
+          {/* Soft Cambridge pixel clouds */}
+          <rect x="44" y="9" width="14" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
+          <rect x="47" y="7" width="8" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
+          <rect x="102" y="12" width="16" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
+          <rect x="106" y="10" width="9" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
+          {/* Warm sun disk */}
+          <rect x="136" y={mode === 'dusk' ? 16 : 7} width="5" height="5" fill={mode === 'dusk' ? '#FBBF24' : '#FEF08A'} />
+        </g>
+      )}
 
-    {/* River Cam Water */}
-    <rect x="0" y="40" width="160" height="24" fill="#0F172A" />
+      {/* Left Queens' College Brick Building (President's Lodge / Old Court) */}
+      <rect x="0" y="12" width="28" height="32" fill="#272022" />
+      <rect x="0" y="10" width="26" height="2" fill="#3B2D30" />
+      <rect x="4" y="6" width="5" height="4" fill="#272022" />
+      <rect x="16" y="7" width="4" height="3" fill="#272022" />
+      {/* Tudor windows (glow warm amber after sunset!) */}
+      <rect x="5" y="16" width="3" height="4" fill={winWarm} opacity="0.85" />
+      <rect x="13" y="16" width="3" height="4" fill={winGold} opacity="0.75" />
+      <rect x="21" y="16" width="3" height="4" fill="#18181B" />
+      <rect x="5" y="25" width="3" height="4" fill="#18181B" />
+      <rect x="13" y="25" width="3" height="4" fill={winWarm} opacity="0.75" />
+      <rect x="21" y="25" width="3" height="4" fill={winGold} opacity="0.7" />
+
+      {/* Right Queens' College Bank Building */}
+      <rect x="132" y="14" width="28" height="30" fill="#231D1F" />
+      <rect x="134" y="11" width="26" height="3" fill="#362A2D" />
+      <rect x="138" y="18" width="3" height="4" fill={winWarm} opacity="0.8" />
+      <rect x="146" y="18" width="3" height="4" fill="#18181B" />
+      <rect x="153" y="18" width="3" height="4" fill={winGold} opacity="0.75" />
+      <rect x="138" y="27" width="3" height="4" fill={winGold} opacity="0.65" />
+      <rect x="146" y="27" width="3" height="4" fill={winWarm} opacity="0.85" />
+
+      {/* Distant Willow Tree silhouettes along the Cam */}
+      <rect x="30" y="26" width="12" height="12" fill="#141E19" />
+      <rect x="32" y="22" width="8" height="4" fill="#182620" />
+      <rect x="118" y="27" width="12" height="11" fill="#141E19" />
+      <rect x="120" y="23" width="8" height="4" fill="#182620" />
+
+      {/* River Cam Water */}
+      <rect x="0" y="40" width="160" height="24" fill={sky.water} />
     <rect x="0" y="42" width="160" height="4" fill="#131E36" />
     <rect x="0" y="52" width="160" height="12" fill="#0B1120" />
     {/* Water pixel reflections */}
@@ -92,6 +128,22 @@ export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ c
     <rect x="92" y="32" width="14" height="2" fill="#9C6F47" />
     <rect x="106" y="34" width="10" height="2" fill="#8C623E" />
     <rect x="116" y="36" width="8" height="2" fill="#785233" />
+
+    {/* Tiny Pixel Nipun in a Cambridge Black Formal Gown standing on the crest of the Mathematical Bridge */}
+    <g aria-label="Nipun in a Cambridge academic formal gown on the Mathematical Bridge">
+      {/* Hair & face */}
+      <rect x="78" y="15" width="4" height="2" fill="#18181B" />
+      <rect x="78" y="17" width="4" height="2" fill="#E5A97C" />
+      {/* Black Cambridge BA/MBA formal gown draped over shoulders + crisp white formal shirt & tie */}
+      <rect x="76" y="19" width="8" height="5" fill="#09090B" />
+      <rect x="77" y="19" width="6" height="5" fill="#18181B" />
+      {/* White formal collar & dark tie */}
+      <rect x="79" y="19" width="2" height="3" fill="#FAFAFA" />
+      <rect x="80" y="20" width="1" height="2" fill="#DC2626" />
+      {/* Subtle flowing gown edge highlights */}
+      <rect x="76" y="20" width="1" height="4" fill="#27272A" />
+      <rect x="83" y="20" width="1" height="4" fill="#27272A" />
+    </g>
 
     {/* Upper handrail arch */}
     <rect x="34" y="29" width="10" height="2" fill="#A8794F" />
@@ -125,8 +177,41 @@ export const MathematicalBridgeBackdrop: React.FC<{ className?: string }> = ({ c
       {/* Wake ripple */}
       <rect x="-5" y="53" width="6" height="1" fill="#94A3B8" opacity="0.5" />
     </g>
+
+    {/* Subtle warm amber Cam fireflies during Formal Night & Dusk */}
+    {(mode === 'night' || mode === 'dusk') && (
+      <g>
+        <rect
+          x="42"
+          y="37"
+          width="1"
+          height="1"
+          fill="#FDE047"
+          className="animate-firefly"
+        />
+        <rect
+          x="114"
+          y="39"
+          width="1"
+          height="1"
+          fill="#FBBF24"
+          className="animate-firefly"
+          style={{ animationDelay: '1.1s' }}
+        />
+        <rect
+          x="64"
+          y="42"
+          width="1"
+          height="1"
+          fill="#FEF08A"
+          className="animate-firefly"
+          style={{ animationDelay: '2.2s' }}
+        />
+      </g>
+    )}
   </svg>
-)
+  )
+}
 
 /**
  * Break-the-Frame Pixel Avatar (40x44): Nipun doing keepy-ups with real gravity physics!
@@ -183,29 +268,32 @@ export const PixelHeroAvatar: React.FC<{
       <rect x="13" y="16" width="5" height="2" fill="#09090B" />
       <rect x="14" y="16" width="3" height="2" fill="#D29164" />
 
-      {/* === KIT / JERSEY === */}
+      {/* === MANCHESTER UNITED RED JERSEY === */}
       <rect x="8" y="18" width="15" height="11" fill="#09090B" />
-      <rect x="9" y="19" width="13" height="9" fill="#27272A" />
+      <rect x="9" y="19" width="13" height="9" fill="#DA291C" />
+      {/* Classic crisp white collar & subtle gold crest pixel */}
       <rect x="13" y="18" width="5" height="2" fill="#FAFAFA" />
-      <rect x="9" y="23" width="13" height="2" fill="#10B981" />
-      <rect x="9" y="25" width="13" height="1" fill="#FAFAFA" opacity="0.85" />
-      <rect x="9" y="19" width="3" height="1" fill="#DA291C" />
-      <rect x="19" y="19" width="3" height="1" fill="#DA291C" />
+      <rect x="18" y="21" width="2" height="2" fill="#FACC15" />
+      {/* Classic white shoulder stripes */}
+      <rect x="9" y="19" width="3" height="1" fill="#FAFAFA" />
+      <rect x="19" y="19" width="3" height="1" fill="#FAFAFA" />
+      {/* Subtle dark hem trim */}
+      <rect x="9" y="27" width="13" height="1" fill="#991B1B" />
 
-      {/* === ARMS OUT FOR BALANCE (alternating tilt with active leg) === */}
+      {/* === ARMS OUT FOR BALANCE (red sleeves + alternating tilt with active leg) === */}
       <rect x="4" y={isTapping && activeFoot === 'right' ? 19 : 21} width="5" height="4" fill="#09090B" />
-      <rect x="5" y={isTapping && activeFoot === 'right' ? 20 : 22} width="4" height="2" fill="#27272A" />
+      <rect x="5" y={isTapping && activeFoot === 'right' ? 20 : 22} width="4" height="2" fill="#DA291C" />
       <rect x="4" y={isTapping && activeFoot === 'right' ? 20 : 22} width="2" height="2" fill="#E5A97C" />
 
       <rect x="22" y={isTapping && activeFoot === 'left' ? 18 : 20} width="5" height="4" fill="#09090B" />
-      <rect x="22" y={isTapping && activeFoot === 'left' ? 19 : 21} width="3" height="2" fill="#27272A" />
+      <rect x="22" y={isTapping && activeFoot === 'left' ? 19 : 21} width="3" height="2" fill="#DA291C" />
       <rect x="25" y={isTapping && activeFoot === 'left' ? 19 : 21} width="2" height="2" fill="#E5A97C" />
 
-      {/* === SHORTS === */}
+      {/* === CLASSIC WHITE MAN UTD SHORTS === */}
       <rect x="9" y="28" width="13" height="5" fill="#09090B" />
-      <rect x="10" y="29" width="11" height="3" fill="#18181B" />
-      <rect x="10" y="31" width="5" height="1" fill="#FAFAFA" opacity="0.7" />
-      <rect x="16" y="31" width="5" height="1" fill="#FAFAFA" opacity="0.7" />
+      <rect x="10" y="29" width="11" height="3" fill="#FAFAFA" />
+      <rect x="10" y="31" width="5" height="1" fill="#DA291C" opacity="0.85" />
+      <rect x="16" y="31" width="5" height="1" fill="#DA291C" opacity="0.85" />
 
       {/* === LEFT LEG & BOOT (lifts out when activeFoot === 'left') === */}
       {leftLift > 0 ? (
@@ -513,13 +601,14 @@ export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className =
       <rect x="6" y="17" width="2" height="1" fill="#E5A97C" />
     </g>
 
-    {/* 3. Ringo (Black suit) */}
+    {/* 3. Ringo (Charcoal suit with crisp lapel contrast so he stays visible on dark backgrounds) */}
     <g transform="translate(96, 4)">
-      <rect x="3" y="1" width="4" height="3" fill="#18181B" />
+      <rect x="3" y="1" width="4" height="3" fill="#3F3F46" />
       <rect x="4" y="2" width="3" height="2" fill="#E5A97C" />
-      <rect x="2" y="5" width="5" height="6" fill="#18181B" />
-      <rect x="2" y="11" width="2" height="6" fill="#18181B" />
-      <rect x="6" y="11" width="2" height="6" fill="#18181B" />
+      <rect x="2" y="5" width="5" height="6" fill="#3F3F46" />
+      <rect x="4" y="5" width="1" height="4" fill="#FAFAFA" opacity="0.8" />
+      <rect x="2" y="11" width="2" height="6" fill="#52525B" />
+      <rect x="6" y="11" width="2" height="6" fill="#52525B" />
     </g>
 
     {/* 4. John (Iconic All-White Suit leading the way) */}
@@ -954,6 +1043,23 @@ export const PixelHuntersInTheSnow: React.FC<{ className?: string }> = ({ classN
     <rect x="23" y="70" width="5" height="3" fill="#1C1917" />
     <rect x="10" y="68" width="5" height="3" fill="#44403C" />
     <rect x="55" y="73" width="4" height="3" fill="#18181B" />
+
+    {/* Living Bruegel: softly flickering warm inn fire on the left */}
+    <g className="animate-fire-flicker">
+      <rect x="8" y="45" width="3" height="2" fill="#F97316" />
+      <rect x="9" y="44" width="2" height="2" fill="#FACC15" />
+    </g>
+
+    {/* Living Bruegel: delicate 1px pixel snow gently drifting across the Alpine valley */}
+    <g fill="#FAFAFA" opacity="0.85">
+      <rect x="18" y="8" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '0s' }} />
+      <rect x="38" y="4" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '1.2s' }} />
+      <rect x="58" y="10" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '2.4s' }} />
+      <rect x="78" y="6" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '0.8s' }} />
+      <rect x="96" y="12" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '3.1s' }} />
+      <rect x="110" y="5" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '1.9s' }} />
+      <rect x="66" y="2" width="1" height="1" className="animate-snow-drift" style={{ animationDelay: '4.1s' }} />
+    </g>
   </svg>
 )
 
@@ -1983,74 +2089,113 @@ export const PixelHayCart: React.FC<{
 )
 
 /**
- * Ted Lasso Iconic Taped Yellow "BELIEVE" Locker-Room Sign (44x26)
- * Slightly crooked at rest; clicking straightens the tape!
+ * Ted Lasso Iconic Yellow "BELIEVE" Locker-Room Sign (46x28)
+ * Torn cleanly into two jagged tilted halves at rest (Season 2/3 nod);
+ * clicking snaps both halves together with masking tape down the center seam!
  */
 export const PixelBelieveSign: React.FC<{
   straightened?: boolean
   className?: string
 }> = ({ straightened = false, className = '' }) => (
   <svg
-    viewBox="0 0 44 26"
-    className={`pixel-art transition-transform duration-200 ${
-      straightened ? 'rotate-0' : '-rotate-3'
-    } ${className}`}
-    aria-label="Ted Lasso taped yellow BELIEVE locker-room sign"
+    viewBox="0 0 46 28"
+    className={`pixel-art overflow-visible ${className}`}
+    aria-label="Ted Lasso torn yellow BELIEVE locker-room sign"
   >
-    {/* Top-left & top-right masking tape strips */}
-    <rect x="4" y="1" width="6" height="3" fill="#E4E4E7" opacity="0.85" />
-    <rect x="34" y="1" width="6" height="3" fill="#E4E4E7" opacity="0.85" />
-
-    {/* Outer black border & iconic bright Ted Lasso yellow poster */}
-    <rect x="2" y="3" width="40" height="20" fill="#09090B" />
-    <rect x="3" y="4" width="38" height="18" fill="#FACC15" />
-    {/* Subtle paper highlight & bottom crease */}
-    <rect x="3" y="4" width="38" height="2" fill="#FEF08A" />
-    <rect x="3" y="20" width="38" height="2" fill="#EAB308" />
-
-    {/* Bold AFC Richmond Navy Pixel "BELIEVE" lettering (7 letters, 5px tall) */}
-    <g fill="#1E3A8A">
-      {/* B */}
-      <rect x="6" y="9" width="1" height="7" />
-      <rect x="7" y="9" width="2" height="1" />
-      <rect x="7" y="12" width="2" height="1" />
-      <rect x="7" y="15" width="2" height="1" />
-      <rect x="9" y="10" width="1" height="2" />
-      <rect x="9" y="13" width="1" height="2" />
-
-      {/* E */}
-      <rect x="12" y="9" width="1" height="7" />
-      <rect x="13" y="9" width="2" height="1" />
-      <rect x="13" y="12" width="2" height="1" />
-      <rect x="13" y="15" width="2" height="1" />
-
-      {/* L */}
-      <rect x="17" y="9" width="1" height="7" />
-      <rect x="18" y="15" width="2" height="1" />
-
-      {/* I */}
-      <rect x="22" y="9" width="1" height="7" />
-
-      {/* E */}
-      <rect x="25" y="9" width="1" height="7" />
-      <rect x="26" y="9" width="2" height="1" />
-      <rect x="26" y="12" width="2" height="1" />
-      <rect x="26" y="15" width="2" height="1" />
-
-      {/* V */}
-      <rect x="30" y="9" width="1" height="5" />
-      <rect x="32" y="9" width="1" height="5" />
-      <rect x="31" y="14" width="1" height="2" />
-
-      {/* E */}
-      <rect x="35" y="9" width="1" height="7" />
-      <rect x="36" y="9" width="2" height="1" />
-      <rect x="36" y="12" width="2" height="1" />
-      <rect x="36" y="15" width="2" height="1" />
+    {/* === LEFT TORN HALF ("BELI") === */}
+    <g
+      style={{
+        transform: straightened ? 'translate(0px, 0px) rotate(0deg)' : 'translate(-2px, 1px) rotate(-6deg)',
+        transformOrigin: '14px 14px',
+        transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+    >
+      {/* Top-left corner tape */}
+      <rect x="4" y="2" width="5" height="3" fill="#E4E4E7" opacity="0.85" />
+      {/* Left half yellow poster with jagged torn right edge */}
+      <rect x="2" y="4" width="21" height="20" fill="#09090B" />
+      <rect x="3" y="5" width="19" height="18" fill="#FACC15" />
+      <rect x="3" y="5" width="19" height="2" fill="#FEF08A" />
+      {/* Jagged tear notches along x=21..23 when ripped */}
+      {!straightened && (
+        <g fill="#09090B">
+          <rect x="21" y="5" width="2" height="3" />
+          <rect x="20" y="10" width="3" height="3" />
+          <rect x="21" y="15" width="2" height="3" />
+          <rect x="20" y="20" width="3" height="3" />
+        </g>
+      )}
+      {/* "B E L" in AFC Richmond Navy */}
+      <g fill="#1E3A8A">
+        {/* B */}
+        <rect x="6" y="10" width="1" height="7" />
+        <rect x="7" y="10" width="2" height="1" />
+        <rect x="7" y="13" width="2" height="1" />
+        <rect x="7" y="16" width="2" height="1" />
+        <rect x="9" y="11" width="1" height="2" />
+        <rect x="9" y="14" width="1" height="2" />
+        {/* E */}
+        <rect x="12" y="10" width="1" height="7" />
+        <rect x="13" y="10" width="2" height="1" />
+        <rect x="13" y="13" width="2" height="1" />
+        <rect x="13" y="16" width="2" height="1" />
+        {/* L */}
+        <rect x="17" y="10" width="1" height="7" />
+        <rect x="18" y="16" width="2" height="1" />
+      </g>
     </g>
 
-    {/* Bottom-center tiny tape patch */}
-    <rect x="19" y="22" width="6" height="2" fill="#E4E4E7" opacity="0.75" />
+    {/* === RIGHT TORN HALF ("IEVE") === */}
+    <g
+      style={{
+        transform: straightened ? 'translate(0px, 0px) rotate(0deg)' : 'translate(2px, -1px) rotate(6deg)',
+        transformOrigin: '32px 14px',
+        transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+    >
+      {/* Top-right corner tape */}
+      <rect x="37" y="2" width="5" height="3" fill="#E4E4E7" opacity="0.85" />
+      {/* Right half yellow poster with jagged torn left edge */}
+      <rect x="23" y="4" width="21" height="20" fill="#09090B" />
+      <rect x="23" y="5" width="20" height="18" fill="#FACC15" />
+      <rect x="23" y="5" width="20" height="2" fill="#FEF08A" />
+      {!straightened && (
+        <g fill="#09090B">
+          <rect x="23" y="7" width="2" height="3" />
+          <rect x="23" y="12" width="2" height="3" />
+          <rect x="23" y="18" width="2" height="3" />
+        </g>
+      )}
+      {/* "I E V E" in AFC Richmond Navy */}
+      <g fill="#1E3A8A">
+        {/* I */}
+        <rect x="24" y="10" width="1" height="7" />
+        {/* E */}
+        <rect x="27" y="10" width="1" height="7" />
+        <rect x="28" y="10" width="2" height="1" />
+        <rect x="28" y="13" width="2" height="1" />
+        <rect x="28" y="16" width="2" height="1" />
+        {/* V */}
+        <rect x="32" y="10" width="1" height="5" />
+        <rect x="34" y="10" width="1" height="5" />
+        <rect x="33" y="15" width="1" height="2" />
+        {/* E */}
+        <rect x="37" y="10" width="1" height="7" />
+        <rect x="38" y="10" width="2" height="1" />
+        <rect x="38" y="13" width="2" height="1" />
+        <rect x="38" y="16" width="2" height="1" />
+      </g>
+    </g>
+
+    {/* === REPAIR MASKING TAPE STRIPS DOWN THE SEAM ONCE FIXED === */}
+    {straightened && (
+      <g>
+        <rect x="22" y="5" width="1" height="18" fill="#CA8A04" opacity="0.65" />
+        <rect x="19" y="7" width="7" height="2" fill="#F5F5F4" opacity="0.9" />
+        <rect x="20" y="13" width="6" height="2" fill="#F5F5F4" opacity="0.85" />
+        <rect x="19" y="19" width="7" height="2" fill="#F5F5F4" opacity="0.9" />
+      </g>
+    )}
   </svg>
 )
 
@@ -2398,33 +2543,62 @@ export const PixelJourneyRiver: React.FC<{
       <rect x="206" y="7" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
       <rect x="242" y="12" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
 
-      {/* === STOP 1: NAINITAL HILLS & ST. JOSEPH'S SPIRES (x=0..62) === */}
+      {/* === STOP 1: NAINITAL HILLS & ACCURATE ST. JOSEPH'S COLLEGE (x=0..62) === */}
       <g onClick={() => onSelectStop('nainital')} className="cursor-pointer">
-        <rect x="0" y="10" width="60" height="48" fill="transparent" />
-        {/* Misty Himalayan ridges */}
-        <rect x="4" y="28" width="18" height="30" fill="#1E293B" />
-        <rect x="8" y="23" width="10" height="5" fill="#1E293B" />
-        <rect x="11" y="20" width="4" height="3" fill="#334155" />
-        <rect x="24" y="24" width="26" height="34" fill="#1E293B" />
-        <rect x="30" y="19" width="14" height="5" fill="#334155" />
-        <rect x="34" y="16" width="6" height="3" fill="#475569" />
-        {/* Pine trees */}
-        <rect x="7" y="42" width="3" height="14" fill="#065F46" />
-        <rect x="6" y="46" width="5" height="8" fill="#064E3B" />
-        <rect x="49" y="43" width="3" height="13" fill="#065F46" />
-        <rect x="48" y="47" width="5" height="7" fill="#064E3B" />
-        {/* Miniature St. Joseph's College blue stone & twin red roofs */}
-        <rect x="19" y="40" width="22" height="16" fill={isAct('nainital') ? '#60A5FA' : '#3B82F6'} />
-        <rect x="20" y="34" width="6" height="6" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
-        <rect x="22" y="31" width="2" height="3" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
-        <rect x="34" y="34" width="6" height="6" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
-        <rect x="36" y="31" width="2" height="3" fill={isAct('nainital') ? '#EF4444' : '#B91C1C'} />
-        {/* Tiny warm school windows */}
-        <rect x="22" y="44" width="2" height="3" fill="#FEF08A" />
-        <rect x="29" y="44" width="2" height="3" fill="#FEF08A" />
-        <rect x="36" y="44" width="2" height="3" fill="#FEF08A" />
-        {/* Active dock beacon */}
-        {isAct('nainital') && <rect x="29" y="55" width="4" height="2" fill="#38BDF8" />}
+        <rect x="0" y="10" width="62" height="48" fill="transparent" />
+        {/* Misty Himalayan ridges behind St. Joseph's */}
+        <rect x="2" y="26" width="20" height="30" fill="#1E293B" />
+        <rect x="7" y="20" width="10" height="6" fill="#334155" />
+        <rect x="24" y="22" width="30" height="34" fill="#1E293B" />
+        <rect x="31" y="17" width="16" height="5" fill="#334155" />
+
+        {/* Left Stone Chapel Wing (matching photo) */}
+        <rect x="5" y="40" width="12" height="16" fill="#78716C" />
+        <rect x="7" y="37" width="8" height="3" fill="#78716C" />
+        <rect x="9" y="35" width="4" height="2" fill="#A8A29E" />
+        <rect x="10" y="44" width="2" height="4" fill="#292524" />
+
+        {/* Main St. Joseph's Slate-Blue Wing + Twin Tall Pyramidal Red Roofs */}
+        {/* Left Tower (slate blue walls + steep brick-red pyramidal roof + dormer) */}
+        <rect x="18" y="36" width="11" height="20" fill={isAct('nainital') ? '#5B8FB9' : '#4A7296'} />
+        <rect x="17" y="33" width="13" height="3" fill={isAct('nainital') ? '#B94A3E' : '#993B31'} />
+        <rect x="19" y="29" width="9" height="4" fill={isAct('nainital') ? '#B94A3E' : '#993B31'} />
+        <rect x="21" y="25" width="5" height="4" fill={isAct('nainital') ? '#C85346' : '#993B31'} />
+        <rect x="23" y="22" width="1" height="3" fill={isAct('nainital') ? '#C85346' : '#993B31'} />
+        {/* Dark dormer peak on left roof */}
+        <rect x="22" y="31" width="3" height="3" fill="#27272A" />
+
+        {/* Center Veranda & Arched Hall connecting the twin towers */}
+        <rect x="29" y="41" width="14" height="15" fill={isAct('nainital') ? '#4E7FA8' : '#3E6282'} />
+        <rect x="33" y="38" width="6" height="3" fill={isAct('nainital') ? '#5B8FB9' : '#4A7296'} />
+        <rect x="35" y="36" width="2" height="2" fill={isAct('nainital') ? '#5B8FB9' : '#4A7296'} />
+        {/* Red veranda balcony rail & dark colonnade arches */}
+        <rect x="29" y="47" width="14" height="1" fill="#993B31" />
+        <rect x="30" y="50" width="3" height="6" fill="#18181B" />
+        <rect x="35" y="50" width="3" height="6" fill="#18181B" />
+        <rect x="39" y="50" width="3" height="6" fill="#18181B" />
+
+        {/* Right Tower (matching twin slate-blue tower + steep brick-red roof) */}
+        <rect x="43" y="36" width="11" height="20" fill={isAct('nainital') ? '#5B8FB9' : '#4A7296'} />
+        <rect x="42" y="33" width="13" height="3" fill={isAct('nainital') ? '#B94A3E' : '#993B31'} />
+        <rect x="44" y="29" width="9" height="4" fill={isAct('nainital') ? '#B94A3E' : '#993B31'} />
+        <rect x="46" y="25" width="5" height="4" fill={isAct('nainital') ? '#C85346' : '#993B31'} />
+        <rect x="48" y="22" width="1" height="3" fill={isAct('nainital') ? '#C85346' : '#993B31'} />
+        <rect x="47" y="31" width="3" height="3" fill="#27272A" />
+
+        {/* Crisp Gothic arched windows on both towers */}
+        <rect x="20" y="39" width="2" height="3" fill="#1E293B" />
+        <rect x="25" y="39" width="2" height="3" fill="#1E293B" />
+        <rect x="20" y="45" width="2" height="4" fill="#FEF08A" />
+        <rect x="25" y="45" width="2" height="4" fill="#FEF08A" />
+        <rect x="45" y="39" width="2" height="3" fill="#1E293B" />
+        <rect x="50" y="39" width="2" height="3" fill="#1E293B" />
+        <rect x="45" y="45" width="2" height="4" fill="#FEF08A" />
+        <rect x="50" y="45" width="2" height="4" fill="#FEF08A" />
+
+        {/* Lush hillside pine hedge along base */}
+        <rect x="5" y="54" width="50" height="2" fill="#065F46" />
+        {isAct('nainital') && <rect x="34" y="55" width="4" height="2" fill="#38BDF8" />}
       </g>
 
       {/* === STOP 2: HYDERABAD · BITS PILANI CAMPUS (x=64..116) === */}
@@ -2477,44 +2651,60 @@ export const PixelJourneyRiver: React.FC<{
         {isAct('groww') && <rect x="137" y="55" width="4" height="2" fill="#00D09C" />}
       </g>
 
-      {/* 3B. JIOHOTSTAR TOWER (x=160..196) */}
+      {/* 3B. JIOHOTSTAR TOWER (x=160..196, sleek streaming glass tower + rooftop play screen) */}
       <g onClick={() => onSelectStop('jiohotstar')} className="cursor-pointer">
         <rect x="160" y="10" width="38" height="48" fill="transparent" />
-        <rect x="166" y="21" width="24" height="35" fill={isAct('jiohotstar') ? '#1E3A8A' : '#1E293B'} />
-        <rect x="168" y="23" width="20" height="32" fill="#172554" />
-        {/* Broadcast star spire on roof */}
-        <rect x="177" y="13" width="2" height="8" fill="#60A5FA" />
-        <rect x="175" y="15" width="6" height="2" fill={isAct('jiohotstar') ? '#F472B6' : '#38BDF8'} />
-        <rect x="177" y="12" width="2" height="2" fill="#FAFAFA" />
+        <rect x="166" y="23" width="24" height="33" fill={isAct('jiohotstar') ? '#1E3A8A' : '#1E293B'} />
+        <rect x="168" y="25" width="20" height="30" fill="#172554" />
+        {/* Sleek rooftop streaming billboard with glowing pixel Play triangle (no church cross!) */}
+        <rect x="169" y="15" width="18" height="8" fill="#09090B" />
+        <rect x="170" y="16" width="16" height="6" fill={isAct('jiohotstar') ? '#2563EB' : '#1E40AF'} />
+        <rect x="175" y="17" width="2" height="4" fill="#FAFAFA" />
+        <rect x="177" y="18" width="2" height="2" fill="#FAFAFA" />
+        <rect x="179" y="18" width="1" height="2" fill="#F472B6" />
         {/* Lit streaming glass rows */}
-        <rect x="170" y="27" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
-        <rect x="170" y="32" width="16" height="2" fill={isAct('jiohotstar') ? '#818CF8' : '#334155'} />
-        <rect x="170" y="37" width="16" height="2" fill={isAct('jiohotstar') ? '#F472B6' : '#334155'} />
-        <rect x="170" y="42" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
-        <rect x="170" y="47" width="16" height="2" fill={isAct('jiohotstar') ? '#60A5FA' : '#334155'} />
+        <rect x="170" y="28" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
+        <rect x="170" y="33" width="16" height="2" fill={isAct('jiohotstar') ? '#818CF8' : '#334155'} />
+        <rect x="170" y="38" width="16" height="2" fill={isAct('jiohotstar') ? '#F472B6' : '#334155'} />
+        <rect x="170" y="43" width="16" height="2" fill={isAct('jiohotstar') ? '#38BDF8' : '#334155'} />
+        <rect x="170" y="48" width="16" height="2" fill={isAct('jiohotstar') ? '#60A5FA' : '#334155'} />
         {isAct('jiohotstar') && <rect x="176" y="55" width="4" height="2" fill="#60A5FA" />}
       </g>
 
-      {/* === STOP 4: CAMBRIDGE · QUEENS' COLLEGE & MATHEMATICAL BRIDGE (x=202..258) === */}
+      {/* === STOP 4: CAMBRIDGE · KING'S COLLEGE CHAPEL (x=202..258) === */}
       <g onClick={() => onSelectStop('cambridge')} className="cursor-pointer">
         <rect x="202" y="10" width="58" height="48" fill="transparent" />
-        {/* Queens' College warm Tudor brickwork */}
-        <rect x="208" y="30" width="18" height="26" fill={isAct('cambridge') ? '#B45309' : '#78350F'} />
-        <rect x="208" y="28" width="4" height="2" fill="#92400E" />
-        <rect x="215" y="28" width="4" height="2" fill="#92400E" />
-        <rect x="222" y="28" width="4" height="2" fill="#92400E" />
-        <rect x="211" y="36" width="3" height="5" fill="#FEF08A" />
-        <rect x="219" y="36" width="3" height="5" fill="#FEF08A" />
-        {/* Iconic Timber Mathematical Bridge arch */}
-        <rect x="226" y="43" width="24" height="2" fill="#D97706" />
-        <rect x="228" y="41" width="20" height="2" fill="#F59E0B" />
-        <rect x="228" y="45" width="2" height="11" fill="#92400E" />
-        <rect x="237" y="45" width="2" height="11" fill="#92400E" />
-        <rect x="246" y="45" width="2" height="11" fill="#92400E" />
-        {/* Emerald weeping willow on far bank */}
-        <rect x="250" y="36" width="7" height="12" fill="#047857" />
-        <rect x="252" y="48" width="3" height="8" fill="#451A03" />
-        {isAct('cambridge') && <rect x="232" y="55" width="4" height="2" fill="#10B981" />}
+        {/* Iconic King's College Chapel pale cream limestone nave */}
+        <rect x="210" y="30" width="36" height="26" fill={isAct('cambridge') ? '#E7E5E4' : '#D6D3D1'} />
+        {/* Upper crenellated parapet & pitch roofline */}
+        <rect x="212" y="27" width="32" height="3" fill={isAct('cambridge') ? '#D6D3D1' : '#A8A29E'} />
+        {/* 4 Iconic Gothic Corner Pinnacles / Turrets rising tall */}
+        <rect x="208" y="18" width="3" height="38" fill={isAct('cambridge') ? '#F5F5F4' : '#D6D3D1'} />
+        <rect x="209" y="14" width="1" height="4" fill="#FAFAFA" />
+        <rect x="214" y="21" width="2" height="9" fill="#A8A29E" />
+
+        <rect x="245" y="18" width="3" height="38" fill={isAct('cambridge') ? '#F5F5F4' : '#D6D3D1'} />
+        <rect x="246" y="14" width="1" height="4" fill="#FAFAFA" />
+        <rect x="240" y="21" width="2" height="9" fill="#A8A29E" />
+
+        {/* Vertical Gothic Buttresses & Tall Stained-Glass Lancet Windows */}
+        <rect x="214" y="34" width="4" height="16" fill="#27272A" />
+        <rect x="215" y="35" width="2" height="14" fill={isAct('cambridge') ? '#FDE047' : '#78716C'} opacity="0.8" />
+
+        <rect x="221" y="34" width="4" height="16" fill="#27272A" />
+        <rect x="222" y="35" width="2" height="14" fill={isAct('cambridge') ? '#38BDF8' : '#78716C'} opacity="0.75" />
+
+        <rect x="228" y="34" width="4" height="16" fill="#27272A" />
+        <rect x="229" y="35" width="2" height="14" fill={isAct('cambridge') ? '#FDE047' : '#78716C'} opacity="0.8" />
+
+        <rect x="235" y="34" width="4" height="16" fill="#27272A" />
+        <rect x="236" y="35" width="2" height="14" fill={isAct('cambridge') ? '#38BDF8' : '#78716C'} opacity="0.75" />
+
+        {/* Emerald River Cam lawn & weeping willow on far bank */}
+        <rect x="205" y="54" width="48" height="2" fill="#059669" />
+        <rect x="251" y="38" width="7" height="11" fill="#047857" />
+        <rect x="253" y="49" width="3" height="7" fill="#451A03" />
+        {isAct('cambridge') && <rect x="226" y="55" width="4" height="2" fill="#10B981" />}
       </g>
 
       {/* === RIVERBANK EDGE === */}

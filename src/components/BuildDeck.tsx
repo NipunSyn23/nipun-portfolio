@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ArrowUpRight, Layers, X, Plus, Clock } from 'lucide-react'
+import { ArrowUpRight, Layers, X, Clock } from 'lucide-react'
 import { PROJECTS, type ProjectItem } from '../data/portfolio'
 import { ProjectSprite } from './PixelSprites'
 
@@ -27,7 +27,7 @@ export const BuildDeck: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [01 // BUILD DECK]
+            [02 // BUILD DECK]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             Things I’ve Built
@@ -102,26 +102,6 @@ export const BuildDeck: React.FC = () => {
             </div>
           </button>
         ))}
-
-        {/* Slot 05: Upcoming Chrome Extension / Next Build */}
-        <div className="sm:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)]/40 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-[var(--border-strong)] text-[var(--ink-muted)]">
-              <Plus className="h-4 w-4" />
-            </div>
-            <div>
-              <div className="font-pixel text-xs text-[var(--ink-primary)]">
-                NEXT SLOT // CHROME EXTENSIONS &amp; EXPERIMENTS
-              </div>
-              <p className="text-xs text-[var(--ink-muted)]">
-                Always tinkering. New demo links will go here as they ship.
-              </p>
-            </div>
-          </div>
-          <span className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-            STATUS: IN PROGRESS
-          </span>
-        </div>
       </div>
 
       {/* PM Spec Sheet Modal */}

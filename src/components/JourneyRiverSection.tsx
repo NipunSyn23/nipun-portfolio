@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Play, Square } from 'lucide-react'
 import { PixelJourneyRiver, type JourneyStopId } from './PixelSprites'
+import { playOarStroke } from '../utils/stratAudio'
 
 interface JourneyStop {
   id: JourneyStopId
@@ -71,6 +72,8 @@ export const JourneyRiverSection: React.FC = () => {
   const [autoPlaying, setAutoPlaying] = useState(false)
   const timersRef = useRef<number[]>([])
 
+  const [coxCall, setCoxCall] = useState(false)
+
   const clearTimers = () => {
     timersRef.current.forEach((id) => window.clearTimeout(id))
     timersRef.current = []
@@ -80,14 +83,23 @@ export const JourneyRiverSection: React.FC = () => {
     return () => clearTimers()
   }, [])
 
+  const triggerCoxCall = () => {
+    setCoxCall(true)
+    const t = window.setTimeout(() => setCoxCall(false), 1200)
+    timersRef.current.push(t)
+  }
+
   const rowToStop = (id: JourneyStopId) => {
     clearTimers()
     setAutoPlaying(false)
     if (id === activeStop) return
+    playOarStroke()
+    triggerCoxCall()
     setRowing(true)
     setActiveStop(id)
+    const t2 = window.setTimeout(() => playOarStroke(), 480)
     const t = window.setTimeout(() => setRowing(false), 980)
-    timersRef.current.push(t)
+    timersRef.current.push(t2, t)
   }
 
   const handlePlayJourney = () => {
@@ -95,6 +107,7 @@ export const JourneyRiverSection: React.FC = () => {
       clearTimers()
       setAutoPlaying(false)
       setRowing(false)
+      setCoxCall(false)
       return
     }
 
@@ -102,19 +115,25 @@ export const JourneyRiverSection: React.FC = () => {
     setAutoPlaying(true)
     setRowing(true)
     setActiveStop('nainital')
+    playOarStroke()
+    triggerCoxCall()
 
     const sequence: JourneyStopId[] = ['hyderabad', 'groww', 'jiohotstar', 'cambridge']
     sequence.forEach((stopId, idx) => {
       const t = window.setTimeout(() => {
         setRowing(true)
         setActiveStop(stopId)
+        playOarStroke()
+        if (idx === 1 || idx === 3) triggerCoxCall()
       }, (idx + 1) * 1900)
-      timersRef.current.push(t)
+      const midStroke = window.setTimeout(() => playOarStroke(), (idx + 1) * 1900 + 520)
+      timersRef.current.push(t, midStroke)
     })
 
     const finishTimer = window.setTimeout(() => {
       setRowing(false)
       setAutoPlaying(false)
+      setCoxCall(false)
     }, sequence.length * 1900 + 1000)
     timersRef.current.push(finishTimer)
   }
@@ -127,35 +146,42 @@ export const JourneyRiverSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [06 // THE VOYAGE]
+            [01 // THE VOYAGE]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             Four Cities, One River
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={handlePlayJourney}
-          className="inline-flex w-fit items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-pixel text-[10px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)] cursor-pointer"
-        >
-          {autoPlaying ? (
-            <>
-              <Square className="h-2.5 w-2.5 fill-current" />
-              STOP ROWING
-            </>
-          ) : (
-            <>
-              <Play className="h-2.5 w-2.5 fill-current" />
-              ROW THE STORY
-            </>
+        <div className="flex items-center gap-2.5">
+          {coxCall && (
+            <span className="rounded border border-emerald-500/60 bg-emerald-500/15 px-2 py-1 font-pixel text-[9px] text-emerald-400 animate-pulse">
+              “CATCH, THERE!”
+            </span>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={handlePlayJourney}
+            className="inline-flex min-h-[36px] w-fit items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-pixel text-[10px] text-[var(--ink-primary)] transition-colors hover:bg-[var(--ink-primary)] hover:text-[var(--bg-canvas)] cursor-pointer"
+          >
+            {autoPlaying ? (
+              <>
+                <Square className="h-2.5 w-2.5 fill-current" />
+                STOP ROWING
+              </>
+            ) : (
+              <>
+                <Play className="h-2.5 w-2.5 fill-current" />
+                ROW THE STORY
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Pixel River Panorama Card */}
-      <div className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-6">
-        <div className="relative overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[#09090B]">
+      {/* Open Studio-Wall Pixel River Panorama (breaks the rounded-card grid!) */}
+      <div className="group">
+        <div className="relative overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[#09090B]">
           <PixelJourneyRiver
             activeStop={activeStop}
             rowing={rowing || autoPlaying}
@@ -182,10 +208,10 @@ export const JourneyRiverSection: React.FC = () => {
                 key={stop.id}
                 type="button"
                 onClick={() => rowToStop(stop.id)}
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono-code text-[11px] transition-colors cursor-pointer ${
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono-code text-xs transition-colors cursor-pointer ${
                   isSelected
                     ? stop.accentClass
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <span className="font-pixel text-[8px] opacity-75">{stop.version}</span>
@@ -195,22 +221,22 @@ export const JourneyRiverSection: React.FC = () => {
           })}
         </div>
 
-        {/* Live Changelog-Style Readout for the Docked Stop */}
-        <div className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-4">
+        {/* Clean Editorial Readout Directly Beneath the Panorama */}
+        <div className="mt-4 border-t border-[var(--border-subtle)] pt-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-pixel text-xs text-[var(--ink-primary)]">
                 {current.place}
               </span>
-              <span className="font-mono-code text-[11px] text-[var(--ink-muted)]">
+              <span className="font-mono-code text-xs text-[var(--ink-muted)]">
                 · {current.city}
               </span>
             </div>
-            <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--ink-secondary)]">
+            <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-code text-[11px] text-[var(--ink-secondary)]">
               {current.role}
             </span>
           </div>
-          <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+          <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
             {current.summary}
           </p>
         </div>

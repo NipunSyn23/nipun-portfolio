@@ -8,6 +8,7 @@ import {
   PixelCdDisc,
   PixelRhcpAsterisk,
 } from './PixelSprites'
+import { playCdClick } from '../utils/stratAudio'
 
 const CD_TRACKS = [
   {
@@ -42,7 +43,7 @@ export const LecturesSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [03 // NOW]
+            [04 // NOW]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             What I’m Up To
@@ -76,7 +77,7 @@ export const LecturesSection: React.FC = () => {
             </div>
 
             <div className="mt-4">
-              <div className="truncate font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
+              <div className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
                 {CURRENTLY.watching.source.toUpperCase()} · {CURRENTLY.watching.topic}
               </div>
               <h3 className="mt-1.5 min-h-[2.75rem] font-pixel text-sm sm:text-[15px] text-[var(--ink-primary)] leading-snug">
@@ -187,7 +188,7 @@ export const LecturesSection: React.FC = () => {
 
           <div className="mt-5 border-t border-[var(--border-subtle)] pt-3">
             <div className="flex items-center justify-between font-mono-code text-[10px] text-[var(--ink-muted)] mb-1.5">
-              <span>APPLE PODCASTS</span>
+              <span>APPLE PODCASTS · 50%</span>
               <span className="group-hover:text-[var(--ink-primary)]">LISTEN ↗</span>
             </div>
             <div className="h-1.5 w-full rounded-sm bg-[var(--bg-elevated)] overflow-hidden">
@@ -197,11 +198,10 @@ export const LecturesSection: React.FC = () => {
         </a>
       </div>
 
-      {/* Retro CD / DVD Player Deck: All-Time Favourite Tracks on Repeat */}
+      {/* Retro CD / DVD Player Deck: Full-width tracks so titles never truncate */}
       <div className="group mt-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Spinning Pixel CD + Deck LCD */}
-          <div className="flex items-center gap-3.5 shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5">
             <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
               <PixelCdDisc
                 spinning={activeTrack !== null}
@@ -213,56 +213,59 @@ export const LecturesSection: React.FC = () => {
                 <span className="font-pixel text-[10px] tracking-widest text-[var(--ink-primary)]">
                   CD / DVD DECK
                 </span>
-                <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono-code text-[9px] text-[var(--ink-muted)]">
+                <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono-code text-[10px] text-[var(--ink-muted)]">
                   {activeTrack ? `TRACK ${activeTrack.index}` : '3 TRACKS'}
                 </span>
               </div>
-              <p className="mt-0.5 font-mono-code text-[10px] text-[var(--ink-muted)]">
-                Favourite songs · Hover or click a track to spin the disc
+              <p className="mt-0.5 font-mono-code text-[11px] text-[var(--ink-muted)]">
+                All-time favourite songs · Select a track to spin the disc
               </p>
             </div>
           </div>
+        </div>
 
-          {/* 3 Track Selector Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
-            {CD_TRACKS.map((track) => {
-              const isPlaying = activeTrackId === track.id
-              return (
-                <button
-                  key={track.id}
-                  type="button"
-                  onMouseEnter={() => setActiveTrackId(track.id)}
-                  onClick={() => setActiveTrackId((cur) => (cur === track.id ? null : track.id))}
-                  className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors cursor-pointer focus:outline-none ${
-                    isPlaying
-                      ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/40 hover:border-[var(--border-strong)]'
-                  }`}
-                  title={track.reason}
-                >
-                  <div className="min-w-0">
-                    <div className="font-mono-code text-[9px] text-[var(--ink-muted)]">
-                      {track.index} · {track.artist}
-                    </div>
-                    <div className="truncate font-pixel text-[10px] text-[var(--ink-primary)]">
-                      {track.song}
-                    </div>
+        {/* 3 Full-Width Track Selector Buttons (zero truncation on desktop or mobile) */}
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          {CD_TRACKS.map((track) => {
+            const isPlaying = activeTrackId === track.id
+            return (
+              <button
+                key={track.id}
+                type="button"
+                onMouseEnter={() => setActiveTrackId(track.id)}
+                onClick={() => {
+                  playCdClick()
+                  setActiveTrackId((cur) => (cur === track.id ? null : track.id))
+                }}
+                className={`flex min-h-[44px] items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-left transition-colors cursor-pointer focus:outline-none ${
+                  isPlaying
+                    ? 'border-[var(--border-strong)] bg-[var(--bg-elevated)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/40 hover:border-[var(--border-strong)]'
+                }`}
+                title={track.reason}
+              >
+                <div className="min-w-0">
+                  <div className="font-mono-code text-[10px] text-[var(--ink-muted)]">
+                    {track.index} · {track.artist}
                   </div>
-                  {track.id === 'rhcp-snow' && (
-                    <PixelRhcpAsterisk className="mono-to-color h-3.5 w-3.5 shrink-0" />
-                  )}
-                </button>
-              )
-            })}
-          </div>
+                  <div className="mt-0.5 font-pixel text-[11px] text-[var(--ink-primary)]">
+                    {track.song}
+                  </div>
+                </div>
+                {track.id === 'rhcp-snow' && (
+                  <PixelRhcpAsterisk className="mono-to-color h-3.5 w-3.5 shrink-0" />
+                )}
+              </button>
+            )
+          })}
         </div>
 
         {/* LCD Track Note Readout */}
-        <div className="mt-3 min-h-[18px] border-t border-[var(--border-subtle)] pt-2.5 font-mono-code text-[11px] text-[var(--ink-muted)]">
+        <div className="mt-3 min-h-[18px] border-t border-[var(--border-subtle)] pt-2.5 font-mono-code text-xs text-[var(--ink-muted)]">
           {activeTrack ? (
             <span className="text-[var(--ink-primary)]">&gt; {activeTrack.reason}</span>
           ) : (
-            <span>&gt; Hover or click a track to spin the CD and see why it is on the disc</span>
+            <span>&gt; Select a track to see why it is on the disc</span>
           )}
         </div>
       </div>

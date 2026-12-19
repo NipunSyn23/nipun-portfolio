@@ -21,14 +21,14 @@ export const EASTER_EGGS: EasterEggDef[] = [
   {
     id: 'hero-juggle',
     title: 'Rooney #10 & United 20×',
-    hint: 'Hit 10 rapid keepy-ups with the pixel footballer in the top banner (20 for United!).',
+    hint: 'Tap the Keepy-Uppy pitch card in the hero 10 times (20 for United!).',
     area: 'HERO',
   },
   {
     id: 'grove-street',
     title: 'Grove Street 4-Life',
-    hint: 'Spray over the rival turf tag above the clocks.',
-    area: 'HERO',
+    hint: 'Click FIFA 14 & GTA: SA in Things I Grew Up On to spray Grove Street over Ballas.',
+    area: 'GROWING UP',
   },
   {
     id: 'sir-alex',

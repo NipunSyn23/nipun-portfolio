@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Calendar, Check, Copy, FileText, ArrowUpRight } from 'lucide-react'
 import { PROFILE } from '../data/portfolio'
 import { PixelAssassinPerch } from './PixelSprites'
@@ -9,7 +9,28 @@ export const WorkWithMeSection: React.FC<{
   leaping?: boolean
 }> = ({ onLeapOfFaith, leaping = false }) => {
   const [copied, setCopied] = useState(false)
+  const [sigVisible, setSigVisible] = useState(false)
   const perchRef = useRef<HTMLButtonElement>(null)
+  const sigRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = sigRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setSigVisible(true)
+      return
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSigVisible(true)
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.3 },
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   const handleCopyEmail = async () => {
     try {
@@ -108,9 +129,30 @@ export const WorkWithMeSection: React.FC<{
           </div>
         </div>
 
-        {/* Compact Closing Thank-You + Inline Leap of Faith Trigger (zero visual bloat!) */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-4 font-mono-code text-[11px] text-[var(--ink-muted)]">
-          <span>Thanks for reading all the way down here.</span>
+        {/* Self-Drawing Gallery Signature + Compact Closing Thank-You & Leap of Faith */}
+        <div
+          ref={sigRef}
+          className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono-code text-[11px] text-[var(--ink-muted)]"
+        >
+          <div className="flex flex-col gap-1.5">
+            {/* Hand-drawn cursive "Nipun" ink signature that draws itself on scroll */}
+            <svg
+              viewBox="0 0 132 34"
+              className="h-7 w-auto text-[var(--ink-primary)]/85"
+              fill="none"
+              aria-label="Nipun signature"
+            >
+              <path
+                d="M8 26 C10 14, 13 6, 15 6 C17 6, 21 24, 24 24 C27 24, 30 8, 33 7 M39 24 C40 20, 41 16, 42 15 M42 10 L42 11 M48 29 C50 20, 52 14, 54 14 C59 14, 60 20, 53 21 M63 16 C62 21, 64 24, 67 24 C70 24, 72 19, 73 16 C73 20, 74 24, 76 24 M82 24 C83 18, 85 15, 87 15 C89 15, 90 19, 90 23 C92 17, 95 15, 97 15 C99 15, 100 22, 103 23 C107 24, 114 21, 122 19"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className={`signature-path ${sigVisible ? 'drawn' : ''}`}
+              />
+            </svg>
+            <span>Thanks for reading all the way down here.</span>
+          </div>
           <button
             type="button"
             onClick={triggerFromPerch}

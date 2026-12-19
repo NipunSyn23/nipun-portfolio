@@ -5,15 +5,12 @@ import type { EasterEggId } from '../data/easterEggs'
 import {
   MathematicalBridgeBackdrop,
   PixelHeroAvatar,
-  PixelSprayCanMini,
-  PixelBallasTag,
-  PixelGroveGraffiti,
   BadgeBuilder,
   BadgeRowing,
   BadgeStrat,
   BadgeGlobe,
 } from './PixelSprites'
-import { playSprayHiss, playRooneyChant, playUnitedChant } from '../utils/stratAudio'
+import { playRooneyChant, playUnitedChant } from '../utils/stratAudio'
 
 const BADGES = [
   {
@@ -92,20 +89,7 @@ export const HeroBanner: React.FC<{
 }> = ({ onUnlockEgg, onToast }) => {
   const [activeHint, setActiveHint] = useState<string | null>(null)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
-  const [groveState, setGroveState] = useState<'idle' | 'spraying' | 'done'>('idle')
   const [heroKicks, setHeroKicks] = useState(0)
-
-  const handleSprayGrove = () => {
-    if (groveState === 'spraying') return
-    playSprayHiss()
-    setGroveState('spraying')
-    setActiveTileStory('Spraying over rival turf...')
-    setTimeout(() => {
-      setGroveState('done')
-      setActiveTileStory('TAG SPRAYED · 1 OF 100 · GROVE ST. 4-LIFE · RESPECT +')
-      onUnlockEgg?.('grove-street')
-    }, 1120)
-  }
   const [ballState, setBallState] = useState<{
     y: number
     x: number
@@ -253,6 +237,15 @@ export const HeroBanner: React.FC<{
   }, [])
 
   const cambridge = formatZoneTime(now, 'Europe/London')
+  const cambridgeHour = parseInt(cambridge.hours, 10) || 21
+  const cambridgeSkyLabel =
+    cambridgeHour >= 5 && cambridgeHour <= 8
+      ? 'DAWN'
+      : cambridgeHour >= 9 && cambridgeHour <= 16
+        ? 'DAYLIGHT'
+        : cambridgeHour >= 17 && cambridgeHour <= 19
+          ? 'GOLDEN DUSK'
+          : 'FORMAL NIGHT'
   const nainital = formatZoneTime(now, 'Asia/Kolkata')
   const colonVisible = now.getSeconds() % 2 === 0
   const oldTraffordStory = getOldTraffordStory(now)
@@ -263,9 +256,9 @@ export const HeroBanner: React.FC<{
       <div className="relative">
         {/* Main Banner Ribbon Container */}
         <div className="group relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-visible shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
-          {/* Mathematical Bridge Pixel Backdrop */}
+          {/* Mathematical Bridge Pixel Backdrop (synced to live Cambridge sky!) */}
           <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-xl">
-            <MathematicalBridgeBackdrop className="mono-to-color" />
+            <MathematicalBridgeBackdrop cambridgeHour={cambridgeHour} className="mono-to-color" />
             <div className="dither-overlay absolute inset-0 pointer-events-none" />
             {/* Subtle editorial vignette for crisp legibility */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/20 to-transparent pointer-events-none" />
@@ -278,52 +271,13 @@ export const HeroBanner: React.FC<{
               </span>
             </div>
 
-            {/* Bottom-right subtle Mathematical Bridge caption (clear of the top-right avatar) */}
-            <div className="hidden sm:flex absolute bottom-3 right-4 items-center rounded-md border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm px-2.5 py-1 font-mono-code text-[10px] text-zinc-400">
-              52.2025° N, 0.1146° E · MATHEMATICAL BRIDGE
+            {/* Bottom-right live Cambridge sky caption */}
+            <div className="hidden sm:flex absolute bottom-3 right-4 items-center rounded-md border border-zinc-800/80 bg-zinc-950/75 backdrop-blur-sm px-2.5 py-1 font-mono-code text-[10px] text-zinc-300">
+              52.2025° N, 0.1146° E · MATHEMATICAL BRIDGE · {cambridgeSkyLabel}
             </div>
           </div>
 
-          {/* Break-the-Frame Pixel Footballer popping cleanly above the top-right border (never overlaps Queens' pill on mobile) */}
-          <div className="pointer-events-none absolute -top-8 sm:-top-10 right-3 sm:right-10 z-20">
-            <button
-              type="button"
-              onClick={handleHeroKick}
-              onMouseEnter={() =>
-                setActiveHint(
-                  heroKicks > 0
-                    ? `KEEPY-UP ×${heroKicks} · Click to kick again`
-                    : 'Click the footballer to do a keepy-up!',
-                )
-              }
-              onMouseLeave={() => setActiveHint(null)}
-              className="group/avatar pointer-events-auto relative cursor-pointer focus:outline-none"
-              title="Click to do a keepy-up!"
-              aria-label="Click pixel Nipun to do a keepy-up with the football"
-            >
-              {heroKicks > 0 && (
-                <span
-                  className={`absolute -top-2 -right-1 rounded px-1.5 py-0.5 font-pixel text-[9px] shadow-md ${
-                    heroKicks === 10 || heroKicks === 20
-                      ? 'bg-[#DA291C] text-white'
-                      : 'border border-zinc-700 bg-zinc-950/90 text-zinc-100'
-                  }`}
-                >
-                  {heroKicks === 10 ? '#10' : heroKicks === 20 ? 'GGMU' : `×${heroKicks}`}
-                </span>
-              )}
-              <PixelHeroAvatar
-                ballOffsetY={ballState.y}
-                ballOffsetX={ballState.x}
-                ballRotation={ballState.rot}
-                footLift={ballState.footLift}
-                activeFoot={ballState.activeFoot}
-                className="mono-to-color w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_10px_18px_rgba(0,0,0,0.75)]"
-              />
-            </button>
-          </div>
-
-          {/* Overlapping Mastery Badges along the bottom edge (Clash Royale style) */}
+          {/* Overlapping Mastery Badges along the bottom edge */}
           <div className="absolute -bottom-6 left-4 sm:left-6 z-20 flex items-center gap-2.5 sm:gap-3">
             {BADGES.map((badge) => {
               const Icon = badge.icon
@@ -348,19 +302,19 @@ export const HeroBanner: React.FC<{
           </div>
         </div>
 
-        {/* Badge hover readout strip */}
+        {/* Badge readout strip */}
         <div className="mt-9 flex items-center justify-between min-h-[20px]">
-          <p className="font-mono-code text-[11px] text-[var(--ink-muted)] transition-opacity duration-200">
-            {activeHint ? `> ${activeHint}` : `> Hover badges & pixel art to reveal color`}
+          <p className="font-mono-code text-xs text-[var(--ink-muted)] transition-opacity duration-200">
+            {activeHint ? `> ${activeHint}` : `> Tap or hover pixel art to reveal color`}
           </p>
         </div>
       </div>
 
-      {/* Player Identity & Bio Block */}
-      <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-8 border-b border-[var(--border-subtle)] pb-8">
-        <div className="min-w-0 max-w-xl">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-pixel text-3xl sm:text-4xl tracking-tight text-[var(--ink-primary)]">
+      {/* Identity, Credentials & Calm Personal Hardware Column */}
+      <div className="mt-4 flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-8 border-b border-[var(--border-subtle)] pb-8">
+        <div className="min-w-0 flex-1 max-w-xl">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="font-pixel text-2xl sm:text-3xl tracking-tight text-[var(--ink-primary)]">
               {PROFILE.name}
             </h1>
             <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono-code text-[11px] text-[var(--ink-secondary)]">
@@ -368,120 +322,49 @@ export const HeroBanner: React.FC<{
             </span>
           </div>
 
+          <p className="mt-2 font-mono-code text-xs text-[var(--ink-primary)]/90">
+            {PROFILE.role}
+          </p>
+
           <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[var(--ink-secondary)]">
             {PROFILE.bio}
           </p>
 
-          {/* Single-Line Recruiter / Collaborator Action Row */}
-          <div className="mt-4 flex flex-wrap items-center gap-2">
+          {/* Single-Line Recruiter / Collaborator Action Row (touch-friendly 38px+ height) */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-[var(--ink-primary)] px-3 py-1.5 font-pixel text-[10px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 font-pixel text-[10px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
             >
               WORK WITH ME
-              <ArrowDownRight className="h-3 w-3" />
+              <ArrowDownRight className="h-3.5 w-3.5" />
             </a>
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <FileText className="h-3 w-3" />
+              <FileText className="h-3.5 w-3.5" />
               Resume
             </a>
             <a
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
             >
-              <Linkedin className="h-3 w-3" />
+              <Linkedin className="h-3.5 w-3.5" />
               LinkedIn
-              <ArrowUpRight className="h-3 w-3 text-[var(--ink-muted)]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
             </a>
           </div>
         </div>
 
-        {/* Personal Hardware Strip: Centered GTA Grove Street Spray Wall + Clocks, 23, & 27.12 */}
-        <div className="flex shrink-0 flex-col items-center gap-2.5">
-          {/* GTA: San Andreas "Tagging Up Turf" Centered Spray Wall directly above the numbers */}
-          <button
-            type="button"
-            onClick={handleSprayGrove}
-            onMouseEnter={() =>
-              setActiveTileStory(
-                groveState === 'done'
-                  ? 'TAG SPRAYED · 1 OF 100 · GROVE ST. 4-LIFE · RESPECT +'
-                  : 'GTA: San Andreas · Click to spray Grove St. over the Ballas tag!',
-              )
-            }
-            onMouseLeave={() => setActiveTileStory(null)}
-            className={`group group/tag relative flex w-full max-w-[272px] flex-col items-center justify-center overflow-hidden rounded-lg border p-2.5 transition-all duration-200 cursor-pointer focus:outline-none ${
-              groveState === 'spraying'
-                ? 'border-[#39FF14]/60 bg-[#0B0A0D] shadow-[0_0_20px_rgba(57,255,20,0.14)]'
-                : groveState === 'done'
-                  ? 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-[#39FF14]/60 hover:shadow-[0_0_20px_rgba(57,255,20,0.14)]'
-                  : 'border-[var(--border-subtle)] bg-[#0B0A0D] hover:border-purple-500/70'
-            }`}
-            title="GTA: San Andreas · Click to spray Grove St. 4-Life over the Ballas tag"
-          >
-            {/* Layered Graffiti Wall: Monochrome at rest -> Full color on hover (and during active spray) */}
-            <div className="relative w-44 overflow-hidden rounded-sm border border-zinc-800/90">
-              {/* Base layer: Rival BALLAS tag */}
-              <PixelBallasTag
-                className={
-                  groveState === 'idle'
-                    ? 'mono-to-color opacity-100'
-                    : groveState === 'spraying'
-                      ? 'opacity-80'
-                      : 'mono-to-color opacity-70'
-                }
-              />
-
-              {/* Top layer: Neon-Green GROVE -ST- 4-LIFE sprayed right on top of BALLAS! */}
-              {groveState !== 'idle' && (
-                <div
-                  className={`absolute inset-0 ${
-                    groveState === 'spraying' ? 'animate-graffiti-reveal' : 'mono-to-color'
-                  }`}
-                >
-                  <PixelGroveGraffiti />
-                </div>
-              )}
-
-              {/* Sweeping Spray Can + Aerosol Mist during active spray */}
-              {groveState === 'spraying' && (
-                <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <PixelSprayCanMini spraying className="animate-spray-sweep h-11 w-10" />
-                </div>
-              )}
-            </div>
-
-            {/* Clean GTA Action Bar directly beneath the graffiti wall (never covers BALLAS!) */}
-            <div className="mt-2 flex items-center justify-center gap-2">
-              {groveState === 'idle' ? (
-                <>
-                  <PixelSprayCanMini className="mono-to-color h-6 w-5 transition-transform duration-200 group-hover/tag:-rotate-12 group-hover/tag:scale-110" />
-                  <span className="font-pixel text-[10px] tracking-wider text-zinc-100 group-hover/tag:text-[#39FF14]">
-                    SPRAY OVER BALLAS
-                  </span>
-                  <span className="font-mono-code text-[9px] text-zinc-500">0/100</span>
-                </>
-              ) : groveState === 'spraying' ? (
-                <span className="font-pixel text-[9px] tracking-widest text-[#39FF14] animate-pulse">
-                  SPRAYING TURF...
-                </span>
-              ) : (
-                <div className="mono-to-color flex items-center gap-2 font-pixel text-[9px] tracking-widest">
-                  <span className="text-[#39FF14]">TAG 1 / 100</span>
-                  <span className="text-amber-300">RESPECT +</span>
-                </div>
-              )}
-            </div>
-          </button>
-
-          <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center">
+        {/* Fixed-Width Personal Hardware Column (zero horizontal or vertical layout shift on hover!) */}
+        <div className="flex w-full md:w-[276px] shrink-0 flex-col gap-2.5">
+          {/* 2x2 Clocks & Personal Numbers */}
+          <div className="grid w-full grid-cols-2 gap-2">
             {/* Cambridge Live Digital Clock */}
             <button
               type="button"
@@ -492,7 +375,7 @@ export const HeroBanner: React.FC<{
               onClick={() =>
                 setActiveTileStory("Cambridge, UK · Queens' College, Bow pair, Seat 2 on the Cam")
               }
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)] tabular-nums">
                 {cambridge.hours}
@@ -514,7 +397,7 @@ export const HeroBanner: React.FC<{
               onClick={() =>
                 setActiveTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
               }
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)] tabular-nums">
                 {nainital.hours}
@@ -532,7 +415,7 @@ export const HeroBanner: React.FC<{
               onMouseEnter={() => setActiveTileStory('23: My favourite number')}
               onMouseLeave={() => setActiveTileStory(null)}
               onClick={() => setActiveTileStory('23: My favourite number')}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)]">23</div>
               <div className="font-mono-code text-[9px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -546,7 +429,7 @@ export const HeroBanner: React.FC<{
               onMouseEnter={() => setActiveTileStory(oldTraffordStory)}
               onMouseLeave={() => setActiveTileStory(null)}
               onClick={() => setActiveTileStory(oldTraffordStory)}
-              className="group/ot rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-center transition-colors hover:border-[#DA291C]/80 focus:outline-none"
+              className="group/ot rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[#DA291C]/80 focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)] transition-colors group-hover/ot:text-[#DA291C]">
                 27.12
@@ -557,10 +440,65 @@ export const HeroBanner: React.FC<{
             </button>
           </div>
 
-          {/* Story Readout Line */}
-          <p className="min-h-[16px] font-mono-code text-[10px] text-[var(--ink-muted)]">
-            {activeTileStory ? `↳ ${activeTileStory}` : '↳ Hover any number for the story behind it'}
+          {/* Fixed-Height Story Readout (never shifts layout!) */}
+          <p className="h-8 overflow-hidden font-mono-code text-[11px] leading-snug text-[var(--ink-muted)]">
+            {activeTileStory ? `> ${activeTileStory}` : 'Tap or hover any tile for its story'}
           </p>
+
+          {/* Grounded Old Trafford Pitch Mini-Card: Man Utd Keepy-Uppy */}
+          <button
+            type="button"
+            onClick={handleHeroKick}
+            className="group relative flex w-full items-center justify-between gap-3 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-left transition-colors hover:border-[#DA291C]/80 cursor-pointer focus:outline-none"
+            title="Tap fast to do two-footed keepy-ups! (10 for Rooney, 20 for United)"
+            aria-label="Tap to juggle with pixel Nipun in a Manchester United jersey"
+          >
+            {/* Subtle pixel grass turf line along the bottom */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-emerald-600/35 group-hover:bg-emerald-500/60 transition-colors" />
+
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="relative flex h-11 w-11 shrink-0 items-end justify-center">
+                <PixelHeroAvatar
+                  ballOffsetY={ballState.y}
+                  ballOffsetX={ballState.x}
+                  ballRotation={ballState.rot}
+                  footLift={ballState.footLift}
+                  activeFoot={ballState.activeFoot}
+                  className="mono-to-color h-11 w-11"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-pixel text-[10px] text-[var(--ink-primary)]">
+                    KEEPY-UPPY
+                  </span>
+                  {heroKicks >= 10 && heroKicks < 20 && (
+                    <span className="rounded bg-[#DA291C] px-1 py-0.5 font-pixel text-[8px] text-white">
+                      #10
+                    </span>
+                  )}
+                  {heroKicks >= 20 && (
+                    <span className="rounded bg-[#DA291C] px-1 py-0.5 font-pixel text-[8px] text-white">
+                      GGMU
+                    </span>
+                  )}
+                </div>
+                <p className="font-mono-code text-[10px] text-[var(--ink-muted)] leading-tight">
+                  {heroKicks === 0
+                    ? 'Tap fast · 10 & 20'
+                    : heroKicks >= 20
+                      ? 'Theatre of Dreams!'
+                      : heroKicks >= 10
+                        ? 'Rooney #10! Hit 20'
+                        : 'Keep juggling...'}
+                </p>
+              </div>
+            </div>
+
+            <div className="shrink-0 font-pixel text-base text-[var(--ink-primary)] tabular-nums">
+              {String(heroKicks).padStart(2, '0')}
+            </div>
+          </button>
         </div>
       </div>
     </section>

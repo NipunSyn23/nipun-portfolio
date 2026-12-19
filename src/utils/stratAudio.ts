@@ -5,6 +5,20 @@
  */
 let audioCtx: AudioContext | null = null
 let barIndex = 0
+let soundMuted = false
+
+export function isSoundMuted(): boolean {
+  return soundMuted
+}
+
+export function setSoundMuted(muted: boolean) {
+  soundMuted = muted
+  if (muted && audioCtx && audioCtx.state === 'running') {
+    audioCtx.suspend().catch(() => {})
+  } else if (!muted && audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {})
+  }
+}
 
 // 4-bar arpeggio phrases inspired by Snow (Hey Oh) in G# minor (Hz)
 const SNOW_BARS: number[][] = [
@@ -493,6 +507,7 @@ let missionAudio: HTMLAudioElement | null = null
  * when a visitor unlocks all 10/10 Easter eggs!
  */
 export function playMissionPassed() {
+  if (soundMuted) return
   try {
     if (missionAudio) {
       missionAudio.pause()
@@ -592,6 +607,197 @@ export function playEustaceMask() {
       osc.start(now + t)
       osc.stop(now + t + d + 0.02)
     })
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Plays a crisp, soothing River Cam rowing stroke: subtle oarlock "catch" click
+ * followed by a gentle water blade pull splash!
+ */
+export function playOarStroke() {
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // 1. Subtle wooden oarlock "catch" clunk
+    const clunk = ctx.createOscillator()
+    const clunkGain = ctx.createGain()
+    clunk.type = 'triangle'
+    clunk.frequency.setValueAtTime(320, now)
+    clunk.frequency.exponentialRampToValueAtTime(140, now + 0.045)
+    clunkGain.gain.setValueAtTime(0.055, now)
+    clunkGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05)
+    clunk.connect(clunkGain)
+    clunkGain.connect(ctx.destination)
+    clunk.start(now)
+    clunk.stop(now + 0.06)
+
+    // 2. Soft water blade pull splash (bandpass-filtered noise sweep)
+    const dur = 0.42
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate)
+    const data = buf.getChannelData(0)
+    for (let i = 0; i < data.length; i++) {
+      data[i] = Math.random() * 2 - 1
+    }
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(950, now + 0.02)
+    filter.frequency.exponentialRampToValueAtTime(380, now + dur)
+    filter.Q.setValueAtTime(1.4, now)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.07, now + 0.08)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur)
+
+    src.connect(filter)
+    filter.connect(gain)
+    gain.connect(ctx.destination)
+    src.start(now + 0.01)
+    src.stop(now + dur + 0.02)
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Tactile Micro-Sound: soft CD/DVD deck button click + subtle optical spin-up hum
+ */
+export function playCdClick() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // Crisp mechanical button click
+    const click = ctx.createOscillator()
+    const clickGain = ctx.createGain()
+    click.type = 'square'
+    click.frequency.setValueAtTime(1400, now)
+    click.frequency.exponentialRampToValueAtTime(340, now + 0.025)
+    clickGain.gain.setValueAtTime(0.035, now)
+    clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.03)
+    click.connect(clickGain)
+    clickGain.connect(ctx.destination)
+    click.start(now)
+    click.stop(now + 0.035)
+
+    // Subtle rising optical spin hum
+    const whirr = ctx.createOscillator()
+    const whirrGain = ctx.createGain()
+    whirr.type = 'sine'
+    whirr.frequency.setValueAtTime(220, now + 0.03)
+    whirr.frequency.exponentialRampToValueAtTime(520, now + 0.22)
+    whirrGain.gain.setValueAtTime(0.001, now + 0.03)
+    whirrGain.gain.linearRampToValueAtTime(0.018, now + 0.1)
+    whirrGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24)
+    whirr.connect(whirrGain)
+    whirrGain.connect(ctx.destination)
+    whirr.start(now + 0.03)
+    whirr.stop(now + 0.26)
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Tactile Micro-Sound: gentle paper page-turn rustle when picking a book on the shelf
+ */
+export function playPageTurn() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+    const dur = 0.14
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate)
+    const data = buf.getChannelData(0)
+    for (let i = 0; i < data.length; i++) {
+      data[i] = Math.random() * 2 - 1
+    }
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'bandpass'
+    filter.frequency.setValueAtTime(2400, now)
+    filter.frequency.exponentialRampToValueAtTime(1100, now + dur)
+    filter.Q.setValueAtTime(1.2, now)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.035, now + 0.03)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur)
+
+    src.connect(filter)
+    filter.connect(gain)
+    gain.connect(ctx.destination)
+    src.start(now)
+    src.stop(now + dur + 0.01)
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Tactile Micro-Sound: crisp masking-tape press when fixing the torn BELIEVE poster
+ */
+export function playTapePress() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+    const dur = 0.18
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate)
+    const data = buf.getChannelData(0)
+    for (let i = 0; i < data.length; i++) {
+      data[i] = Math.random() * 2 - 1
+    }
+    const src = ctx.createBufferSource()
+    src.buffer = buf
+
+    const filter = ctx.createBiquadFilter()
+    filter.type = 'highpass'
+    filter.frequency.setValueAtTime(1800, now)
+
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.04, now + 0.025)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur)
+
+    src.connect(filter)
+    filter.connect(gain)
+    gain.connect(ctx.destination)
+    src.start(now)
+    src.stop(now + dur + 0.01)
   } catch {
     // Ignore audio errors
   }
