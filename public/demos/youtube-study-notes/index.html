@@ -476,6 +476,33 @@
           'When should a profitable tech firm return cash via buybacks vs. reinvest in R&D?',
           'How does rising interest-rate regime shift hurdle rates for 0-to-1 bets?',
         ],
+        svgNodes: ['NOPAT', 'ROIC > WACC', 'Free Cash Flow'],
+      },
+      {
+        id: 'playlist',
+        tab: 'Playlist: 24-Lecture Course Map',
+        course: 'UNLIMITED PLAYLIST · 8-LECTURE BATCHING · 3× CONCURRENCY',
+        title: 'Power & Politics Complete Course Map (24 Lectures)',
+        meta: 'Playlist Mode · 3 parallel batch-8 workers · Warm Chromium PDF + SVG Engine',
+        url: 'https://www.youtube.com/playlist?list=PLh9mgdi4rNeyViG2ar68jkgEi4y6doNZy',
+        folder: '~/Documents/05_Study_Notes/Political_Economy/Yale_Course_Map/',
+        filename: 'Yale_Power_Politics_24L_Course_Map.pdf',
+        thesis: 'Synthesizes all 24 lectures into a single cross-referenced Course Map using 8-lecture Gemini batching, yt-dlp caption fallback, deterministic SVG diagrams, and persistent MV3 job state.',
+        pillars: [
+          { ts: 'Batch 1/3', text: 'Lectures 01-08: Post-1989 Democratic Order, Globalization & Labor Coalitions' },
+          { ts: 'Batch 2/3', text: 'Lectures 09-16: Populist Realignment, Party Competition & Institutional Decay' },
+          { ts: 'Batch 3/3', text: 'Lectures 17-24: Geopolitical Fragmentation, Trade Blocs & Democratic Renewal' },
+        ],
+        mentalModels: [
+          'Deterministic SVG Concept Engine (zero LLM layout drift)',
+          'Persistent MV3 Job State via GET /jobs/active + 1.5s Polling',
+          'Self-Learning Folder Separation into ~/Documents/05_Study_Notes/',
+        ],
+        questions: [
+          'How do Lectures 4, 11, and 22 connect wage polarization to foreign-policy retrenchment?',
+          'Which institutional safeguards appear across all three historical waves in the course?',
+        ],
+        svgNodes: ['Batch 1 (L1-L8)', 'Batch 2 (L9-L16)', 'Batch 3 (L17-L24)'],
       },
     ];
 
@@ -530,9 +557,23 @@
             </div>
             <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
           </div>
-          <p style="font-size:14px;color:#27272a;margin-bottom:18px;padding:12px 14px;background:#f4f4f5;border-left:3px solid #4f46e5;border-radius:6px;">
+          <p style="font-size:14px;color:#27272a;margin-bottom:16px;padding:12px 14px;background:#f4f4f5;border-left:3px solid #4f46e5;border-radius:6px;">
             <strong>Core Thesis:</strong> ${active.thesis}
           </p>
+          <div style="margin-bottom:18px;padding:12px 14px;border:1px solid #e4e4e7;border-radius:10px;background:#fafafa;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#4f46e5;margin-bottom:8px;">DETERMINISTIC SVG CONCEPT ENGINE</div>
+            <svg viewBox="0 0 640 84" style="width:100%;height:auto;display:block;" role="img" aria-label="Deterministic concept diagram">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6366f1"/></marker></defs>
+              <rect x="8" y="16" width="180" height="52" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+              <text x="98" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#1e1b4b">${(active.svgNodes || ['Source Transcript', 'Core Thesis', 'Active Recall'])[0]}</text>
+              <line x1="188" y1="42" x2="228" y2="42" stroke="#6366f1" stroke-width="1.8" marker-end="url(#arr)"/>
+              <rect x="230" y="16" width="180" height="52" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <text x="320" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#064e3b">${(active.svgNodes || ['Source Transcript', 'Core Thesis', 'Active Recall'])[1]}</text>
+              <line x1="410" y1="42" x2="450" y2="42" stroke="#6366f1" stroke-width="1.8" marker-end="url(#arr)"/>
+              <rect x="452" y="16" width="180" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+              <text x="542" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#78350f">${(active.svgNodes || ['Source Transcript', 'Core Thesis', 'Active Recall'])[2]}</text>
+            </svg>
+          </div>
           <div class="note-columns">
             <div class="note-block">
               <h3>Timestamped Key Insights</h3>

@@ -180,15 +180,15 @@
     }
 
     .nav-tab {
-      padding: 6px 14px;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--text-muted);
       transition: all 0.2s;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
       position: relative;
     }
@@ -225,7 +225,7 @@
     /* Search Bar */
     .search-wrap {
       position: relative;
-      width: 230px;
+      width: 175px;
     }
 
     .kbd-hint {
@@ -1771,11 +1771,29 @@
         if (base === "/sync" || base === "/admin/backup") {
           return { ok: true, status: "demo", message: "Interactive demo snapshot is already synced.", backup: { filename: "podmind-demo.db", integrityOk: true } };
         }
-        if (base === "/ask") {
+        if (base === "/ask" || base === "/search/ask") {
+          var firstEpObj = Object.values(snap.episodes || {})[0] || {};
           return {
-            answer: "In this interactive PodMind demo, your notes and transcripts across Coffee Break Spanish, Talk of the Devils, The Rest Is History, and Huberman Lab are indexed locally with Gemini AI for instant synthesis and spaced-repetition flashcards.",
-            citations: []
+            answer: "Across your synced PodMind library, key recurring themes include spaced-repetition Spanish immersion, long-form historical narrative analysis, and compounding product/strategy frameworks. Every episode is indexed with SQLite FTS5 + vector RRF hybrid search.",
+            citations: [
+              { index: 1, episodeId: firstEpObj.id || Object.keys(snap.episodes || {})[0] || "", showTitle: firstEpObj.seriesTitle || "PodMind Library", timestamp: "04:12", excerpt: "Grounded citation from local PodMind hybrid RAG index." }
+            ],
+            grounded: true,
+            synthesisMode: "gemini_rag"
           };
+        }
+        if (base === "/search/hybrid") {
+          var libS = snap["/api/library?q=&category=All&leaderboard_window=30d"] || {};
+          var hq = (params.get("q") || "").trim().toLowerCase();
+          var eps = (libS.recentEpisodes || []);
+          var matched = eps.filter(function(e) {
+            return !hq || (e.title || "").toLowerCase().includes(hq) || (e.seriesTitle || "").toLowerCase().includes(hq);
+          });
+          if (!matched.length) matched = eps.slice(0, 3);
+          var hits = matched.slice(0, 6).map(function(e) {
+            return { episodeId: e.id, episodeTitle: e.title, showTitle: e.seriesTitle, score: 0.94, snippet: e.summary || e.description || "Matched in PodMind hybrid FTS5 + vector index.", timestamp: "04:12", source: "hybrid_rrf" };
+          });
+          return { hits: hits, results: hits, query: hq, total: hits.length };
         }
         if (base === "/library") {
           var lib = JSON.parse(JSON.stringify(snap["/api/library?q=&category=All&leaderboard_window=30d"]));
