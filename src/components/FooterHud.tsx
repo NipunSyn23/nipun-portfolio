@@ -96,7 +96,7 @@ export const FooterHud: React.FC<{
                     ? 'Two-handed backhand deep! Tap for the winner.'
                     : rallyStep === 3
                       ? 'Forehand winner! “I play each point like my life depends on it.”'
-                      : 'Rafa’s mentality · Tap to play a 3-shot rally'}
+                      : 'Rafa’s mentality · 14× Roland-Garros'}
               </p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export const FooterHud: React.FC<{
                   <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
                     {believeStraight
                       ? 'Ted Lasso · Taped back together. Believe in believe.'
-                      : 'Torn in half · Tap to tape it back together'}
+                      : 'Ted Lasso · AFC Richmond locker room'}
                   </p>
                 </div>
               </div>

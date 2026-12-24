@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, FileText, Linkedin } from 'lucide-react'
+import { ArrowUpRight, Calendar, FileText, Linkedin } from 'lucide-react'
 import { PROFILE, FORMAL_DINNERS_COUNT } from '../data/portfolio'
 import type { EasterEggId } from '../data/easterEggs'
 import {
@@ -314,7 +314,7 @@ export const HeroBanner: React.FC<{
         {/* Badge readout strip */}
         <div className="mt-9 flex items-center justify-between min-h-[20px]">
           <p className="font-mono-code text-xs text-[var(--ink-muted)] transition-opacity duration-200">
-            {activeHint ? `> ${activeHint}` : `> Tap or hover pixel art to reveal color`}
+            {activeHint ? `> ${activeHint}` : ''}
           </p>
         </div>
       </div>
@@ -342,11 +342,14 @@ export const HeroBanner: React.FC<{
           {/* Single-Line Recruiter / Collaborator Action Row (touch-friendly 38px+ height) */}
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <a
-              href="#contact"
+              href={PROFILE.links.calendar}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 font-pixel text-[10px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
             >
-              WORK WITH ME
-              <ArrowDownRight className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5" />
+              BOOK 15-MIN CALL
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href={PROFILE.resumeUrl}
@@ -455,7 +458,7 @@ export const HeroBanner: React.FC<{
 
           {/* Fixed-Height Story Readout (never shifts layout!) */}
           <p className="h-8 overflow-hidden font-mono-code text-[11px] leading-snug text-[var(--ink-muted)]">
-            {activeTileStory ? `> ${activeTileStory}` : 'Tap or hover any tile for its story'}
+            {activeTileStory ? `> ${activeTileStory}` : ''}
           </p>
 
           {/* Grounded Old Trafford Pitch Mini-Card: Man Utd Keepy-Uppy */}
@@ -498,7 +501,7 @@ export const HeroBanner: React.FC<{
                 </div>
                 <p className="font-mono-code text-[10px] text-[var(--ink-muted)] leading-tight">
                   {heroKicks === 0
-                    ? 'Tap fast · 10 & 20'
+                    ? 'Man Utd · Old Trafford'
                     : heroKicks >= 20
                       ? 'Theatre of Dreams!'
                       : heroKicks >= 10

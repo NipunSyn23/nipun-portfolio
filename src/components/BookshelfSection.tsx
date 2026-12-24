@@ -34,9 +34,6 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
             All-Time Favourite Books
           </h2>
         </div>
-        <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          Pick a spine to read my note · Click the Strat to strum
-        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
@@ -133,7 +130,7 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
             <span>
               {strumCount > 0
                 ? `SNOW (HEY OH) · BAR ${((strumCount - 1) % 4) + 1}/4`
-                : 'STRATOCASTER · CLICK FOR SNOW ♪'}
+                : 'FENDER STRATOCASTER'}
             </span>
           </div>
         </div>

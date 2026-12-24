@@ -44,8 +44,8 @@ const PLACES: TravelPlace[] = [
 ]
 
 export const WorldMapSection: React.FC = () => {
-  const [selected, setSelected] = useState<TravelCountryId | null>(null)
-  const activePlace = PLACES.find((p) => p.id === selected) ?? null
+  const [selected, setSelected] = useState<TravelCountryId | null>('england')
+  const activePlace = PLACES.find((p) => p.id === selected) ?? PLACES[1]
 
   return (
     <section id="travels" className="py-10">
@@ -59,9 +59,6 @@ export const WorldMapSection: React.FC = () => {
             Places I’ve Been
           </h2>
         </div>
-        <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          5 countries so far · Click a country to highlight
-        </p>
       </div>
 
       {/* Open Studio-Wall Pixel World Map (breaks the rounded-card grid!) */}
@@ -121,16 +118,12 @@ export const WorldMapSection: React.FC = () => {
 
         {/* Contextual Note Strip */}
         <div className="mt-3 min-h-[20px] border-t border-[var(--border-subtle)] pt-3 font-mono-code text-xs text-[var(--ink-muted)]">
-          {activePlace ? (
-            <span>
-              <span className="text-[var(--ink-primary)]">
-                {activePlace.name.toUpperCase()} ({activePlace.tag}):
-              </span>{' '}
-              {activePlace.note}
-            </span>
-          ) : (
-            <span>&gt; Select any highlighted country for a short note</span>
-          )}
+          <span>
+            <span className="text-[var(--ink-primary)]">
+              {activePlace.name.toUpperCase()} ({activePlace.tag}):
+            </span>{' '}
+            {activePlace.note}
+          </span>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { ScorecardModal } from './components/ScorecardModal'
 import { LeapOfFaithOverlay, type LeapOrigin } from './components/LeapOfFaithOverlay'
 import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
-import { SPANISH_STREAK, SPANISH_XP_FALLBACK } from './data/portfolio'
+import { PROFILE, SPANISH_STREAK, SPANISH_XP_FALLBACK } from './data/portfolio'
 import { playMissionPassed, playLeapOfFaith, setSoundMuted } from './utils/stratAudio'
 import {
   AbbeyRoadDivider,
@@ -222,23 +222,25 @@ export const App: React.FC = () => {
             aria-label="Primary"
             className="hidden md:flex items-center gap-5 font-mono-code text-xs text-[var(--ink-muted)] whitespace-nowrap"
           >
-            <a href="#journey" className="hover:text-[var(--ink-primary)] transition-colors">
-              Journey
-            </a>
             <a href="#builds" className="hover:text-[var(--ink-primary)] transition-colors">
               Builds
+            </a>
+            <a href="#journey" className="hover:text-[var(--ink-primary)] transition-colors">
+              Journey
             </a>
             <a href="#writing" className="hover:text-[var(--ink-primary)] transition-colors">
               Writing
             </a>
-            <a href="#lectures" className="hover:text-[var(--ink-primary)] transition-colors">
-              Now
-            </a>
             <a href="#beyond-work" className="hover:text-[var(--ink-primary)] transition-colors">
               Beyond
             </a>
-            <a href="#contact" className="hover:text-[var(--ink-primary)] transition-colors">
-              Contact
+            <a
+              href={PROFILE.links.calendar}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md bg-[var(--ink-primary)] px-2.5 py-1 font-pixel text-[9px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+            >
+              BOOK CALL
             </a>
           </nav>
 
@@ -323,43 +325,20 @@ export const App: React.FC = () => {
       <main id="main-content" className="mx-auto max-w-4xl px-4 sm:px-6">
         <HeroBanner onUnlockEgg={unlockEgg} onToast={showToast} />
 
-        {/* Sir Alex Ferguson: Click to Lift the Premier League Trophy Divider */}
-        <button
-          type="button"
-          onClick={() => {
-            const next = !safLifting
-            setSafLifting(next)
-            if (next) {
-              unlockEgg('sir-alex')
-              showToast('"Football, bloody hell." - Sir Alex Ferguson')
-            }
-          }}
-          className="group my-2 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
-          title="Sir Alex Ferguson: The leader I admire the most (click to lift the trophy)"
-        >
-          <div className="flex w-full items-center gap-4">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
-            <SirAlexDivider lifting={safLifting} className={safLifting ? '' : 'mono-to-color'} />
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
-          </div>
-          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
-            {safLifting
-              ? '"FOOTBALL, BLOODY HELL." · SIR ALEX FERGUSON'
-              : 'SIR ALEX FERGUSON · TAP TO LIFT THE TROPHY'}
-          </span>
-        </button>
-
         {/* === ACT I: WORK & STORY === */}
-        <JourneyRiverSection />
-
         <BuildDeck />
+
+        <JourneyRiverSection />
 
         <WritingSection />
 
-        <LecturesSection />
+        <WorkWithMeSection
+          onLeapOfFaith={triggerLeapOfFaith}
+          leaping={leapOrigin !== null}
+        />
 
         {/* === ACT II CHAPTER BREAK: BEYOND WORK (The Beatles Abbey Road) === */}
-        <section id="beyond-work" className="pt-6 pb-2">
+        <section id="beyond-work" className="pt-8 pb-2">
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="font-pixel text-[10px] tracking-[0.2em] text-[var(--ink-muted)]">
               CHAPTER II · BEYOND WORK
@@ -382,16 +361,44 @@ export const App: React.FC = () => {
           </button>
         </section>
 
+        <LecturesSection />
+
+        {/* Sir Alex Ferguson Divider */}
+        <button
+          type="button"
+          onClick={() => {
+            const next = !safLifting
+            setSafLifting(next)
+            if (next) {
+              unlockEgg('sir-alex')
+              showToast('"Football, bloody hell." - Sir Alex Ferguson')
+            }
+          }}
+          className="group my-2 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
+          title="Sir Alex Ferguson: The leader I admire the most"
+        >
+          <div className="flex w-full items-center gap-4">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
+            <SirAlexDivider lifting={safLifting} className={safLifting ? '' : 'mono-to-color'} />
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
+          </div>
+          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
+            {safLifting
+              ? '"FOOTBALL, BLOODY HELL." · SIR ALEX FERGUSON'
+              : 'SIR ALEX FERGUSON'}
+          </span>
+        </button>
+
         <GallerySection onUnlockEgg={unlockEgg} />
 
         <BookshelfSection onUnlockEgg={unlockEgg} />
 
-        {/* Duolingo / Español 1,145 Day Streak Pixel Divider */}
+        {/* Duolingo / Español Streak Pixel Divider */}
         <button
           type="button"
           onClick={() => setDuoRevealed((v) => !v)}
           className="group my-3 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
-          title="Duolingo Español · 1,145 day streak · ¿Qué pasa?"
+          title="Duolingo Español · ¿Qué pasa?"
         >
           <div className="flex w-full items-center gap-4">
             <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
@@ -408,11 +415,6 @@ export const App: React.FC = () => {
         <WorldMapSection />
 
         <GamesSection onUnlockEgg={unlockEgg} onToast={showToast} />
-
-        <WorkWithMeSection
-          onLeapOfFaith={triggerLeapOfFaith}
-          leaping={leapOrigin !== null}
-        />
 
         <FooterHud
           onToast={showToast}
