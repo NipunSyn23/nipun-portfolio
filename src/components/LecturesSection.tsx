@@ -194,7 +194,7 @@ export const LecturesSection: React.FC = () => {
                 </span>
               </div>
               <p className="mt-0.5 font-mono-code text-[11px] text-[var(--ink-muted)]">
-                All-time favourite songs · Select a track to spin the disc
+                All-time favourite songs
               </p>
             </div>
           </div>
@@ -241,7 +241,7 @@ export const LecturesSection: React.FC = () => {
           {activeTrack ? (
             <span className="text-[var(--ink-primary)]">&gt; {activeTrack.reason}</span>
           ) : (
-            <span>&gt; Select a track to see why it is on the disc</span>
+            <span>&gt; {CD_TRACKS[0].reason}</span>
           )}
         </div>
       </div>

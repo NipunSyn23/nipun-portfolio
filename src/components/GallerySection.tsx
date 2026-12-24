@@ -74,9 +74,6 @@ export const GallerySection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => void 
             Favourite Painting
           </h2>
         </div>
-        <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          Select any of the 4 numbered pins to inspect details
-        </p>
       </div>
 
       {/* Museum Frame + Placard */}

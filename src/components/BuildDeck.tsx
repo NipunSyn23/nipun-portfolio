@@ -27,26 +27,31 @@ export const BuildDeck: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
-            [02 // BUILD DECK]
+            [01 // BUILD DECK]
           </span>
           <h2 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
             Things I’ve Built
           </h2>
         </div>
-        <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          Click any card for the PM spec sheet &amp; demo link
-        </p>
       </div>
 
       {/* Collector's Cartridge Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {PROJECTS.map((project, index) => (
-          <button
+          <div
             key={project.id}
-            type="button"
+            role="button"
+            tabIndex={0}
             onClick={() => setSelected(project)}
-            className="group relative text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setSelected(project)
+              }
+            }}
+            className="group relative flex flex-col justify-between text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer"
           >
+            <div>
             {/* Top row: Pixel Icon + Index & Status */}
             <div className="flex items-start justify-between gap-4">
               <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--border-strong)]">
@@ -69,7 +74,7 @@ export const BuildDeck: React.FC = () => {
               </div>
             </div>
 
-            {/* Title & Tagline */}
+            {/* Title, Tagline & Inline Product Summary */}
             <div className="mt-4">
               <div className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
                 {project.tag}
@@ -81,10 +86,17 @@ export const BuildDeck: React.FC = () => {
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                 {project.tagline}
               </p>
+              <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                <span className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">
+                  Tradeoff:
+                </span>{' '}
+                {project.tradeoff}
+              </p>
+            </div>
             </div>
 
-            {/* Footer tech pills + spec prompt */}
-            <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
+            {/* Footer tech pills + direct demo & spec links */}
+            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
@@ -95,12 +107,26 @@ export const BuildDeck: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1 font-mono-code text-[10px] text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
-                <Layers className="h-3 w-3" />
-                PM Spec
-              </span>
+              <div className="flex shrink-0 items-center gap-3">
+                {(project.demoUrl.startsWith('http') || project.demoUrl.startsWith('/')) && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-0.5 font-mono-code text-[10px] text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--ink-primary)]"
+                  >
+                    Demo
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                )}
+                <span className="inline-flex items-center gap-1 font-mono-code text-[10px] text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
+                  <Layers className="h-3 w-3" />
+                  Spec
+                </span>
+              </div>
             </div>
-          </button>
+          </div>
         ))}
       </div>
 

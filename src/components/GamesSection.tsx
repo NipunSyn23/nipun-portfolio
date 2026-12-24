@@ -63,9 +63,6 @@ export const GamesSection: React.FC<{
             Things I Grew Up On
           </h2>
         </div>
-        <p className="font-mono-code text-xs text-[var(--ink-muted)]">
-          All three cards are interactive · Tap each one
-        </p>
       </div>
 
       {/* 3 Uniformly Interactive Nostalgia Cards */}
@@ -102,7 +99,7 @@ export const GamesSection: React.FC<{
 
             <div className="mt-4">
               <span className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
-                OPEN WORLD &amp; FOOTBALL · TAP TO TAG
+                OPEN WORLD &amp; FOOTBALL
               </span>
               <h3 className="mt-1 font-pixel text-base text-[var(--ink-primary)]">
                 FIFA 14 &amp; GTA: SA
@@ -176,7 +173,7 @@ export const GamesSection: React.FC<{
 
             <div className="mt-4">
               <span className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
-                PRO WRESTLING · CLICK TO SPIN
+                PRO WRESTLING
               </span>
               <h3 className="mt-1 font-pixel text-base text-[var(--ink-primary)]">
                 Watching WWE
@@ -227,7 +224,7 @@ export const GamesSection: React.FC<{
 
             <div className="mt-4">
               <span className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
-                NOWHERE, KANSAS · CLICK TO SCARE
+                NOWHERE, KANSAS
               </span>
               <h3 className="mt-1 font-pixel text-base text-[var(--ink-primary)]">
                 Courage the Cowardly Dog
