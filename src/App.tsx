@@ -332,11 +332,6 @@ export const App: React.FC = () => {
 
         <WritingSection />
 
-        <WorkWithMeSection
-          onLeapOfFaith={triggerLeapOfFaith}
-          leaping={leapOrigin !== null}
-        />
-
         {/* === ACT II CHAPTER BREAK: BEYOND WORK (The Beatles Abbey Road) === */}
         <section id="beyond-work" className="pt-8 pb-2">
           <div className="flex items-center justify-center gap-3 mb-2">
@@ -415,6 +410,11 @@ export const App: React.FC = () => {
         <WorldMapSection />
 
         <GamesSection onUnlockEgg={unlockEgg} onToast={showToast} />
+
+        <WorkWithMeSection
+          onLeapOfFaith={triggerLeapOfFaith}
+          leaping={leapOrigin !== null}
+        />
 
         <FooterHud
           onToast={showToast}

@@ -159,7 +159,7 @@ export const WorkWithMeSection: React.FC<{
                 className={`signature-dot ${sigVisible ? 'drawn' : ''}`}
               />
             </svg>
-            <span>Always happy to chat product, AI, or football.</span>
+            <span>Thanks for reading all the way down here.</span>
           </div>
           <button
             type="button"
