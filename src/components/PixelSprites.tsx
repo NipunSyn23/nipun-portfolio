@@ -27,10 +27,42 @@ export const MathematicalBridgeBackdrop: React.FC<{
           : 'night'
 
   const sky = {
-    dawn: { top: '#1E1B4B', mid: '#4C1D95', low: '#9D174D', water: '#1E293B', lit: true, stars: true },
-    day: { top: '#0369A1', mid: '#0284C7', low: '#38BDF8', water: '#0F4C81', lit: false, stars: false },
-    dusk: { top: '#1E1B4B', mid: '#7C2D12', low: '#D97706', water: '#1E293B', lit: true, stars: false },
-    night: { top: '#0B0C10', mid: '#12141C', low: '#181B26', water: '#0F172A', lit: true, stars: true },
+    dawn: {
+      top: '#141633',
+      mid: '#31234F',
+      low: '#6D3554',
+      horizon: '#B46958',
+      water: '#162033',
+      lit: true,
+      stars: true,
+    },
+    day: {
+      top: '#0369A1',
+      mid: '#0284C7',
+      low: '#38BDF8',
+      horizon: '#7DD3FC',
+      water: '#0F4C81',
+      lit: false,
+      stars: false,
+    },
+    dusk: {
+      top: '#141730',
+      mid: '#282344',
+      low: '#583344',
+      horizon: '#A45A3D',
+      water: '#151E30',
+      lit: true,
+      stars: false,
+    },
+    night: {
+      top: '#090B10',
+      mid: '#10141F',
+      low: '#181E2E',
+      horizon: '#1E2638',
+      water: '#0D1424',
+      lit: true,
+      stars: true,
+    },
   }[mode]
 
   const winWarm = sky.lit ? '#F59E0B' : '#1E293B'
@@ -44,10 +76,17 @@ export const MathematicalBridgeBackdrop: React.FC<{
       className={`pixel-art w-full h-full ${className}`}
       aria-label="Pixel art of the Mathematical Bridge and President's Lodge at Queens' College, Cambridge"
     >
-      {/* Live Cambridge Sky gradient bands */}
-      <rect x="0" y="0" width="160" height="40" fill={sky.top} />
-      <rect x="0" y="24" width="160" height="16" fill={sky.mid} />
-      <rect x="0" y="34" width="160" height="6" fill={sky.low} opacity={mode === 'day' ? 0.6 : 0.85} />
+      <defs>
+        <linearGradient id={`cam-sky-${mode}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={sky.top} />
+          <stop offset="48%" stopColor={sky.mid} />
+          <stop offset="82%" stopColor={sky.low} />
+          <stop offset="100%" stopColor={sky.horizon} />
+        </linearGradient>
+      </defs>
+
+      {/* Smooth Blended Live Cambridge Sky */}
+      <rect x="0" y="0" width="160" height="40" fill={`url(#cam-sky-${mode})`} />
 
       {/* Stars & Crescent Moon (Night / Dawn) OR Pixel Clouds & Sun (Day / Dusk) */}
       {sky.stars ? (
