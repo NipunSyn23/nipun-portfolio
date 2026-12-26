@@ -55,8 +55,8 @@ export const App: React.FC = () => {
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
-  const [duoTaps, setDuoTaps] = useState(0)
-  const duoBoosted = duoTaps > 0
+  const [duoBoosted, setDuoBoosted] = useState(false)
+  const [duoQuipIdx, setDuoQuipIdx] = useState(0)
   const DUO_QUIPS = [
     '“¡No rompas la racha!” · Keep the streak alive',
     '“¡Buen trabajo! +10 XP” · Duolingo Español',
@@ -439,43 +439,29 @@ export const App: React.FC = () => {
         <button
           type="button"
           onClick={() => {
-            const next = duoTaps + 1
-            setDuoTaps(next)
-            playDuoChime()
-            showToast(DUO_QUIPS[(next - 1) % DUO_QUIPS.length])
+            const next = !duoBoosted
+            setDuoBoosted(next)
+            if (next) {
+              const nextIdx = duoQuipIdx % DUO_QUIPS.length
+              setDuoQuipIdx((i) => i + 1)
+              playDuoChime()
+              showToast(DUO_QUIPS[nextIdx])
+            }
           }}
-          className={`group my-3 flex w-full flex-col items-center justify-center rounded-2xl py-3 transition-all duration-300 focus:outline-none cursor-pointer ${
-            duoBoosted
-              ? 'bg-gradient-to-r from-transparent via-emerald-500/10 to-transparent'
-              : ''
-          }`}
+          className="group my-3 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
           title="Duolingo Español · ¿Qué pasa?"
         >
           <div className="flex w-full items-center gap-4">
-            <div
-              className={`h-px flex-1 bg-gradient-to-r from-transparent transition-colors ${
-                duoBoosted ? 'to-emerald-500/70' : 'to-[var(--border-strong)]/70'
-              }`}
-            />
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
             <DuolingoStreakDivider
               boosted={duoBoosted}
               className={duoBoosted ? '' : 'mono-to-color'}
             />
-            <div
-              className={`h-px flex-1 bg-gradient-to-l from-transparent transition-colors ${
-                duoBoosted ? 'to-emerald-500/70' : 'to-[var(--border-strong)]/70'
-              }`}
-            />
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
           </div>
-          <span
-            className={`mt-1.5 font-mono-code text-[11px] transition-colors ${
-              duoBoosted
-                ? 'text-emerald-400'
-                : 'text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)]'
-            }`}
-          >
+          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
             {duoBoosted
-              ? `${DUO_QUIPS[(duoTaps - 1) % DUO_QUIPS.length].toUpperCase()}`
+              ? DUO_QUIPS[(duoQuipIdx - 1 + DUO_QUIPS.length) % DUO_QUIPS.length].toUpperCase()
               : `DUOLINGO ESPAÑOL · ${
                   liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : `${SPANISH_STREAK} DAY STREAK`
                 } · ${

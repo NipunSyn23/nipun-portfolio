@@ -1186,15 +1186,7 @@ export const DuolingoStreakDivider: React.FC<{ boosted?: boolean; className?: st
   >
     {/* Subtle pixel milestone dots leading up to the owl */}
     {[14, 24, 34, 44, 54].map((x) => (
-      <rect
-        key={x}
-        x={x}
-        y="17"
-        width="4"
-        height="2"
-        fill={boosted ? '#58CC02' : 'currentColor'}
-        opacity={boosted ? '0.6' : '0.25'}
-      />
+      <rect key={x} x={x} y="17" width="4" height="2" fill="currentColor" opacity="0.25" />
     ))}
 
     {/* Pixel Owl (monochrome at rest -> Duolingo #58CC02 green on hover/boosted) */}
@@ -1255,15 +1247,7 @@ export const DuolingoStreakDivider: React.FC<{ boosted?: boolean; className?: st
 
     {/* Trailing pixel milestone dots */}
     {[134, 144, 154, 164].map((x) => (
-      <rect
-        key={x}
-        x={x}
-        y="17"
-        width="4"
-        height="2"
-        fill={boosted ? '#58CC02' : 'currentColor'}
-        opacity={boosted ? '0.6' : '0.25'}
-      />
+      <rect key={x} x={x} y="17" width="4" height="2" fill="currentColor" opacity="0.25" />
     ))}
   </svg>
 )
