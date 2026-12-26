@@ -10,9 +10,35 @@ import {
 } from './PixelSprites'
 import { playCdClick } from '../utils/stratAudio'
 
-export const LecturesSection: React.FC = () => {
+export interface LivePodcastData {
+  title: string
+  show: string
+  category: string
+  durationMins?: number | null
+  progress: number
+  url: string
+  note: string
+  lastPlayedUtc?: string | null
+}
+
+export const LecturesSection: React.FC<{ livePodcast?: LivePodcastData | null }> = ({
+  livePodcast,
+}) => {
   const [activeTrackId, setActiveTrackId] = useState<(typeof CD_TRACKS)[number]['id'] | null>(null)
   const activeTrack = CD_TRACKS.find((t) => t.id === activeTrackId) ?? null
+  const listening = livePodcast
+    ? {
+        title: livePodcast.title,
+        show: livePodcast.show,
+        category: livePodcast.category,
+        note: livePodcast.note,
+        url: livePodcast.url,
+        progress: livePodcast.progress,
+      }
+    : {
+        ...CURRENTLY.listening,
+        progress: 50,
+      }
   return (
     <section id="lectures" className="py-10">
       {/* Header */}
@@ -121,9 +147,9 @@ export const LecturesSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3. Currently Listening: Acquired Episode */}
+        {/* 3. Currently Listening: Live Apple Podcasts (1hr+) with graceful fallback */}
         <a
-          href={CURRENTLY.listening.url}
+          href={listening.url}
           target="_blank"
           rel="noreferrer"
           className="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)]"
@@ -151,24 +177,27 @@ export const LecturesSection: React.FC = () => {
 
             <div className="mt-4">
               <div className="truncate font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
-                {CURRENTLY.listening.show.toUpperCase()} · {CURRENTLY.listening.category}
+                {listening.show.toUpperCase()} · {listening.category}
               </div>
               <h3 className="mt-1.5 min-h-[2.75rem] font-pixel text-sm sm:text-[15px] text-[var(--ink-primary)] leading-snug">
-                {CURRENTLY.listening.title}
+                {listening.title}
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                {CURRENTLY.listening.note}
+                {listening.note}
               </p>
             </div>
           </div>
 
           <div className="mt-5 border-t border-[var(--border-subtle)] pt-3">
             <div className="flex items-center justify-between font-mono-code text-[10px] text-[var(--ink-muted)] mb-1.5">
-              <span>APPLE PODCASTS · 50%</span>
+              <span>APPLE PODCASTS · {listening.progress}%</span>
               <span className="group-hover:text-[var(--ink-primary)]">LISTEN ↗</span>
             </div>
             <div className="h-1.5 w-full rounded-sm bg-[var(--bg-elevated)] overflow-hidden">
-              <div className="h-full w-1/2 bg-[var(--ink-primary)]/80" />
+              <div
+                className="h-full bg-[var(--ink-primary)]/80"
+                style={{ width: `${listening.progress}%` }}
+              />
             </div>
           </div>
         </a>

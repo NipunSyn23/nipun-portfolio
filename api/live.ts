@@ -6,6 +6,8 @@
 
 const SUBSTACK_FEED = 'https://nipuntewari.substack.com/feed'
 const DUOLINGO_USER = 'nipunsyn'
+const PODCAST_GIST_RAW =
+  'https://gist.githubusercontent.com/NipunSyn23/80227ac70810e1423b6a3ddecc67f910/raw/now-listening.json'
 
 function decodeXml(str = ''): string {
   return str
@@ -97,6 +99,41 @@ async function getDuolingoStats() {
   }
 }
 
+async function getApplePodcastNowListening() {
+  try {
+    const res = await fetch(PODCAST_GIST_RAW, {
+      headers: {
+        'User-Agent': 'nipun-portfolio-api/1.0',
+        Accept: 'application/json',
+      },
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as {
+      title?: string
+      show?: string
+      category?: string
+      durationMins?: number
+      progress?: number
+      url?: string
+      note?: string
+      lastPlayedUtc?: string
+    }
+    if (!data?.title || !data?.show) return null
+    return {
+      title: data.title,
+      show: data.show,
+      category: data.category ?? 'PODCAST',
+      durationMins: typeof data.durationMins === 'number' ? data.durationMins : null,
+      progress: typeof data.progress === 'number' ? data.progress : 50,
+      url: data.url ?? 'https://podcasts.apple.com/',
+      note: data.note ?? 'Synced live from Apple Podcasts',
+      lastPlayedUtc: data.lastPlayedUtc ?? null,
+    }
+  } catch {
+    return null
+  }
+}
+
 export default async function handler(
   _req: unknown,
   res: {
@@ -104,13 +141,18 @@ export default async function handler(
     status: (code: number) => { json: (body: unknown) => void }
   },
 ) {
-  const [articles, duolingo] = await Promise.all([getSubstackArticles(), getDuolingoStats()])
+  const [articles, duolingo, podcast] = await Promise.all([
+    getSubstackArticles(),
+    getDuolingoStats(),
+    getApplePodcastNowListening(),
+  ])
 
-  // Edge cache for 1 hour, serve stale for 24h while revalidating
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400')
+  // Edge cache for 15 minutes, serve stale for 24h while revalidating
+  res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=86400')
   res.status(200).json({
     syncedAt: new Date().toISOString(),
     articles,
     duolingo,
+    podcast,
   })
 }
