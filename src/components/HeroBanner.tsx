@@ -10,7 +10,7 @@ import {
   BadgeStrat,
   BadgeGlobe,
 } from './PixelSprites'
-import { playCdClick, playRooneyChant, playUnitedChant } from '../utils/stratAudio'
+import { playAppleDrop, playRooneyChant, playUnitedChant } from '../utils/stratAudio'
 
 const BADGES = [
   {
@@ -264,7 +264,7 @@ export const HeroBanner: React.FC<{
             onClick={() => {
               const next = !newtonMyth
               setNewtonMyth(next)
-              playCdClick()
+              playAppleDrop()
               if (next) {
                 setActiveHint(
                   'NEWTON MYTH: Legend says Isaac Newton built this without bolts. Fact: He died 22 yrs earlier (1749, Wm. Etheridge).',
@@ -279,7 +279,7 @@ export const HeroBanner: React.FC<{
                 e.preventDefault()
                 const next = !newtonMyth
                 setNewtonMyth(next)
-                playCdClick()
+                playAppleDrop()
               }
             }}
             title="Mathematical Bridge (1749) · Click for the Isaac Newton myth"
