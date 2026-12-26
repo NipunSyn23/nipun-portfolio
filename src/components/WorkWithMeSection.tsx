@@ -75,14 +75,14 @@ export const WorkWithMeSection: React.FC<{
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-1.5 font-pixel text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              OPEN TO PRODUCT ROLES &amp; COLLABORATIONS
+              CAMBRIDGE, UK · ALWAYS UP FOR A CHAT
             </span>
             <h2 className="mt-2 font-pixel text-xl sm:text-2xl text-[var(--ink-primary)]">
-              Work With Me
+              Say Hello
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              If you are hiring for Product Management, building something ambitious, or just want to
-              talk football, politics, or anything new in science or tech, I would love to hear from you.
+              Always happy to meet curious people. Whether you are building something interesting,
+              nerding out on AI, or just want to talk football, history, or good books, drop me a note.
             </p>
           </div>
 

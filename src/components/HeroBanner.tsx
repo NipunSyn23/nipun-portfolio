@@ -10,12 +10,12 @@ import {
   BadgeStrat,
   BadgeGlobe,
 } from './PixelSprites'
-import { playRooneyChant, playUnitedChant } from '../utils/stratAudio'
+import { playCdClick, playRooneyChant, playUnitedChant } from '../utils/stratAudio'
 
 const BADGES = [
   {
     id: 'builds',
-    label: 'BUILDER · PM',
+    label: 'BUILDER',
     hint: 'Click to jump to Builds',
     href: '#builds',
     external: false,
@@ -88,6 +88,7 @@ export const HeroBanner: React.FC<{
   onToast?: (msg: string) => void
 }> = ({ onUnlockEgg, onToast }) => {
   const [activeHint, setActiveHint] = useState<string | null>(null)
+  const [newtonMyth, setNewtonMyth] = useState(false)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
   const [heroKicks, setHeroKicks] = useState(0)
   const [ballState, setBallState] = useState<{
@@ -257,8 +258,38 @@ export const HeroBanner: React.FC<{
         {/* Main Banner Ribbon Container */}
         <div className="group relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-visible shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
           {/* Mathematical Bridge Pixel Backdrop (synced to live Cambridge sky!) */}
-          <div className="relative h-52 sm:h-64 w-full overflow-hidden rounded-xl">
-            <MathematicalBridgeBackdrop cambridgeHour={cambridgeHour} className="mono-to-color" />
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              const next = !newtonMyth
+              setNewtonMyth(next)
+              playCdClick()
+              if (next) {
+                setActiveHint(
+                  'NEWTON MYTH: Legend says Isaac Newton built this without bolts. Fact: He died 22 yrs earlier (1749, Wm. Etheridge).',
+                )
+                onToast?.('Myth: Newton built it without bolts. Fact: Built 1749 (22 yrs after his death)!')
+              } else {
+                setActiveHint(null)
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                const next = !newtonMyth
+                setNewtonMyth(next)
+                playCdClick()
+              }
+            }}
+            title="Mathematical Bridge (1749) · Click for the Isaac Newton myth"
+            className="relative h-52 sm:h-64 w-full overflow-hidden rounded-xl cursor-pointer focus:outline-none"
+          >
+            <MathematicalBridgeBackdrop
+              cambridgeHour={cambridgeHour}
+              highlightTruss={newtonMyth}
+              className={newtonMyth ? '' : 'mono-to-color'}
+            />
             <div className="dither-overlay absolute inset-0 pointer-events-none" />
             {/* Subtle editorial vignette for crisp legibility */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/20 to-transparent pointer-events-none" />

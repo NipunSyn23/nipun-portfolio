@@ -14,8 +14,9 @@ import {
  */
 export const MathematicalBridgeBackdrop: React.FC<{
   cambridgeHour?: number
+  highlightTruss?: boolean
   className?: string
-}> = ({ cambridgeHour = 21, className = '' }) => {
+}> = ({ cambridgeHour = 21, highlightTruss = false, className = '' }) => {
   const mode: 'dawn' | 'day' | 'dusk' | 'night' =
     cambridgeHour >= 5 && cambridgeHour <= 8
       ? 'dawn'
@@ -34,13 +35,14 @@ export const MathematicalBridgeBackdrop: React.FC<{
 
   const winWarm = sky.lit ? '#F59E0B' : '#1E293B'
   const winGold = sky.lit ? '#FBBF24' : '#334155'
+  const plaster = sky.lit ? '#C8BFA8' : '#E7E0CE'
 
   return (
     <svg
       viewBox="0 0 160 64"
       preserveAspectRatio="xMidYMid slice"
       className={`pixel-art w-full h-full ${className}`}
-      aria-label="Pixel art of the Mathematical Bridge at Queens' College, Cambridge"
+      aria-label="Pixel art of the Mathematical Bridge and President's Lodge at Queens' College, Cambridge"
     >
       {/* Live Cambridge Sky gradient bands */}
       <rect x="0" y="0" width="160" height="40" fill={sky.top} />
@@ -50,118 +52,182 @@ export const MathematicalBridgeBackdrop: React.FC<{
       {/* Stars & Crescent Moon (Night / Dawn) OR Pixel Clouds & Sun (Day / Dusk) */}
       {sky.stars ? (
         <g>
-          <rect x="14" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
-          <rect x="34" y="10" width="1" height="1" fill="#FAFAFA" opacity="0.5" />
+          <rect x="44" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.7" />
           <rect x="62" y="5" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
-          <rect x="108" y="8" width="1" height="1" fill="#FAFAFA" opacity="0.6" />
-          <rect x="144" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.8" />
-          <rect x="132" y="14" width="1" height="1" fill="#FAFAFA" opacity="0.4" />
-          <rect x="138" y="7" width="4" height="4" fill="#F4F4F5" />
-          <rect x="140" y="7" width="2" height="3" fill={sky.top} />
+          <rect x="96" y="7" width="1" height="1" fill="#FAFAFA" opacity="0.55" />
+          <rect x="114" y="9" width="1" height="1" fill="#FAFAFA" opacity="0.65" />
+          <rect x="126" y="6" width="1" height="1" fill="#FAFAFA" opacity="0.75" />
+          {/* Crescent Moon */}
+          <rect x="118" y="6" width="4" height="4" fill="#F4F4F5" />
+          <rect x="120" y="6" width="2" height="3" fill={sky.top} />
         </g>
       ) : (
         <g>
           {/* Soft Cambridge pixel clouds */}
-          <rect x="44" y="9" width="14" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
-          <rect x="47" y="7" width="8" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
-          <rect x="102" y="12" width="16" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
-          <rect x="106" y="10" width="9" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
+          <rect x="46" y="8" width="14" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
+          <rect x="49" y="6" width="8" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.65 : 0.35} />
+          <rect x="100" y="11" width="15" height="3" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
+          <rect x="104" y="9" width="8" height="2" fill="#FAFAFA" opacity={mode === 'day' ? 0.55 : 0.3} />
           {/* Warm sun disk */}
-          <rect x="136" y={mode === 'dusk' ? 16 : 7} width="5" height="5" fill={mode === 'dusk' ? '#FBBF24' : '#FEF08A'} />
+          <rect x="118" y={mode === 'dusk' ? 14 : 6} width="5" height="5" fill={mode === 'dusk' ? '#FBBF24' : '#FEF08A'} />
         </g>
       )}
 
-      {/* Left Queens' College Brick Building (President's Lodge / Old Court) */}
-      <rect x="0" y="12" width="28" height="32" fill="#272022" />
-      <rect x="0" y="10" width="26" height="2" fill="#3B2D30" />
-      <rect x="4" y="6" width="5" height="4" fill="#272022" />
-      <rect x="16" y="7" width="4" height="3" fill="#272022" />
-      {/* Tudor windows (glow warm amber after sunset!) */}
-      <rect x="5" y="16" width="3" height="4" fill={winWarm} opacity="0.85" />
-      <rect x="13" y="16" width="3" height="4" fill={winGold} opacity="0.75" />
-      <rect x="21" y="16" width="3" height="4" fill="#18181B" />
-      <rect x="5" y="25" width="3" height="4" fill="#18181B" />
-      <rect x="13" y="25" width="3" height="4" fill={winWarm} opacity="0.75" />
-      <rect x="21" y="25" width="3" height="4" fill={winGold} opacity="0.7" />
+      {/* === LEFT BANK: PRESIDENT'S LODGE (c. 1460, Queens' Historic "Dark Side") === */}
+      {/* Tall Clustered Tudor Brick Chimneys */}
+      <rect x="5" y="3" width="3" height="8" fill="#5C2626" />
+      <rect x="4" y="3" width="5" height="1" fill="#7F3636" />
+      <rect x="9" y="5" width="2" height="6" fill="#4A1E1E" />
+      <rect x="20" y="4" width="3" height="7" fill="#5C2626" />
+      <rect x="19" y="4" width="5" height="1" fill="#7F3636" />
 
-      {/* Right Queens' College Bank Building */}
-      <rect x="132" y="14" width="28" height="30" fill="#231D1F" />
-      <rect x="134" y="11" width="26" height="3" fill="#362A2D" />
-      <rect x="138" y="18" width="3" height="4" fill={winWarm} opacity="0.8" />
-      <rect x="146" y="18" width="3" height="4" fill="#18181B" />
-      <rect x="153" y="18" width="3" height="4" fill={winGold} opacity="0.75" />
-      <rect x="138" y="27" width="3" height="4" fill={winGold} opacity="0.65" />
-      <rect x="146" y="27" width="3" height="4" fill={winWarm} opacity="0.85" />
+      {/* Steep Pitched Tudor Roof */}
+      <rect x="0" y="10" width="30" height="3" fill="#2A1F22" />
+      <rect x="0" y="12" width="33" height="2" fill="#3B2B2E" />
 
-      {/* Distant Willow Tree silhouettes along the Cam */}
-      <rect x="30" y="26" width="12" height="12" fill="#141E19" />
-      <rect x="32" y="22" width="8" height="4" fill="#182620" />
-      <rect x="118" y="27" width="12" height="11" fill="#141E19" />
-      <rect x="120" y="23" width="8" height="4" fill="#182620" />
+      {/* Overhanging Black-and-White Half-Timbered Long Gallery (c. 1537) */}
+      <rect x="0" y="14" width="34" height="10" fill={plaster} />
+      {/* Dark oak vertical & horizontal timber framing */}
+      <rect x="0" y="14" width="34" height="1" fill="#272022" />
+      <rect x="0" y="23" width="34" height="1" fill="#272022" />
+      {[3, 9, 15, 21, 27, 33].map((tx) => (
+        <rect key={tx} x={tx} y="14" width="1" height="10" fill="#272022" />
+      ))}
+      {/* Glowing leaded gallery windows */}
+      <rect x="5" y="16" width="3" height="5" fill={winWarm} opacity="0.9" />
+      <rect x="11" y="16" width="3" height="5" fill={winGold} opacity="0.8" />
+      <rect x="17" y="16" width="3" height="5" fill={winWarm} opacity="0.85" />
+      <rect x="23" y="16" width="3" height="5" fill="#18181B" />
+      <rect x="29" y="16" width="3" height="5" fill={winGold} opacity="0.85" />
+
+      {/* Deep Red Tudor Brick Lower Storey (Cloister / River Wall) */}
+      <rect x="0" y="24" width="30" height="18" fill="#522325" />
+      <rect x="0" y="24" width="30" height="1" fill="#3B181A" />
+      {/* Brick accents & arched river-level windows */}
+      <rect x="4" y="27" width="4" height="5" fill={winGold} opacity="0.75" />
+      <rect x="12" y="27" width="4" height="5" fill="#18181B" />
+      <rect x="20" y="27" width="4" height="5" fill={winWarm} opacity="0.85" />
+      <rect x="8" y="35" width="5" height="6" fill="#271214" />
+
+      {/* === RIGHT BANK: QUEENS' "LIGHT SIDE" (Limestone & Brick Facade) === */}
+      <rect x="134" y="6" width="3" height="6" fill="#4A3B3E" />
+      <rect x="148" y="5" width="3" height="7" fill="#4A3B3E" />
+      <rect x="130" y="11" width="30" height="3" fill="#2E2629" />
+      <rect x="130" y="14" width="30" height="28" fill="#322A2D" />
+      <rect x="130" y="14" width="30" height="1" fill="#4B4044" />
+      {/* Tall Gothic mullioned windows */}
+      <rect x="135" y="18" width="3" height="5" fill={winWarm} opacity="0.85" />
+      <rect x="143" y="18" width="3" height="5" fill="#18181B" />
+      <rect x="151" y="18" width="3" height="5" fill={winGold} opacity="0.8" />
+      <rect x="135" y="27" width="3" height="5" fill={winGold} opacity="0.7" />
+      <rect x="143" y="27" width="3" height="5" fill={winWarm} opacity="0.85" />
+      <rect x="151" y="27" width="3" height="5" fill="#18181B" />
+
+      {/* Soft Willow Silhouettes framing the riverbanks */}
+      <rect x="30" y="27" width="9" height="12" fill="#14221B" />
+      <rect x="32" y="24" width="5" height="3" fill="#1A2E24" />
+      <rect x="121" y="26" width="10" height="13" fill="#14221B" />
+      <rect x="123" y="23" width="6" height="3" fill="#1A2E24" />
 
       {/* River Cam Water */}
       <rect x="0" y="40" width="160" height="24" fill={sky.water} />
-    <rect x="0" y="42" width="160" height="4" fill="#131E36" />
-    <rect x="0" y="52" width="160" height="12" fill="#0B1120" />
-    {/* Water pixel reflections */}
-    <rect x="8" y="45" width="10" height="1" fill="#334155" opacity="0.6" />
-    <rect x="50" y="47" width="14" height="1" fill="#475569" opacity="0.5" />
-    <rect x="92" y="45" width="16" height="1" fill="#334155" opacity="0.55" />
-    <rect x="134" y="48" width="12" height="1" fill="#475569" opacity="0.5" />
-    <rect x="32" y="55" width="18" height="1" fill="#1E293B" />
-    <rect x="108" y="57" width="20" height="1" fill="#1E293B" />
-    {/* Warm window reflections in the Cam */}
-    <rect x="5" y="44" width="3" height="1" fill="#F59E0B" opacity="0.25" />
-    <rect x="13" y="46" width="3" height="1" fill="#F59E0B" opacity="0.2" />
-    <rect x="138" y="44" width="3" height="1" fill="#F59E0B" opacity="0.25" />
+      <rect x="0" y="42" width="160" height="4" fill="#131E36" />
+      <rect x="0" y="52" width="160" height="12" fill="#0B1120" />
+      {/* Subtle mirrored wooden arch reflection in the Cam (above boat lane y=51) */}
+      <rect x="52" y="44" width="16" height="1" fill="#785233" opacity="0.28" />
+      <rect x="68" y="45" width="24" height="1" fill="#8C623E" opacity="0.32" />
+      <rect x="92" y="44" width="16" height="1" fill="#785233" opacity="0.28" />
+      {/* Water pixel reflections */}
+      <rect x="8" y="45" width="10" height="1" fill="#334155" opacity="0.6" />
+      <rect x="134" y="48" width="12" height="1" fill="#475569" opacity="0.5" />
+      <rect x="32" y="56" width="18" height="1" fill="#1E293B" />
+      <rect x="108" y="57" width="20" height="1" fill="#1E293B" />
+      {/* Warm Tudor window reflections in the Cam */}
+      <rect x="5" y="44" width="3" height="1" fill="#F59E0B" opacity="0.3" />
+      <rect x="20" y="46" width="4" height="1" fill="#F59E0B" opacity="0.25" />
+      <rect x="135" y="44" width="3" height="1" fill="#F59E0B" opacity="0.25" />
 
-    {/* THE MATHEMATICAL BRIDGE: Iconic Tangent & Radial Timber Trusses */}
-    {/* Stone abutments */}
-    <rect x="26" y="34" width="10" height="12" fill="#3F3F46" />
-    <rect x="124" y="34" width="10" height="12" fill="#3F3F46" />
+      {/* THE MATHEMATICAL BRIDGE (1749): Iconic Straight-Timber Tangent & Radial Trusses */}
+      {/* Stone abutments */}
+      <rect x="26" y="34" width="10" height="12" fill="#3F3F46" />
+      <rect x="124" y="34" width="10" height="12" fill="#3F3F46" />
 
-    {/* Lower arch curve (pixel stepped) */}
-    <rect x="36" y="36" width="8" height="2" fill="#785233" />
-    <rect x="44" y="34" width="10" height="2" fill="#8C623E" />
-    <rect x="54" y="32" width="14" height="2" fill="#9C6F47" />
-    <rect x="68" y="31" width="24" height="2" fill="#A8794F" />
-    <rect x="92" y="32" width="14" height="2" fill="#9C6F47" />
-    <rect x="106" y="34" width="10" height="2" fill="#8C623E" />
-    <rect x="116" y="36" width="8" height="2" fill="#785233" />
+      {/* Lower straight-segment arch curve */}
+      <rect x="36" y="36" width="8" height="2" fill="#785233" />
+      <rect x="44" y="34" width="10" height="2" fill="#8C623E" />
+      <rect x="54" y="32" width="14" height="2" fill="#9C6F47" />
+      <rect x="68" y="31" width="24" height="2" fill="#A8794F" />
+      <rect x="92" y="32" width="14" height="2" fill="#9C6F47" />
+      <rect x="106" y="34" width="10" height="2" fill="#8C623E" />
+      <rect x="116" y="36" width="8" height="2" fill="#785233" />
 
-    {/* Tiny Pixel Nipun in a Cambridge Black Formal Gown standing on the crest of the Mathematical Bridge */}
-    <g aria-label="Nipun in a Cambridge academic formal gown on the Mathematical Bridge">
-      {/* Hair & face */}
-      <rect x="78" y="15" width="4" height="2" fill="#18181B" />
-      <rect x="78" y="17" width="4" height="2" fill="#E5A97C" />
-      {/* Black Cambridge BA/MBA formal gown draped over shoulders + crisp white formal shirt & tie */}
-      <rect x="76" y="19" width="8" height="5" fill="#09090B" />
-      <rect x="77" y="19" width="6" height="5" fill="#18181B" />
-      {/* White formal collar & dark tie */}
-      <rect x="79" y="19" width="2" height="3" fill="#FAFAFA" />
-      <rect x="80" y="20" width="1" height="2" fill="#DC2626" />
-      {/* Subtle flowing gown edge highlights */}
-      <rect x="76" y="20" width="1" height="4" fill="#27272A" />
-      <rect x="83" y="20" width="1" height="4" fill="#27272A" />
-    </g>
-
-    {/* Upper handrail arch */}
-    <rect x="34" y="29" width="10" height="2" fill="#A8794F" />
-    <rect x="44" y="27" width="12" height="2" fill="#B8875B" />
-    <rect x="56" y="25" width="14" height="2" fill="#C49366" />
-    <rect x="70" y="24" width="20" height="2" fill="#D1A173" />
-    <rect x="90" y="25" width="14" height="2" fill="#C49366" />
-    <rect x="104" y="27" width="12" height="2" fill="#B8875B" />
-    <rect x="116" y="29" width="10" height="2" fill="#A8794F" />
-
-    {/* Geometric criss-cross Mathematical Bridge struts */}
-    {[40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120].map((x) => (
-      <g key={x}>
-        <rect x={x} y={x > 55 && x < 105 ? 26 : 29} width="1" height="7" fill="#D1A173" opacity="0.9" />
-        <rect x={x + 2} y={x > 55 && x < 105 ? 27 : 30} width="1" height="5" fill="#785233" opacity="0.8" />
-        <rect x={x + 4} y={x > 55 && x < 105 ? 28 : 31} width="2" height="1" fill="#C49366" opacity="0.85" />
+      {/* Sir Isaac Newton Pixel Cameo on the Crest (White Powdered Wig + Red Apple!) */}
+      <g aria-label="Sir Isaac Newton with a white wig and red apple on the Mathematical Bridge">
+        {/* Crisp white Georgian powdered wig (high contrast against dark & day skies!) */}
+        <rect x="77" y="13" width="6" height="2" fill="#F4F4F5" />
+        <rect x="76" y="15" width="2" height="4" fill="#E4E4E7" />
+        <rect x="82" y="15" width="2" height="4" fill="#E4E4E7" />
+        {/* Face */}
+        <rect x="78" y="15" width="4" height="3" fill="#E5A97C" />
+        <rect x="79" y="16" width="1" height="1" fill="#18181B" />
+        <rect x="81" y="16" width="1" height="1" fill="#18181B" />
+        {/* Georgian coat + crisp white cravat */}
+        <rect x="77" y="18" width="6" height="6" fill="#273449" />
+        <rect x="79" y="18" width="2" height="3" fill="#FAFAFA" />
+        {/* Extended hand holding the iconic bright red apple + tiny green leaf */}
+        <rect x="83" y="19" width="2" height="1" fill="#E5A97C" />
+        <rect x="85" y={highlightTruss ? 21 : 17} width="2" height="2" fill="#EF4444" />
+        <rect x="86" y={highlightTruss ? 20 : 16} width="1" height="1" fill="#22C55E" />
       </g>
-    ))}
+
+      {/* Upper handrail arch */}
+      <rect x="34" y="29" width="10" height="2" fill={highlightTruss ? '#FACC15' : '#A8794F'} />
+      <rect x="44" y="27" width="12" height="2" fill={highlightTruss ? '#FACC15' : '#B8875B'} />
+      <rect x="56" y="25" width="14" height="2" fill={highlightTruss ? '#FDE047' : '#C49366'} />
+      <rect x="70" y="24" width="20" height="2" fill={highlightTruss ? '#FEF08A' : '#D1A173'} />
+      <rect x="90" y="25" width="14" height="2" fill={highlightTruss ? '#FDE047' : '#C49366'} />
+      <rect x="104" y="27" width="12" height="2" fill={highlightTruss ? '#FACC15' : '#B8875B'} />
+      <rect x="116" y="29" width="10" height="2" fill={highlightTruss ? '#FACC15' : '#A8794F'} />
+
+      {/* Geometric criss-cross Mathematical Bridge straight-timber tangent struts */}
+      {[40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120].map((x) => (
+        <g key={x}>
+          <rect
+            x={x}
+            y={x > 55 && x < 105 ? 26 : 29}
+            width="1"
+            height="7"
+            fill={highlightTruss ? '#FEF08A' : '#D1A173'}
+            opacity="0.95"
+          />
+          <rect
+            x={x + 2}
+            y={x > 55 && x < 105 ? 27 : 30}
+            width="1"
+            height="5"
+            fill={highlightTruss ? '#F59E0B' : '#785233'}
+            opacity="0.85"
+          />
+          <rect
+            x={x + 4}
+            y={x > 55 && x < 105 ? 28 : 31}
+            width="2"
+            height="1"
+            fill={highlightTruss ? '#FDE047' : '#C49366'}
+            opacity="0.9"
+          />
+          {/* Iron coach-bolt pin highlight when Newton myth is revealed! */}
+          {highlightTruss && (
+            <rect
+              x={x}
+              y={x > 55 && x < 105 ? 26 : 29}
+              width="1"
+              height="1"
+              fill="#EF4444"
+            />
+          )}
+        </g>
+      ))}
 
     {/* Animated Tiny QCBC Rowing Shell gliding on the Cam */}
     <g className="animate-row-glide">
@@ -2595,218 +2661,409 @@ export const PixelCdDisc: React.FC<{
 export type JourneyStopId = 'nainital' | 'hyderabad' | 'groww' | 'jiohotstar' | 'cambridge'
 
 /**
- * 2,084m to 6m: Topographic Pixel Elevation Profile
- * Maps Nipun's real-world altitude descent:
- * Nainital (2,084m) -> BITS Hyderabad (542m) -> Groww BLR (920m) -> JioHotstar BLR (920m) -> Cambridge (6m)
+ * 2,084m to 6m: 3/4 Aerial Alpine Expedition Map (Everest / National Geographic style)
+ * Sculpted faceted mountain relief with winding switchback expedition route, camp triangles,
+ * ridge typography, and true SVG path-following mountaineer animation (zero jumping!).
  */
+const EXPEDITION_PATH =
+  'M 54 34 C 74 36, 78 52, 66 64 C 54 76, 86 86, 114 96 C 136 104, 152 84, 166 72 C 180 60, 198 66, 212 72 C 228 78, 242 64, 256 64 C 274 64, 282 86, 294 102 C 304 114, 316 118, 330 118'
+
+const STOP_FRACTIONS: Record<JourneyStopId, number> = {
+  nainital: 0.0,
+  hyderabad: 0.31,
+  groww: 0.52,
+  jiohotstar: 0.72,
+  cambridge: 1.0,
+}
+
 export const PixelElevationProfile: React.FC<{
   activeStop: JourneyStopId
+  hiking?: boolean
   onSelectStop?: (id: JourneyStopId) => void
   className?: string
-}> = ({ activeStop, onSelectStop, className = '' }) => {
-  const nodes: Record<
-    JourneyStopId,
-    { x: number; y: number; alt: string; label: string; color: string }
-  > = {
-    nainital: { x: 46, y: 26, alt: '2,084m', label: 'NAINITAL', color: '#38BDF8' },
-    hyderabad: { x: 118, y: 80, alt: '542m', label: 'HYDERABAD', color: '#F59E0B' },
-    groww: { x: 186, y: 66, alt: '920m', label: 'GROWW', color: '#34D399' },
-    jiohotstar: { x: 244, y: 66, alt: '920m', label: 'JIOHOTSTAR', color: '#818CF8' },
-    cambridge: { x: 318, y: 100, alt: '6m', label: 'CAMBRIDGE', color: '#10B981' },
-  }
+}> = ({ activeStop, hiking = false, onSelectStop, className = '' }) => {
+  const pathRef = React.useRef<SVGPathElement | null>(null)
+  const animRef = React.useRef<{ progress: number; rafId: number }>({
+    progress: STOP_FRACTIONS[activeStop],
+    rafId: 0,
+  })
 
-  const active = nodes[activeStop]
+  const [pathLen, setPathLen] = React.useState(420)
+  const [progress, setProgress] = React.useState(STOP_FRACTIONS[activeStop])
+  const [hikerPos, setHikerPos] = React.useState<{ x: number; y: number; facingLeft: boolean }>({
+    x: 330,
+    y: 118,
+    facingLeft: false,
+  })
+  const [strideFrame, setStrideFrame] = React.useState(0)
+  const [isMoving, setIsMoving] = React.useState(false)
 
-  // Crisp stepped ridge points from left edge -> 5 cities -> right edge
-  const ridgePoints =
-    '14,34 30,28 46,26 64,40 82,58 100,74 118,80 144,76 168,70 186,66 216,66 244,66 270,78 294,94 318,100 348,100'
-  const fillPoints = `14,112 ${ridgePoints} 348,112`
+  // Sync initial path length and hiker position on mount
+  React.useEffect(() => {
+    const pathEl = pathRef.current
+    if (!pathEl) return
+    const total = pathEl.getTotalLength()
+    setPathLen(total)
+    const pt = pathEl.getPointAtLength(total * animRef.current.progress)
+    setHikerPos({ x: pt.x, y: pt.y, facingLeft: false })
+  }, [])
+
+  // Smoothly walk the mountaineer strictly along the winding switchback path (never jumping!)
+  React.useEffect(() => {
+    const pathEl = pathRef.current
+    if (!pathEl) return
+    const total = pathEl.getTotalLength()
+    setPathLen(total)
+
+    const target = STOP_FRACTIONS[activeStop]
+    const start = animRef.current.progress
+    const delta = target - start
+
+    if (Math.abs(delta) < 0.001) {
+      const pt = pathEl.getPointAtLength(total * target)
+      setHikerPos((prev) => ({ ...prev, x: pt.x, y: pt.y }))
+      setProgress(target)
+      setIsMoving(false)
+      return
+    }
+
+    if (animRef.current.rafId) cancelAnimationFrame(animRef.current.rafId)
+
+    // Scale walk duration smoothly to distance along the trail (650ms..1350ms)
+    const duration = Math.max(650, Math.min(1350, Math.abs(delta) * 1600))
+    const startTime = performance.now()
+    setIsMoving(true)
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration)
+      // Smooth ease-in-out cubic along the trail
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+      const cur = start + delta * eased
+      animRef.current.progress = cur
+
+      const dist = Math.max(0, Math.min(total, total * cur))
+      const pt = pathEl.getPointAtLength(dist)
+      const lookAhead = pathEl.getPointAtLength(
+        Math.max(0, Math.min(total, dist + (delta >= 0 ? 2 : -2))),
+      )
+
+      setProgress(cur)
+      setHikerPos({
+        x: pt.x,
+        y: pt.y,
+        facingLeft: lookAhead.x < pt.x - 0.1,
+      })
+      setStrideFrame(Math.floor((now - startTime) / 110) % 2)
+
+      if (t < 1) {
+        animRef.current.rafId = requestAnimationFrame(step)
+      } else {
+        setIsMoving(false)
+      }
+    }
+
+    animRef.current.rafId = requestAnimationFrame(step)
+    return () => {
+      if (animRef.current.rafId) cancelAnimationFrame(animRef.current.rafId)
+    }
+  }, [activeStop])
+
+  const camps: Array<{
+    id: JourneyStopId
+    x: number
+    y: number
+    campTag: string
+    name: string
+    alt: string
+    color: string
+    labelDx: number
+    labelDy: number
+  }> = [
+    {
+      id: 'nainital',
+      x: 54,
+      y: 34,
+      campTag: 'SUMMIT',
+      name: 'NAINITAL',
+      alt: '2,084m',
+      color: '#38BDF8',
+      labelDx: 36,
+      labelDy: -14,
+    },
+    {
+      id: 'hyderabad',
+      x: 114,
+      y: 96,
+      campTag: 'CAMP III',
+      name: 'HYDERABAD',
+      alt: '542m',
+      color: '#F59E0B',
+      labelDx: 0,
+      labelDy: 22,
+    },
+    {
+      id: 'groww',
+      x: 174,
+      y: 68,
+      campTag: 'CAMP II',
+      name: 'GROWW',
+      alt: '920m',
+      color: '#34D399',
+      labelDx: 0,
+      labelDy: -18,
+    },
+    {
+      id: 'jiohotstar',
+      x: 256,
+      y: 64,
+      campTag: 'CAMP I',
+      name: 'JIOHOTSTAR',
+      alt: '920m',
+      color: '#818CF8',
+      labelDx: 6,
+      labelDy: -18,
+    },
+    {
+      id: 'cambridge',
+      x: 330,
+      y: 118,
+      campTag: 'BASE CAMP',
+      name: 'CAMBRIDGE',
+      alt: '6m',
+      color: '#10B981',
+      labelDx: -14,
+      labelDy: 18,
+    },
+  ]
+
+  const walking = isMoving || hiking
 
   return (
     <svg
-      viewBox="0 0 360 124"
+      viewBox="0 0 380 156"
       className={`pixel-art w-full h-auto block select-none ${className}`}
       role="img"
-      aria-label="Topographic elevation profile from Nainital at 2,084 meters to Cambridge at 6 meters"
+      aria-label="3/4 aerial alpine expedition map from Nainital Summit at 2,084 meters to Cambridge Base Camp at 6 meters"
     >
       <defs>
-        <linearGradient id="topo-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.22" />
-          <stop offset="55%" stopColor="#34D399" stopOpacity="0.10" />
-          <stop offset="100%" stopColor="#09090B" stopOpacity="0.02" />
+        <linearGradient id="alpine-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#090D16" />
+          <stop offset="55%" stopColor="#121A2B" />
+          <stop offset="100%" stopColor="#1E293B" />
+        </linearGradient>
+        <linearGradient id="valley-mist" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#BAE6FD" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
         </linearGradient>
       </defs>
 
-      {/* Deep Obsidian Topo Canvas */}
-      <rect x="0" y="0" width="360" height="124" fill="#09090B" />
+      {/* Atmospheric Alpine Sky */}
+      <rect x="0" y="0" width="380" height="156" fill="url(#alpine-sky)" />
 
-      {/* Horizontal Altitude Grid Lines (2000m, 1000m, 0m) */}
-      {[
-        { y: 28, label: '2000M' },
-        { y: 64, label: '1000M' },
-        { y: 100, label: '0M' },
-      ].map((g) => (
-        <g key={g.label}>
-          <line
-            x1="28"
-            y1={g.y}
-            x2="352"
-            y2={g.y}
-            stroke="#27272A"
-            strokeWidth="1"
-            strokeDasharray="2 3"
-          />
-          <text
-            x="6"
-            y={g.y + 2}
-            fill="#52525B"
-            fontSize="4.5"
-            fontFamily="monospace"
-          >
-            {g.label}
-          </text>
-        </g>
-      ))}
+      {/* Subtle Horizon Glow behind the Himalayan Summit */}
+      <ellipse cx="64" cy="30" rx="74" ry="20" fill="#F59E0B" opacity="0.09" />
+      <ellipse cx="268" cy="36" rx="68" ry="18" fill="#38BDF8" opacity="0.07" />
 
-      {/* Subtle Pixel Contour Strata */}
-      <polyline
-        points="14,48 46,42 82,68 118,90 186,78 244,78 294,102 348,106"
+      {/* === SCULPTED 3/4 AERIAL MOUNTAIN RELIEF (Light & Shadow Facets) === */}
+
+      {/* Far background alpine peaks */}
+      <polygon points="0,78 24,36 48,54 88,24 122,52 158,34 198,62 238,40 286,58 332,44 380,72 380,156 0,156" fill="#151D2C" />
+      {/* Far snow-lit facets */}
+      <polygon points="24,36 36,45 24,48" fill="#94A3B8" opacity="0.28" />
+      <polygon points="88,24 105,38 90,42" fill="#BAE6FD" opacity="0.3" />
+      <polygon points="158,34 176,46 160,50" fill="#94A3B8" opacity="0.22" />
+
+      {/* Main Nainital Massif (Left-Top Summit: 2,084m): Dual-Facet Light vs Shadow */}
+      {/* Dark granite shadow face (left) */}
+      <polygon points="0,156 0,68 24,44 54,32 62,88 32,124 0,156" fill="#18202E" />
+      {/* Sunlit snow-ribbed Southeast face (right of summit) */}
+      <polygon points="54,32 96,56 124,96 78,120 42,96" fill="#293548" />
+      {/* Crisp snow ridge & glacier icefall streaks */}
+      <polygon points="54,32 76,46 66,54 48,44" fill="#E0F2FE" opacity="0.72" />
+      <polygon points="54,32 42,46 49,49 58,40" fill="#BAE6FD" opacity="0.45" />
+      <polygon points="74,52 94,68 84,74 66,60" fill="#CBD5E1" opacity="0.35" />
+
+      {/* Central Valley Glacier / Deccan Saddle (Hyderabad: 542m) */}
+      <polygon points="62,88 114,96 156,124 114,156 26,156" fill="#1B1F27" />
+      <polygon points="84,82 126,96 112,118 76,102" fill="#334155" opacity="0.55" />
+
+      {/* Secondary Ridge: Mysore / Bengaluru Plateau (Groww & JioHotstar: 920m) */}
+      {/* Shadow face */}
+      <polygon points="124,96 174,56 214,68 186,124 134,156 114,156" fill="#1C272B" />
+      {/* Lit emerald-slate ridge face */}
+      <polygon points="174,56 218,54 256,56 292,98 248,136 186,124" fill="#233336" />
+      {/* Sunlit plateau snow/granite crest highlights */}
+      <polygon points="174,56 196,60 184,72 164,66" fill="#94A3B8" opacity="0.32" />
+      <polygon points="256,56 276,68 264,78 244,66" fill="#94A3B8" opacity="0.32" />
+
+      {/* Right Descent into Fenland Basin (Cambridge Base Camp: 6m) */}
+      <polygon points="256,56 306,88 354,114 380,118 380,156 226,156" fill="#13221F" />
+      <polygon points="282,92 330,118 380,122 380,156 264,156" fill="#162C25" />
+
+      {/* Soft Valley Cloud Wisps (like Everest's Western Cwm & Khumbu mist) */}
+      <g opacity="0.22">
+        <rect x="6" y="106" width="38" height="4" fill="#E2E8F0" />
+        <rect x="14" y="102" width="22" height="4" fill="#E2E8F0" />
+        <rect x="192" y="124" width="44" height="4" fill="#E2E8F0" />
+        <rect x="202" y="120" width="24" height="4" fill="#E2E8F0" />
+      </g>
+
+      {/* Subtle Cartographic Ridge Labels (National Geographic style) */}
+      <text x="20" y="72" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.65">
+        Kumaon Ridge
+      </text>
+      <text x="122" y="136" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
+        Deccan Valley
+      </text>
+      <text x="196" y="96" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
+        Mysore Plateau
+      </text>
+      <text x="292" y="148" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
+        Fenland Basin
+      </text>
+
+      {/* Tiny Cartographic Compass Stamp (Top Right) */}
+      <g transform="translate(346, 14)" opacity="0.6">
+        <rect x="7" y="0" width="1" height="11" fill="#E4E4E7" />
+        <rect x="2" y="5" width="11" height="1" fill="#E4E4E7" />
+        <polygon points="7.5,0 5.5,4 9.5,4" fill="#F59E0B" />
+        <text x="7.5" y="17" textAnchor="middle" fill="#A1A1AA" fontSize="4.5" fontFamily="monospace">
+          N
+        </text>
+      </g>
+
+      {/* === WINDING GOLDEN EXPEDITION ROUTE === */}
+      {/* Full unvisited route (subtle dashed alpine track) */}
+      <path
+        ref={pathRef}
+        d={EXPEDITION_PATH}
         fill="none"
-        stroke="#27272A"
-        strokeWidth="1"
-        opacity="0.7"
+        stroke="#F59E0B"
+        strokeWidth="1.75"
+        strokeDasharray="3 3"
+        opacity="0.32"
       />
-      <polyline
-        points="14,62 46,56 82,80 118,98 186,88 244,88 294,108 348,110"
+
+      {/* Completed / Active Golden Expedition Route (draws smoothly along exact switchbacks!) */}
+      <path
+        d={EXPEDITION_PATH}
         fill="none"
-        stroke="#18181B"
-        strokeWidth="1"
-        opacity="0.9"
+        stroke="#F59E0B"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeDasharray={pathLen}
+        strokeDashoffset={Math.max(0, pathLen * (1 - progress))}
       />
 
-      {/* Elevation Area Fill */}
-      <polygon points={fillPoints} fill="url(#topo-fill)" />
-
-      {/* Crisp Ridge Line */}
-      <polyline
-        points={ridgePoints}
-        fill="none"
-        stroke="#E4E4E7"
-        strokeWidth="1.5"
-        strokeLinejoin="miter"
-      />
-
-      {/* === TINY PIXEL LANDMARKS AT EACH ELEVATION === */}
-
-      {/* 1. Nainital (2,084m): Himalayan pines on the peak */}
-      <g transform="translate(39, 12)">
-        <rect x="3" y="2" width="2" height="2" fill="#38BDF8" />
-        <rect x="2" y="4" width="4" height="2" fill="#0EA5E9" />
-        <rect x="1" y="6" width="6" height="3" fill="#0284C7" />
-        <rect x="3" y="9" width="2" height="3" fill="#78350F" />
-        <rect x="9" y="4" width="2" height="2" fill="#38BDF8" />
-        <rect x="8" y="6" width="4" height="3" fill="#0EA5E9" />
-        <rect x="9" y="9" width="2" height="3" fill="#78350F" />
+      {/* Summit Pennant Flag at Nainital Peak (2,084m) */}
+      <g transform="translate(52, 16)">
+        <rect x="1" y="0" width="1.2" height="16" fill="#E4E4E7" />
+        <polygon points="2.2,1 12,4 2.2,8" fill="#EF4444" />
+        <rect x="3" y="3" width="2" height="2" fill="#FDE047" />
       </g>
 
-      {/* 2. BITS Hyderabad (542m): Campus dome & pillars */}
-      <g transform="translate(111, 67)">
-        <rect x="5" y="2" width="4" height="2" fill="#F59E0B" />
-        <rect x="3" y="4" width="8" height="3" fill="#D97706" />
-        <rect x="2" y="7" width="10" height="4" fill="#A1A1AA" />
-        <rect x="4" y="8" width="2" height="3" fill="#18181B" />
-        <rect x="8" y="8" width="2" height="3" fill="#18181B" />
-      </g>
-
-      {/* 3. Groww BLR (920m): Ascending fintech bars */}
-      <g transform="translate(179, 53)">
-        <rect x="2" y="8" width="2" height="3" fill="#10B981" />
-        <rect x="5" y="5" width="2" height="6" fill="#34D399" />
-        <rect x="8" y="2" width="3" height="9" fill="#6EE7B7" />
-      </g>
-
-      {/* 4. JioHotstar BLR (920m): Streaming signal tower */}
-      <g transform="translate(238, 52)">
-        <rect x="5" y="3" width="2" height="9" fill="#818CF8" />
-        <rect x="3" y="10" width="6" height="2" fill="#6366F1" />
-        <rect x="2" y="3" width="2" height="2" fill="#A5B4FC" />
-        <rect x="8" y="3" width="2" height="2" fill="#A5B4FC" />
-        <rect x="5" y="1" width="2" height="2" fill="#E0E7FF" />
-      </g>
-
-      {/* 5. Cambridge (6m): Gothic college spires */}
-      <g transform="translate(311, 84)">
+      {/* Tiny Gothic Spires at Cambridge Base Camp (6m) */}
+      <g transform="translate(344, 98)">
         <rect x="2" y="2" width="1" height="4" fill="#34D399" />
-        <rect x="1" y="6" width="3" height="8" fill="#D4D4D8" />
-        <rect x="4" y="8" width="6" height="6" fill="#A1A1AA" />
-        <rect x="11" y="2" width="1" height="4" fill="#34D399" />
-        <rect x="10" y="6" width="3" height="8" fill="#D4D4D8" />
-        <rect x="6" y="10" width="2" height="4" fill="#18181B" />
+        <rect x="1" y="6" width="3" height="12" fill="#D4D4D8" />
+        <rect x="4" y="10" width="7" height="8" fill="#A1A1AA" />
+        <rect x="12" y="2" width="1" height="4" fill="#34D399" />
+        <rect x="11" y="6" width="3" height="12" fill="#D4D4D8" />
+        <rect x="6" y="13" width="3" height="5" fill="#18181B" />
       </g>
 
-      {/* Active Vertical Altimeter Drop-Line */}
-      <line
-        x1={active.x}
-        y1={active.y}
-        x2={active.x}
-        y2="112"
-        stroke={active.color}
-        strokeWidth="1"
-        strokeDasharray="2 2"
-        opacity="0.75"
-      />
-
-      {/* Interactive Elevation Nodes */}
-      {(Object.keys(nodes) as JourneyStopId[]).map((id) => {
-        const n = nodes[id]
-        const isActive = id === activeStop
+      {/* === INTERACTIVE CAMP MARKERS (Everest Triangle ▲ Pins + Callouts) === */}
+      {camps.map((c) => {
+        const isActive = c.id === activeStop
+        const isReached = STOP_FRACTIONS[c.id] <= progress + 0.01
         return (
           <g
-            key={id}
-            onClick={() => onSelectStop?.(id)}
+            key={c.id}
+            onClick={() => onSelectStop?.(c.id)}
             className="cursor-pointer"
           >
-            {/* Larger invisible hit target */}
-            <rect x={n.x - 14} y={n.y - 16} width="28" height="32" fill="transparent" />
+            {/* Generous hit target */}
+            <circle cx={c.x} cy={c.y} r="15" fill="transparent" />
 
-            {/* Outer glow ring for active node */}
+            {/* Subtle pulsing halo on active camp */}
             {isActive && (
-              <rect
-                x={n.x - 5}
-                y={n.y - 5}
-                width="10"
-                height="10"
-                fill="none"
-                stroke={n.color}
-                strokeWidth="1.5"
+              <circle
+                cx={c.x}
+                cy={c.y}
+                r="7"
+                fill={c.color}
+                opacity="0.22"
               />
             )}
 
-            {/* Node square */}
-            <rect
-              x={n.x - 3}
-              y={n.y - 3}
-              width="6"
-              height="6"
-              fill={isActive ? n.color : '#18181B'}
-              stroke={isActive ? '#FAFAFA' : '#A1A1AA'}
+            {/* Classic Expedition Camp Triangle (▲) */}
+            <polygon
+              points={`${c.x},${c.y - 4.5} ${c.x - 4.5},${c.y + 3.5} ${c.x + 4.5},${c.y + 3.5}`}
+              fill={isActive ? c.color : isReached ? '#F59E0B' : '#27272A'}
+              stroke={isActive ? '#FAFAFA' : '#FDE68A'}
               strokeWidth="1"
             />
 
-            {/* Bottom baseline city + altitude micro-stamp */}
-            <text
-              x={n.x}
-              y="119"
-              textAnchor="middle"
-              fill={isActive ? '#FAFAFA' : '#71717A'}
-              fontSize="4.6"
-              fontFamily="monospace"
-            >
-              {n.alt}
-            </text>
+            {/* Crisp Expedition Callout Label (Camp Tag + City + Altitude) */}
+            <g transform={`translate(${c.x + c.labelDx}, ${c.y + c.labelDy})`}>
+              <text
+                x="0"
+                y="0"
+                textAnchor="middle"
+                fill={isActive ? '#FDE047' : '#A1A1AA'}
+                fontSize="4.2"
+                fontFamily="monospace"
+                fontWeight="bold"
+              >
+                {c.campTag} · {c.alt}
+              </text>
+              <text
+                x="0"
+                y="6"
+                textAnchor="middle"
+                fill={isActive ? '#FAFAFA' : '#CBD5E1'}
+                fontSize="5"
+                fontFamily="monospace"
+                fontWeight="bold"
+              >
+                {c.name}
+              </text>
+            </g>
           </g>
         )
       })}
+
+      {/* === PATH-FOLLOWING PIXEL MOUNTAINEER (Walks smoothly along every switchback!) === */}
+      <g
+        transform={`translate(${hikerPos.x}, ${hikerPos.y - 12}) scale(${hikerPos.facingLeft ? -1 : 1}, 1)`}
+      >
+        <g transform={`translate(-5, ${walking && strideFrame === 1 ? -1 : 0})`}>
+          {/* Alpine Pack */}
+          <rect x="0" y="3" width="3" height="5" fill="#F59E0B" />
+          <rect x="0" y="4" width="2" height="2" fill="#FDE047" />
+          {/* Red Beanie & Head */}
+          <rect x="3" y="0" width="4" height="2" fill="#EF4444" />
+          <rect x="3" y="2" width="4" height="3" fill="#F5CBA7" />
+          <rect x="6" y="3" width="1" height="1" fill="#09090B" />
+          {/* Parka */}
+          <rect x="3" y="5" width="4" height="4" fill="#38BDF8" />
+          {/* Alternating Stride Legs */}
+          {walking && strideFrame === 1 ? (
+            <>
+              <rect x="2" y="9" width="2" height="3" fill="#1E293B" />
+              <rect x="6" y="9" width="2" height="3" fill="#1E293B" />
+            </>
+          ) : (
+            <>
+              <rect x="3" y="9" width="2" height="3" fill="#1E293B" />
+              <rect x="5" y="9" width="2" height="3" fill="#1E293B" />
+            </>
+          )}
+          {/* Ice Axe / Trekking Pole */}
+          <rect x="7" y="6" width="1" height="2" fill="#E4E4E7" />
+          <rect x="8" y="8" width="1" height="4" fill="#E4E4E7" />
+        </g>
+      </g>
     </svg>
   )
 }
