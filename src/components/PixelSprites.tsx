@@ -200,7 +200,7 @@ export const MathematicalBridgeBackdrop: React.FC<{
       <rect x="106" y="34" width="10" height="2" fill="#8C623E" />
       <rect x="116" y="36" width="8" height="2" fill="#785233" />
 
-      {/* Sir Isaac Newton Pixel Cameo on the Crest (White Powdered Wig + Red Apple!) */}
+      {/* Sir Isaac Newton Pixel Cameo on the Crest (White Powdered Wig + Red Apple; takes a bite on click!) */}
       <g aria-label="Sir Isaac Newton with a white wig and red apple on the Mathematical Bridge">
         {/* Crisp white Georgian powdered wig (high contrast against dark & day skies!) */}
         <rect x="77" y="13" width="6" height="2" fill="#F4F4F5" />
@@ -213,10 +213,22 @@ export const MathematicalBridgeBackdrop: React.FC<{
         {/* Georgian coat + crisp white cravat */}
         <rect x="77" y="18" width="6" height="6" fill="#273449" />
         <rect x="79" y="18" width="2" height="3" fill="#FAFAFA" />
-        {/* Extended hand holding the iconic bright red apple + tiny green leaf */}
-        <rect x="83" y="19" width="2" height="1" fill="#E5A97C" />
-        <rect x="85" y={highlightTruss ? 21 : 17} width="2" height="2" fill="#EF4444" />
-        <rect x="86" y={highlightTruss ? 20 : 16} width="1" height="1" fill="#22C55E" />
+        {/* Extended arm & apple: raised to mouth with a crisp bite taken out when clicked! */}
+        {highlightTruss ? (
+          <>
+            <rect x="82" y="18" width="2" height="1" fill="#E5A97C" />
+            {/* Bitten red apple with exposed cream flesh on the left edge */}
+            <rect x="82" y="16" width="1" height="2" fill="#FEF3C7" />
+            <rect x="83" y="16" width="2" height="2" fill="#EF4444" />
+            <rect x="83" y="15" width="1" height="1" fill="#22C55E" />
+          </>
+        ) : (
+          <>
+            <rect x="83" y="19" width="2" height="1" fill="#E5A97C" />
+            <rect x="85" y="17" width="2" height="2" fill="#EF4444" />
+            <rect x="86" y="16" width="1" height="1" fill="#22C55E" />
+          </>
+        )}
       </g>
 
       {/* Upper handrail arch */}
@@ -697,22 +709,22 @@ export const AbbeyRoadDivider: React.FC<{ sunny?: boolean; className?: string }>
     className={`pixel-art w-full max-w-[360px] h-auto overflow-visible ${className}`}
     aria-label="Abbey Road pixel crosswalk Easter egg"
   >
-    {/* Rising Pixel Sun ("Here Comes the Sun") */}
+    {/* Rising Pixel Sun ("Here Comes the Sun"): compact and elevated above the crosswalk */}
     {sunny && (
-      <g transform="translate(136, -2)">
-        {/* Golden rays */}
-        <rect x="7" y="-2" width="2" height="3" fill="#FDE047" />
-        <rect x="7" y="15" width="2" height="3" fill="#FDE047" />
-        <rect x="-2" y="7" width="3" height="2" fill="#FDE047" />
-        <rect x="15" y="7" width="3" height="2" fill="#FDE047" />
-        <rect x="1" y="1" width="2" height="2" fill="#FACC15" />
-        <rect x="13" y="1" width="2" height="2" fill="#FACC15" />
-        <rect x="1" y="13" width="2" height="2" fill="#FACC15" />
-        <rect x="13" y="13" width="2" height="2" fill="#FACC15" />
-        {/* Sun core */}
-        <rect x="4" y="3" width="8" height="10" fill="#F59E0B" />
-        <rect x="3" y="4" width="10" height="8" fill="#FACC15" />
-        <rect x="5" y="5" width="6" height="6" fill="#FEF08A" />
+      <g transform="translate(148, -5)">
+        {/* Crisp tiny rays */}
+        <rect x="4" y="-2" width="1" height="2" fill="#FDE047" />
+        <rect x="4" y="9" width="1" height="2" fill="#FDE047" />
+        <rect x="-2" y="4" width="2" height="1" fill="#FDE047" />
+        <rect x="9" y="4" width="2" height="1" fill="#FDE047" />
+        <rect x="0" y="0" width="1" height="1" fill="#FACC15" />
+        <rect x="8" y="0" width="1" height="1" fill="#FACC15" />
+        <rect x="0" y="8" width="1" height="1" fill="#FACC15" />
+        <rect x="8" y="8" width="1" height="1" fill="#FACC15" />
+        {/* Compact sun core */}
+        <rect x="2" y="1" width="5" height="7" fill="#F59E0B" />
+        <rect x="1" y="2" width="7" height="5" fill="#FACC15" />
+        <rect x="3" y="3" width="3" height="3" fill="#FEF08A" />
       </g>
     )}
 
@@ -2960,27 +2972,30 @@ export const PixelElevationProfile: React.FC<{
         <rect x="202" y="120" width="24" height="4" fill="#E2E8F0" />
       </g>
 
-      {/* Subtle Cartographic Ridge Labels (National Geographic style) */}
-      <text x="20" y="72" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.65">
-        Kumaon Ridge
+      {/* Accurate Geographic Region Labels */}
+      <text x="16" y="72" fill="#94A3B8" fontSize="4.4" fontStyle="italic" fontFamily="serif" opacity="0.65">
+        Kumaon Himalayas
       </text>
-      <text x="122" y="136" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
-        Deccan Valley
+      <text x="118" y="136" fill="#94A3B8" fontSize="4.4" fontStyle="italic" fontFamily="serif" opacity="0.6">
+        Deccan Plateau
       </text>
-      <text x="196" y="96" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
+      <text x="196" y="96" fill="#94A3B8" fontSize="4.4" fontStyle="italic" fontFamily="serif" opacity="0.6">
         Mysore Plateau
       </text>
-      <text x="292" y="148" fill="#94A3B8" fontSize="4.6" fontStyle="italic" fontFamily="serif" opacity="0.6">
-        Fenland Basin
+      <text x="302" y="148" fill="#94A3B8" fontSize="4.4" fontStyle="italic" fontFamily="serif" opacity="0.6">
+        The Fens
       </text>
 
-      {/* Tiny Cartographic Compass Stamp (Top Right) */}
-      <g transform="translate(346, 14)" opacity="0.6">
-        <rect x="7" y="0" width="1" height="11" fill="#E4E4E7" />
-        <rect x="2" y="5" width="11" height="1" fill="#E4E4E7" />
-        <polygon points="7.5,0 5.5,4 9.5,4" fill="#F59E0B" />
-        <text x="7.5" y="17" textAnchor="middle" fill="#A1A1AA" fontSize="4.5" fontFamily="monospace">
-          N
+      {/* Accurate Elevation Scale Indicator (Top Right: replaces geographic compass on a chronological traverse) */}
+      <g transform="translate(340, 12)" opacity="0.65">
+        <text x="16" y="4" textAnchor="middle" fill="#A1A1AA" fontSize="3.8" fontFamily="monospace">
+          2,084M
+        </text>
+        <rect x="15.5" y="6" width="1" height="13" fill="#71717A" />
+        <polygon points="16,5 14,8 18,8" fill="#F59E0B" />
+        <polygon points="16,20 14,17 18,17" fill="#10B981" />
+        <text x="16" y="25" textAnchor="middle" fill="#A1A1AA" fontSize="3.8" fontFamily="monospace">
+          6M
         </text>
       </g>
 

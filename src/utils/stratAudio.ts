@@ -943,7 +943,7 @@ export function playSnowCrunch(steps = 2) {
 }
 
 /**
- * Mathematical Bridge / Newton Myth: soft apple drop + hollow oak timber knock
+ * Mathematical Bridge / Newton Myth: crisp juicy apple bite crunch
  */
 export function playAppleDrop() {
   if (soundMuted) return
@@ -957,32 +957,38 @@ export function playAppleDrop() {
     const ctx = audioCtx
     const now = ctx.currentTime
 
-    // Two organic bounces on hollow oak timber (main drop + tiny bounce 120ms later)
-    const hits = [
-      { offset: 0.02, amp: 0.075, f1: 310, f2: 680 },
-      { offset: 0.14, amp: 0.028, f1: 350, f2: 740 },
-    ]
+    // Crisp apple-skin snap + juicy flesh crunch (short high-mid bandpass noise burst)
+    const dur = 0.13
+    const len = Math.floor(ctx.sampleRate * dur)
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+    const data = buf.getChannelData(0)
+    for (let i = 0; i < len; i++) {
+      const p = i / len
+      // Sharp initial skin snap followed by crisp cellular crunch
+      const env = p < 0.18 ? p / 0.18 : Math.pow(1 - (p - 0.18) / 0.82, 1.5)
+      const snap = p < 0.25 ? 1.3 : 0.75 + 0.25 * Math.sin(i * 0.08)
+      data[i] = (Math.random() * 2 - 1) * env * snap
+    }
 
-    hits.forEach(({ offset, amp, f1, f2 }) => {
-      const t = now + offset
-      ;[f1, f2].forEach((freq, idx) => {
-        const osc = ctx.createOscillator()
-        const gain = ctx.createGain()
-        osc.type = idx === 0 ? 'triangle' : 'sine'
-        osc.frequency.setValueAtTime(freq, t)
-        osc.frequency.exponentialRampToValueAtTime(freq * 0.58, t + 0.055)
+    const src = ctx.createBufferSource()
+    src.buffer = buf
 
-        const level = idx === 0 ? amp : amp * 0.45
-        gain.gain.setValueAtTime(0.001, t)
-        gain.gain.linearRampToValueAtTime(level, t + 0.005)
-        gain.gain.exponentialRampToValueAtTime(0.0006, t + 0.065)
+    const bp = ctx.createBiquadFilter()
+    bp.type = 'bandpass'
+    bp.frequency.setValueAtTime(2400, now)
+    bp.frequency.exponentialRampToValueAtTime(1400, now + dur)
+    bp.Q.setValueAtTime(1.1, now)
 
-        osc.connect(gain)
-        gain.connect(ctx.destination)
-        osc.start(t)
-        osc.stop(t + 0.075)
-      })
-    })
+    const gain = ctx.createGain()
+    gain.gain.setValueAtTime(0.001, now)
+    gain.gain.linearRampToValueAtTime(0.095, now + 0.015)
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + dur)
+
+    src.connect(bp)
+    bp.connect(gain)
+    gain.connect(ctx.destination)
+    src.start(now)
+    src.stop(now + dur + 0.01)
   } catch {
     // Ignore audio errors
   }
