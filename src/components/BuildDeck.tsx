@@ -183,7 +183,7 @@ export const BuildDeck: React.FC = () => {
         <div className="md:col-span-7 flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6">
           <div>
             {/* Top Identity Row */}
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
                   <ProjectSprite sprite={activeProject.sprite} className="h-9 w-9" />

@@ -2668,13 +2668,69 @@ export type JourneyStopId = 'nainital' | 'hyderabad' | 'groww' | 'jiohotstar' | 
 const EXPEDITION_PATH =
   'M 54 34 C 74 36, 78 52, 66 64 C 54 76, 86 86, 114 96 C 136 104, 152 84, 166 72 C 180 60, 198 66, 212 72 C 228 78, 242 64, 256 64 C 274 64, 282 86, 294 102 C 304 114, 316 118, 330 118'
 
-const STOP_FRACTIONS: Record<JourneyStopId, number> = {
+const INITIAL_STOP_FRACTIONS: Record<JourneyStopId, number> = {
   nainital: 0.0,
-  hyderabad: 0.31,
-  groww: 0.52,
-  jiohotstar: 0.72,
+  hyderabad: 0.3,
+  groww: 0.51,
+  jiohotstar: 0.75,
   cambridge: 1.0,
 }
+
+const CAMP_META: Array<{
+  id: JourneyStopId
+  campTag: string
+  name: string
+  alt: string
+  color: string
+  labelDx: number
+  labelDy: number
+}> = [
+  {
+    id: 'nainital',
+    campTag: 'SUMMIT',
+    name: 'NAINITAL',
+    alt: '2,084m',
+    color: '#38BDF8',
+    labelDx: 36,
+    labelDy: -14,
+  },
+  {
+    id: 'hyderabad',
+    campTag: 'CAMP III',
+    name: 'HYDERABAD',
+    alt: '542m',
+    color: '#F59E0B',
+    labelDx: 0,
+    labelDy: 20,
+  },
+  {
+    id: 'groww',
+    campTag: 'CAMP II',
+    name: 'GROWW',
+    alt: '920m',
+    color: '#34D399',
+    labelDx: 0,
+    labelDy: -18,
+  },
+  {
+    id: 'jiohotstar',
+    campTag: 'CAMP I',
+    name: 'JIOHOTSTAR',
+    alt: '920m',
+    color: '#818CF8',
+    labelDx: 4,
+    labelDy: -18,
+  },
+  {
+    id: 'cambridge',
+    campTag: 'BASE CAMP',
+    name: 'CAMBRIDGE',
+    alt: '6m',
+    color: '#10B981',
+    labelDx: -16,
+    labelDy: 18,
+  },
+]
 
 export const PixelElevationProfile: React.FC<{
   activeStop: JourneyStopId
@@ -2684,12 +2740,19 @@ export const PixelElevationProfile: React.FC<{
 }> = ({ activeStop, hiking = false, onSelectStop, className = '' }) => {
   const pathRef = React.useRef<SVGPathElement | null>(null)
   const animRef = React.useRef<{ progress: number; rafId: number }>({
-    progress: STOP_FRACTIONS[activeStop],
+    progress: INITIAL_STOP_FRACTIONS[activeStop],
     rafId: 0,
   })
 
   const [pathLen, setPathLen] = React.useState(420)
-  const [progress, setProgress] = React.useState(STOP_FRACTIONS[activeStop])
+  const [progress, setProgress] = React.useState(INITIAL_STOP_FRACTIONS[activeStop])
+  const [campCoords, setCampCoords] = React.useState<Record<JourneyStopId, { x: number; y: number }>>({
+    nainital: { x: 54, y: 34 },
+    hyderabad: { x: 114, y: 96 },
+    groww: { x: 174, y: 68 },
+    jiohotstar: { x: 256, y: 64 },
+    cambridge: { x: 330, y: 118 },
+  })
   const [hikerPos, setHikerPos] = React.useState<{ x: number; y: number; facingLeft: boolean }>({
     x: 330,
     y: 118,
@@ -2698,12 +2761,20 @@ export const PixelElevationProfile: React.FC<{
   const [strideFrame, setStrideFrame] = React.useState(0)
   const [isMoving, setIsMoving] = React.useState(false)
 
-  // Sync initial path length and hiker position on mount
+  // Compute exact (x, y) coordinates for every camp directly from the SVG path so hiker & camps align 0.0px!
   React.useEffect(() => {
     const pathEl = pathRef.current
     if (!pathEl) return
     const total = pathEl.getTotalLength()
     setPathLen(total)
+
+    const exactCoords = {} as Record<JourneyStopId, { x: number; y: number }>
+    ;(Object.keys(INITIAL_STOP_FRACTIONS) as JourneyStopId[]).forEach((id) => {
+      const p = pathEl.getPointAtLength(total * INITIAL_STOP_FRACTIONS[id])
+      exactCoords[id] = { x: p.x, y: p.y }
+    })
+    setCampCoords(exactCoords)
+
     const pt = pathEl.getPointAtLength(total * animRef.current.progress)
     setHikerPos({ x: pt.x, y: pt.y, facingLeft: false })
   }, [])
@@ -2715,7 +2786,7 @@ export const PixelElevationProfile: React.FC<{
     const total = pathEl.getTotalLength()
     setPathLen(total)
 
-    const target = STOP_FRACTIONS[activeStop]
+    const target = INITIAL_STOP_FRACTIONS[activeStop]
     const start = animRef.current.progress
     const delta = target - start
 
@@ -2758,6 +2829,10 @@ export const PixelElevationProfile: React.FC<{
       if (t < 1) {
         animRef.current.rafId = requestAnimationFrame(step)
       } else {
+        const finalPt = pathEl.getPointAtLength(total * target)
+        animRef.current.progress = target
+        setProgress(target)
+        setHikerPos((prev) => ({ ...prev, x: finalPt.x, y: finalPt.y }))
         setIsMoving(false)
       }
     }
@@ -2768,73 +2843,11 @@ export const PixelElevationProfile: React.FC<{
     }
   }, [activeStop])
 
-  const camps: Array<{
-    id: JourneyStopId
-    x: number
-    y: number
-    campTag: string
-    name: string
-    alt: string
-    color: string
-    labelDx: number
-    labelDy: number
-  }> = [
-    {
-      id: 'nainital',
-      x: 54,
-      y: 34,
-      campTag: 'SUMMIT',
-      name: 'NAINITAL',
-      alt: '2,084m',
-      color: '#38BDF8',
-      labelDx: 36,
-      labelDy: -14,
-    },
-    {
-      id: 'hyderabad',
-      x: 114,
-      y: 96,
-      campTag: 'CAMP III',
-      name: 'HYDERABAD',
-      alt: '542m',
-      color: '#F59E0B',
-      labelDx: 0,
-      labelDy: 22,
-    },
-    {
-      id: 'groww',
-      x: 174,
-      y: 68,
-      campTag: 'CAMP II',
-      name: 'GROWW',
-      alt: '920m',
-      color: '#34D399',
-      labelDx: 0,
-      labelDy: -18,
-    },
-    {
-      id: 'jiohotstar',
-      x: 256,
-      y: 64,
-      campTag: 'CAMP I',
-      name: 'JIOHOTSTAR',
-      alt: '920m',
-      color: '#818CF8',
-      labelDx: 6,
-      labelDy: -18,
-    },
-    {
-      id: 'cambridge',
-      x: 330,
-      y: 118,
-      campTag: 'BASE CAMP',
-      name: 'CAMBRIDGE',
-      alt: '6m',
-      color: '#10B981',
-      labelDx: -14,
-      labelDy: 18,
-    },
-  ]
+  const camps = CAMP_META.map((meta) => ({
+    ...meta,
+    x: campCoords[meta.id].x,
+    y: campCoords[meta.id].y,
+  }))
 
   const walking = isMoving || hiking
 
@@ -2975,7 +2988,7 @@ export const PixelElevationProfile: React.FC<{
       {/* === INTERACTIVE CAMP MARKERS (Everest Triangle ▲ Pins + Callouts) === */}
       {camps.map((c) => {
         const isActive = c.id === activeStop
-        const isReached = STOP_FRACTIONS[c.id] <= progress + 0.01
+        const isReached = INITIAL_STOP_FRACTIONS[c.id] <= progress + 0.01
         return (
           <g
             key={c.id}

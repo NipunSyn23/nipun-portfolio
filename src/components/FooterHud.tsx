@@ -56,8 +56,8 @@ export const FooterHud: React.FC<{
 
   return (
     <footer id="footer-hud" className="mt-6 border-t border-[var(--border-subtle)] pt-8 pb-14">
-      {/* Interactive Footer Strip: Rafa 14x Clay Forehand + QCBC Rowing (transforms into Hay Cart on Leap of Faith!) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+      {/* Interactive Footer Strip: Rafa 14x Clay Forehand + Ted Lasso BELIEVE (extra mobile gap for perched Hay Cart) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-4 mb-8">
         <button
           type="button"
           onClick={handleRafaRally}

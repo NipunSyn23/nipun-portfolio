@@ -138,6 +138,13 @@
     .seg-grid.four {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+    @media (max-width: 480px) {
+      .seg-grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .topbar { padding: 12px 14px; }
+      .wrap { padding: 20px 14px 48px; }
+    }
     .opt-btn {
       text-align: left;
       padding: 9px 11px;
@@ -174,8 +181,10 @@
     }
     .stage-label {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 6px 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 10px;
       letter-spacing: 0.08em;
