@@ -2735,7 +2735,7 @@ const CAMP_META: Array<{
   },
   {
     id: 'hyderabad',
-    campTag: 'CAMP III',
+    campTag: 'VALLEY',
     name: 'HYDERABAD',
     alt: '542m',
     color: '#F59E0B',
@@ -2744,7 +2744,7 @@ const CAMP_META: Array<{
   },
   {
     id: 'groww',
-    campTag: 'CAMP II',
+    campTag: 'RIDGE',
     name: 'GROWW',
     alt: '920m',
     color: '#34D399',
@@ -2753,7 +2753,7 @@ const CAMP_META: Array<{
   },
   {
     id: 'jiohotstar',
-    campTag: 'CAMP I',
+    campTag: 'TRAVERSE',
     name: 'JIOHOTSTAR',
     alt: '920m',
     color: '#818CF8',
@@ -2762,7 +2762,7 @@ const CAMP_META: Array<{
   },
   {
     id: 'cambridge',
-    campTag: 'BASE CAMP',
+    campTag: 'SEA LEVEL',
     name: 'CAMBRIDGE',
     alt: '6m',
     color: '#10B981',
