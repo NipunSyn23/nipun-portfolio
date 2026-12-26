@@ -2594,6 +2594,223 @@ export const PixelCdDisc: React.FC<{
 
 export type JourneyStopId = 'nainital' | 'hyderabad' | 'groww' | 'jiohotstar' | 'cambridge'
 
+/**
+ * 2,084m to 6m: Topographic Pixel Elevation Profile
+ * Maps Nipun's real-world altitude descent:
+ * Nainital (2,084m) -> BITS Hyderabad (542m) -> Groww BLR (920m) -> JioHotstar BLR (920m) -> Cambridge (6m)
+ */
+export const PixelElevationProfile: React.FC<{
+  activeStop: JourneyStopId
+  onSelectStop?: (id: JourneyStopId) => void
+  className?: string
+}> = ({ activeStop, onSelectStop, className = '' }) => {
+  const nodes: Record<
+    JourneyStopId,
+    { x: number; y: number; alt: string; label: string; color: string }
+  > = {
+    nainital: { x: 46, y: 26, alt: '2,084m', label: 'NAINITAL', color: '#38BDF8' },
+    hyderabad: { x: 118, y: 80, alt: '542m', label: 'HYDERABAD', color: '#F59E0B' },
+    groww: { x: 186, y: 66, alt: '920m', label: 'GROWW', color: '#34D399' },
+    jiohotstar: { x: 244, y: 66, alt: '920m', label: 'JIOHOTSTAR', color: '#818CF8' },
+    cambridge: { x: 318, y: 100, alt: '6m', label: 'CAMBRIDGE', color: '#10B981' },
+  }
+
+  const active = nodes[activeStop]
+
+  // Crisp stepped ridge points from left edge -> 5 cities -> right edge
+  const ridgePoints =
+    '14,34 30,28 46,26 64,40 82,58 100,74 118,80 144,76 168,70 186,66 216,66 244,66 270,78 294,94 318,100 348,100'
+  const fillPoints = `14,112 ${ridgePoints} 348,112`
+
+  return (
+    <svg
+      viewBox="0 0 360 124"
+      className={`pixel-art w-full h-auto block select-none ${className}`}
+      role="img"
+      aria-label="Topographic elevation profile from Nainital at 2,084 meters to Cambridge at 6 meters"
+    >
+      <defs>
+        <linearGradient id="topo-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.22" />
+          <stop offset="55%" stopColor="#34D399" stopOpacity="0.10" />
+          <stop offset="100%" stopColor="#09090B" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+
+      {/* Deep Obsidian Topo Canvas */}
+      <rect x="0" y="0" width="360" height="124" fill="#09090B" />
+
+      {/* Horizontal Altitude Grid Lines (2000m, 1000m, 0m) */}
+      {[
+        { y: 28, label: '2000M' },
+        { y: 64, label: '1000M' },
+        { y: 100, label: '0M' },
+      ].map((g) => (
+        <g key={g.label}>
+          <line
+            x1="28"
+            y1={g.y}
+            x2="352"
+            y2={g.y}
+            stroke="#27272A"
+            strokeWidth="1"
+            strokeDasharray="2 3"
+          />
+          <text
+            x="6"
+            y={g.y + 2}
+            fill="#52525B"
+            fontSize="4.5"
+            fontFamily="monospace"
+          >
+            {g.label}
+          </text>
+        </g>
+      ))}
+
+      {/* Subtle Pixel Contour Strata */}
+      <polyline
+        points="14,48 46,42 82,68 118,90 186,78 244,78 294,102 348,106"
+        fill="none"
+        stroke="#27272A"
+        strokeWidth="1"
+        opacity="0.7"
+      />
+      <polyline
+        points="14,62 46,56 82,80 118,98 186,88 244,88 294,108 348,110"
+        fill="none"
+        stroke="#18181B"
+        strokeWidth="1"
+        opacity="0.9"
+      />
+
+      {/* Elevation Area Fill */}
+      <polygon points={fillPoints} fill="url(#topo-fill)" />
+
+      {/* Crisp Ridge Line */}
+      <polyline
+        points={ridgePoints}
+        fill="none"
+        stroke="#E4E4E7"
+        strokeWidth="1.5"
+        strokeLinejoin="miter"
+      />
+
+      {/* === TINY PIXEL LANDMARKS AT EACH ELEVATION === */}
+
+      {/* 1. Nainital (2,084m): Himalayan pines on the peak */}
+      <g transform="translate(39, 12)">
+        <rect x="3" y="2" width="2" height="2" fill="#38BDF8" />
+        <rect x="2" y="4" width="4" height="2" fill="#0EA5E9" />
+        <rect x="1" y="6" width="6" height="3" fill="#0284C7" />
+        <rect x="3" y="9" width="2" height="3" fill="#78350F" />
+        <rect x="9" y="4" width="2" height="2" fill="#38BDF8" />
+        <rect x="8" y="6" width="4" height="3" fill="#0EA5E9" />
+        <rect x="9" y="9" width="2" height="3" fill="#78350F" />
+      </g>
+
+      {/* 2. BITS Hyderabad (542m): Campus dome & pillars */}
+      <g transform="translate(111, 67)">
+        <rect x="5" y="2" width="4" height="2" fill="#F59E0B" />
+        <rect x="3" y="4" width="8" height="3" fill="#D97706" />
+        <rect x="2" y="7" width="10" height="4" fill="#A1A1AA" />
+        <rect x="4" y="8" width="2" height="3" fill="#18181B" />
+        <rect x="8" y="8" width="2" height="3" fill="#18181B" />
+      </g>
+
+      {/* 3. Groww BLR (920m): Ascending fintech bars */}
+      <g transform="translate(179, 53)">
+        <rect x="2" y="8" width="2" height="3" fill="#10B981" />
+        <rect x="5" y="5" width="2" height="6" fill="#34D399" />
+        <rect x="8" y="2" width="3" height="9" fill="#6EE7B7" />
+      </g>
+
+      {/* 4. JioHotstar BLR (920m): Streaming signal tower */}
+      <g transform="translate(238, 52)">
+        <rect x="5" y="3" width="2" height="9" fill="#818CF8" />
+        <rect x="3" y="10" width="6" height="2" fill="#6366F1" />
+        <rect x="2" y="3" width="2" height="2" fill="#A5B4FC" />
+        <rect x="8" y="3" width="2" height="2" fill="#A5B4FC" />
+        <rect x="5" y="1" width="2" height="2" fill="#E0E7FF" />
+      </g>
+
+      {/* 5. Cambridge (6m): Gothic college spires */}
+      <g transform="translate(311, 84)">
+        <rect x="2" y="2" width="1" height="4" fill="#34D399" />
+        <rect x="1" y="6" width="3" height="8" fill="#D4D4D8" />
+        <rect x="4" y="8" width="6" height="6" fill="#A1A1AA" />
+        <rect x="11" y="2" width="1" height="4" fill="#34D399" />
+        <rect x="10" y="6" width="3" height="8" fill="#D4D4D8" />
+        <rect x="6" y="10" width="2" height="4" fill="#18181B" />
+      </g>
+
+      {/* Active Vertical Altimeter Drop-Line */}
+      <line
+        x1={active.x}
+        y1={active.y}
+        x2={active.x}
+        y2="112"
+        stroke={active.color}
+        strokeWidth="1"
+        strokeDasharray="2 2"
+        opacity="0.75"
+      />
+
+      {/* Interactive Elevation Nodes */}
+      {(Object.keys(nodes) as JourneyStopId[]).map((id) => {
+        const n = nodes[id]
+        const isActive = id === activeStop
+        return (
+          <g
+            key={id}
+            onClick={() => onSelectStop?.(id)}
+            className="cursor-pointer"
+          >
+            {/* Larger invisible hit target */}
+            <rect x={n.x - 14} y={n.y - 16} width="28" height="32" fill="transparent" />
+
+            {/* Outer glow ring for active node */}
+            {isActive && (
+              <rect
+                x={n.x - 5}
+                y={n.y - 5}
+                width="10"
+                height="10"
+                fill="none"
+                stroke={n.color}
+                strokeWidth="1.5"
+              />
+            )}
+
+            {/* Node square */}
+            <rect
+              x={n.x - 3}
+              y={n.y - 3}
+              width="6"
+              height="6"
+              fill={isActive ? n.color : '#18181B'}
+              stroke={isActive ? '#FAFAFA' : '#A1A1AA'}
+              strokeWidth="1"
+            />
+
+            {/* Bottom baseline city + altitude micro-stamp */}
+            <text
+              x={n.x}
+              y="119"
+              textAnchor="middle"
+              fill={isActive ? '#FAFAFA' : '#71717A'}
+              fontSize="4.6"
+              fontFamily="monospace"
+            >
+              {n.alt}
+            </text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
 const STOP_BOAT_X: Record<JourneyStopId, number> = {
   nainital: 28,
   hyderabad: 86,
