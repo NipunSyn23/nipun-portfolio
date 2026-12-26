@@ -8,6 +8,7 @@ interface JourneyStop {
   version: string
   city: string
   altitude: string
+  delta: string
   place: string
   role: string
   summary: string
@@ -20,6 +21,7 @@ const STOPS: JourneyStop[] = [
     version: 'v1.0',
     city: 'Nainital',
     altitude: '2,084m',
+    delta: 'START',
     place: "St. Joseph's College",
     role: 'Where it all started',
     summary:
@@ -31,6 +33,7 @@ const STOPS: JourneyStop[] = [
     version: 'v2.0',
     city: 'Hyderabad',
     altitude: '542m',
+    delta: '▼ 1,542m',
     place: 'BITS Pilani, Hyderabad',
     role: 'B.E. Civil Engineering · Minor in Data Science',
     summary:
@@ -42,6 +45,7 @@ const STOPS: JourneyStop[] = [
     version: 'v3.0',
     city: 'Bengaluru',
     altitude: '920m',
+    delta: '▲ 378m',
     place: 'Groww',
     role: 'Machine Learning Engineer 1 -> 2 (Promoted)',
     summary:
@@ -53,6 +57,7 @@ const STOPS: JourneyStop[] = [
     version: 'v3.5',
     city: 'Bengaluru',
     altitude: '920m',
+    delta: '→ 0m',
     place: 'JioHotstar',
     role: 'Machine Learning Engineer 2',
     summary:
@@ -64,6 +69,7 @@ const STOPS: JourneyStop[] = [
     version: 'v4.0',
     city: 'Cambridge',
     altitude: '6m',
+    delta: '▼ 914m',
     place: "Queens' College · Cambridge MBA",
     role: 'MBA Distinction Award Scholar',
     summary:
@@ -146,7 +152,7 @@ export const JourneyRiverSection: React.FC = () => {
 
         <div className="flex items-center gap-2.5">
           <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-mono-code text-[11px] text-[var(--ink-secondary)] tabular-nums">
-            ALT {current.altitude}
+            ALT {current.altitude} · {current.delta}
           </span>
           <button
             type="button"
