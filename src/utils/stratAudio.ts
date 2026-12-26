@@ -872,3 +872,118 @@ export function playDuoChime() {
     // Ignore audio errors
   }
 }
+
+/**
+ * Alpine Hike: realistic rhythmic boot-on-packed-snow footsteps (crunch... crunch...)
+ */
+export function playSnowCrunch(steps = 2) {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    for (let s = 0; s < steps; s++) {
+      const t = now + s * 0.28
+
+      // 1. Soft packed-snow boot weight thump
+      const thud = ctx.createOscillator()
+      const thudGain = ctx.createGain()
+      thud.type = 'sine'
+      thud.frequency.setValueAtTime(92, t)
+      thud.frequency.exponentialRampToValueAtTime(44, t + 0.08)
+      thudGain.gain.setValueAtTime(0.001, t)
+      thudGain.gain.linearRampToValueAtTime(0.032, t + 0.012)
+      thudGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.09)
+      thud.connect(thudGain)
+      thudGain.connect(ctx.destination)
+      thud.start(t)
+      thud.stop(t + 0.1)
+
+      // 2. Granular snow-crystal crunch (modulated bandpass noise)
+      const dur = 0.15
+      const len = Math.floor(ctx.sampleRate * dur)
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate)
+      const data = buf.getChannelData(0)
+      for (let i = 0; i < len; i++) {
+        // Subtle crystalline grain envelope
+        const env = Math.sin((i / len) * Math.PI)
+        const grain = 0.55 + 0.45 * Math.sin(i * 0.045 + s * 2.1)
+        data[i] = (Math.random() * 2 - 1) * env * grain
+      }
+
+      const src = ctx.createBufferSource()
+      src.buffer = buf
+
+      const bp = ctx.createBiquadFilter()
+      bp.type = 'bandpass'
+      bp.frequency.setValueAtTime(1900 + s * 160, t)
+      bp.frequency.exponentialRampToValueAtTime(3200, t + dur)
+      bp.Q.setValueAtTime(0.85, t)
+
+      const gain = ctx.createGain()
+      gain.gain.setValueAtTime(0.001, t)
+      gain.gain.linearRampToValueAtTime(0.065, t + 0.035)
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur)
+
+      src.connect(bp)
+      bp.connect(gain)
+      gain.connect(ctx.destination)
+      src.start(t)
+      src.stop(t + dur + 0.01)
+    }
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Mathematical Bridge / Newton Myth: soft apple drop + hollow oak timber knock
+ */
+export function playAppleDrop() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+
+    // Two organic bounces on hollow oak timber (main drop + tiny bounce 120ms later)
+    const hits = [
+      { offset: 0.02, amp: 0.075, f1: 310, f2: 680 },
+      { offset: 0.14, amp: 0.028, f1: 350, f2: 740 },
+    ]
+
+    hits.forEach(({ offset, amp, f1, f2 }) => {
+      const t = now + offset
+      ;[f1, f2].forEach((freq, idx) => {
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = idx === 0 ? 'triangle' : 'sine'
+        osc.frequency.setValueAtTime(freq, t)
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.58, t + 0.055)
+
+        const level = idx === 0 ? amp : amp * 0.45
+        gain.gain.setValueAtTime(0.001, t)
+        gain.gain.linearRampToValueAtTime(level, t + 0.005)
+        gain.gain.exponentialRampToValueAtTime(0.0006, t + 0.065)
+
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start(t)
+        osc.stop(t + 0.075)
+      })
+    })
+  } catch {
+    // Ignore audio errors
+  }
+}

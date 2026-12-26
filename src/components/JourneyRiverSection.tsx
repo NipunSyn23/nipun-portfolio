@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Play, Square } from 'lucide-react'
 import { PixelElevationProfile, type JourneyStopId } from './PixelSprites'
-import { playCdClick } from '../utils/stratAudio'
+import { playSnowCrunch } from '../utils/stratAudio'
 
 interface JourneyStop {
   id: JourneyStopId
@@ -91,7 +91,7 @@ export const JourneyRiverSection: React.FC = () => {
     clearTimers()
     setAutoPlaying(false)
     if (id === activeStop) return
-    playCdClick()
+    playSnowCrunch(2)
     setHiking(true)
     setActiveStop(id)
     const t = window.setTimeout(() => setHiking(false), 750)
@@ -110,14 +110,14 @@ export const JourneyRiverSection: React.FC = () => {
     setAutoPlaying(true)
     setHiking(true)
     setActiveStop('nainital')
-    playCdClick()
+    playSnowCrunch(2)
 
     const sequence: JourneyStopId[] = ['hyderabad', 'groww', 'jiohotstar', 'cambridge']
     sequence.forEach((stopId, idx) => {
       const t = window.setTimeout(() => {
         setHiking(true)
         setActiveStop(stopId)
-        playCdClick()
+        playSnowCrunch(2)
       }, (idx + 1) * 1650)
       timersRef.current.push(t)
     })
