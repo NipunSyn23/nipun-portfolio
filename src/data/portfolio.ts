@@ -1,10 +1,19 @@
-export type ProjectSpriteKey = 'readingmap' | 'podmind' | 'jobpilot' | 'youtube-notes'
+export type ProjectSpriteKey =
+  | 'readingmap'
+  | 'podmind'
+  | 'jobpilot'
+  | 'youtube-notes'
+  | 'subtext'
+
+export type ProjectCategory = 'web' | 'extension'
 
 export interface ProjectItem {
   id: string
   name: string
+  shortName: string
+  category: ProjectCategory
   tag: string
-  status: 'LIVE DEMO' | 'BETA' | 'CHROME EXT' | 'COMING SOON'
+  status: 'LIVE DEMO' | 'BETA' | 'CHROME EXT' | 'CHROME + SAFARI' | 'COMING SOON'
   sprite: ProjectSpriteKey
   tagline: string
   problem: string
@@ -101,6 +110,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'jobpilot',
     name: 'JobPilot',
+    shortName: 'JobPilot',
+    category: 'web',
     tag: 'WORKFLOW · CAREER',
     status: 'LIVE DEMO',
     sprite: 'jobpilot',
@@ -117,6 +128,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'podmind',
     name: 'PodMind',
+    shortName: 'PodMind',
+    category: 'web',
     tag: 'AI TOOL · PODCASTS',
     status: 'LIVE DEMO',
     sprite: 'podmind',
@@ -133,6 +146,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'readingmap',
     name: 'ReadingMap',
+    shortName: 'ReadingMap',
+    category: 'web',
     tag: 'WEB APP · READING',
     status: 'LIVE DEMO',
     sprite: 'readingmap',
@@ -147,8 +162,29 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#38BDF8',
   },
   {
+    id: 'subtext',
+    name: 'Subtext',
+    shortName: 'Subtext',
+    category: 'extension',
+    tag: 'EXTENSION · LANGUAGES',
+    status: 'CHROME + SAFARI',
+    sprite: 'subtext',
+    tagline: 'Passive Spanish immersion layered onto the web pages you already read.',
+    problem:
+      'Flashcards and daily streaks only go so far. Real fluency needs constant exposure in context without breaking your normal reading flow.',
+    tradeoff:
+      'Built it local-first with zero backend using Chrome on-device AI and an offline CEFR dictionary, trading cloud sync for instant speed and privacy.',
+    whatsNext: 'One-click Anki sync and expanding regional vocab packs beyond Spanish.',
+    stack: ['Local AI', 'Spanish', 'Anki Export'],
+    demoUrl: '',
+    repoUrl: 'https://github.com/NipunSyn23/subtext',
+    accentHex: '#F59E0B',
+  },
+  {
     id: 'youtube-study-notes',
     name: 'YouTube Study Notes',
+    shortName: 'YT Notes',
+    category: 'extension',
     tag: 'CHROME EXT · LEARNING',
     status: 'LIVE DEMO',
     sprite: 'youtube-notes',

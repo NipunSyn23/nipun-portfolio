@@ -558,6 +558,25 @@ export const ProjectSprite: React.FC<{ sprite: ProjectSpriteKey; className?: str
           <rect x="9" y="18" width="11" height="2" fill="#FAFAFA" />
         </svg>
       )
+    case 'subtext':
+      return (
+        <svg viewBox="0 0 24 24" className={`pixel-art ${className}`}>
+          {/* Back page/bubble (English source text) */}
+          <rect x="3" y="4" width="13" height="10" fill="#E4E4E7" />
+          <rect x="5" y="6" width="7" height="1" fill="#27272A" />
+          <rect x="5" y="8" width="9" height="1" fill="#71717A" />
+          <rect x="5" y="10" width="5" height="1" fill="#71717A" />
+          <rect x="4" y="14" width="2" height="2" fill="#E4E4E7" />
+          {/* Front immersion overlay bubble (Spanish amber) */}
+          <rect x="8" y="10" width="13" height="10" fill="#18181B" />
+          <rect x="9" y="11" width="11" height="8" fill="#F59E0B" />
+          {/* Crisp ñ / translation glyph inside */}
+          <rect x="11" y="13" width="3" height="1" fill="#18181B" />
+          <rect x="11" y="15" width="7" height="1" fill="#18181B" />
+          <rect x="11" y="17" width="5" height="1" fill="#FEF3C7" />
+          <rect x="18" y="19" width="2" height="2" fill="#F59E0B" />
+        </svg>
+      )
   }
 }
 
