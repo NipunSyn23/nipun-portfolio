@@ -1,30 +1,48 @@
-import React, { useEffect, useState } from 'react'
-import { ArrowUpRight, Layers, X, Clock } from 'lucide-react'
-import { PROJECTS, type ProjectItem } from '../data/portfolio'
+import React, { useMemo, useState } from 'react'
+import { ArrowUpRight, Github } from 'lucide-react'
+import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portfolio'
 import { ProjectSprite } from './PixelSprites'
 
-export const BuildDeck: React.FC = () => {
-  const [selected, setSelected] = useState<ProjectItem | null>(null)
+type FilterKey = 'all' | ProjectCategory
 
-  // Close PM Spec modal on Escape & lock background scroll
-  useEffect(() => {
-    if (!selected) return
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null)
+const FILTERS: { id: FilterKey; label: string }[] = [
+  { id: 'all', label: 'ALL' },
+  { id: 'web', label: 'WEB APPS' },
+  { id: 'extension', label: 'EXTENSIONS' },
+]
+
+export const BuildDeck: React.FC = () => {
+  const [filter, setFilter] = useState<FilterKey>('all')
+  const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id)
+
+  const visibleProjects = useMemo(
+    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
+    [filter],
+  )
+
+  const activeProject: ProjectItem =
+    visibleProjects.find((p) => p.id === selectedId) ?? visibleProjects[0] ?? PROJECTS[0]
+
+  const activeGlobalIndex = PROJECTS.findIndex((p) => p.id === activeProject.id) + 1
+  const hasDemo =
+    activeProject.demoUrl.startsWith('http') || activeProject.demoUrl.startsWith('/')
+
+  const handleFilterChange = (next: FilterKey) => {
+    setFilter(next)
+    const nextList = next === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === next)
+    if (nextList.length > 0 && !nextList.some((p) => p.id === selectedId)) {
+      setSelectedId(nextList[0].id)
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.body.style.overflow = prevOverflow
-      window.removeEventListener('keydown', onKeyDown)
-    }
-  }, [selected])
+  }
+
+  // Pad the 3-column inventory grid with 1 subtle empty slot when the last row isn't full
+  const remainder = visibleProjects.length % 3
+  const emptySlots = remainder === 0 ? 0 : 3 - remainder
 
   return (
     <section id="builds" className="py-10">
-      {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+      {/* Section Header + Compact Filter Pills */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <span className="font-pixel text-[11px] uppercase tracking-widest text-[var(--ink-muted)]">
             [01 // BUILD DECK]
@@ -33,205 +51,244 @@ export const BuildDeck: React.FC = () => {
             Things I’ve Built
           </h2>
         </div>
+
+        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter builds">
+          {FILTERS.map((f) => {
+            const count =
+              f.id === 'all'
+                ? PROJECTS.length
+                : PROJECTS.filter((p) => p.category === f.id).length
+            const isActive = filter === f.id
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleFilterChange(f.id)}
+                className={`inline-flex min-h-[30px] items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono-code text-[10px] tracking-wider transition-colors cursor-pointer ${
+                  isActive
+                    ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                <span>{f.label}</span>
+                <span className={isActive ? 'opacity-75' : 'opacity-60'}>{count}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
-      {/* Collector's Cartridge Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {PROJECTS.map((project, index) => (
-          <div
-            key={project.id}
-            role="button"
-            tabIndex={0}
-            onClick={() => setSelected(project)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                setSelected(project)
-              }
-            }}
-            className="group relative flex flex-col justify-between text-left rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer"
-          >
-            <div>
-            {/* Top row: Pixel Icon + Index & Status */}
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--border-strong)]">
-                <ProjectSprite
-                  sprite={project.sprite}
-                  className="mono-to-color h-9 w-9 transition-transform duration-200 group-hover:scale-110"
-                />
-              </div>
-              <div className="flex flex-col items-end gap-1.5">
-                <span className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-                  CARD 0{index + 1}
-                </span>
-                <span className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-pixel text-[9px] text-[var(--ink-secondary)]">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full opacity-75 group-hover:opacity-100"
-                    style={{ backgroundColor: project.accentHex }}
-                  />
-                  {project.status}
-                </span>
-              </div>
+      {/* RPG Inventory Tray (Left) + Live Inspector (Right) */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+        {/* Left: Compact Pixel Inventory Baseplate */}
+        <div className="md:col-span-5 flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <div>
+            {/* Tray Status Bar */}
+            <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border-subtle)] font-mono-code text-[10px] text-[var(--ink-muted)]">
+              <span className="font-pixel text-[9px] tracking-wider text-[var(--ink-secondary)]">
+                INVENTORY // {String(visibleProjects.length).padStart(2, '0')}
+              </span>
+              <span className="tabular-nums">
+                SLOT {String(activeGlobalIndex).padStart(2, '0')} / {String(PROJECTS.length).padStart(2, '0')}
+              </span>
             </div>
 
-            {/* Title, Tagline & Inline Product Summary */}
-            <div className="mt-4">
-              <div className="font-mono-code text-[10px] tracking-wider text-[var(--ink-muted)]">
-                {project.tag}
-              </div>
-              <h3 className="mt-1 flex items-center gap-1.5 text-lg font-semibold text-[var(--ink-primary)]">
-                {project.name}
-                <ArrowUpRight className="h-4 w-4 text-[var(--ink-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink-primary)]" />
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                {project.tagline}
-              </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-                <span className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-secondary)]">
-                  Tradeoff:
-                </span>{' '}
-                {project.tradeoff}
-              </p>
-            </div>
-            </div>
-
-            {/* Footer tech pills + direct demo & spec links */}
-            <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono-code text-[10px] text-[var(--ink-muted)]"
+            {/* Tactile Pixel Tile Grid (scales cleanly to 12-20+ builds) */}
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-3 gap-2.5 max-h-[320px] overflow-y-auto pr-0.5">
+              {visibleProjects.map((project) => {
+                const isSelected = project.id === activeProject.id
+                const slotNum = String(PROJECTS.findIndex((p) => p.id === project.id) + 1).padStart(
+                  2,
+                  '0',
+                )
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => setSelectedId(project.id)}
+                    aria-pressed={isSelected}
+                    className={`group relative flex flex-col items-center justify-between rounded-lg border-2 p-2.5 min-h-[86px] text-center transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer ${
+                      isSelected
+                        ? 'border-[var(--ink-primary)] bg-[var(--bg-elevated)] shadow-md -translate-y-0.5'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]/60 hover:-translate-y-0.5'
+                    }`}
+                    title={project.name}
                   >
-                    #{tech.toLowerCase().replace(/\s+/g, '')}
+                    {/* Top micro-row: slot number + accent pixel */}
+                    <div className="flex w-full items-center justify-between">
+                      <span className="font-mono-code text-[8px] text-[var(--ink-muted)] tabular-nums">
+                        {slotNum}
+                      </span>
+                      <span
+                        className={`h-1.5 w-1.5 rounded-[1px] transition-opacity ${
+                          isSelected ? 'opacity-100' : 'opacity-45 group-hover:opacity-100'
+                        }`}
+                        style={{ backgroundColor: project.accentHex }}
+                      />
+                    </div>
+
+                    {/* Pixel Sprite */}
+                    <ProjectSprite
+                      sprite={project.sprite}
+                      className={`h-8 w-8 my-1 transition-transform duration-150 group-hover:scale-110 ${
+                        isSelected ? '' : 'mono-to-color'
+                      }`}
+                    />
+
+                    {/* Short Slot Label */}
+                    <span
+                      className={`w-full truncate font-pixel text-[8px] tracking-tight ${
+                        isSelected
+                          ? 'text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {project.shortName}
+                    </span>
+                  </button>
+                )
+              })}
+
+              {/* Subtle Empty Inventory Slot(s) on desktop to keep the baseplate grid crisp */}
+              {Array.from({ length: emptySlots }).map((_, i) => (
+                <div
+                  key={`empty-${i}`}
+                  aria-hidden="true"
+                  className="hidden md:flex flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border-subtle)]/70 bg-[var(--bg-canvas)]/25 min-h-[86px] select-none"
+                >
+                  <span className="font-mono-code text-[9px] text-[var(--ink-muted)]/45">
+                    {i === 0 ? '+ NEXT' : '·'}
                   </span>
-                ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Tray Status Strip */}
+          <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono-code text-[10px] text-[var(--ink-muted)]">
+            <span>{activeProject.tag}</span>
+            <span className="inline-flex items-center gap-1.5 text-[var(--ink-secondary)]">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: activeProject.accentHex }}
+              />
+              {activeProject.status}
+            </span>
+          </div>
+        </div>
+
+        {/* Right: Active Build Inspector (Full PM Spec Inline) */}
+        <div className="md:col-span-7 flex flex-col justify-between rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div>
+            {/* Top Identity Row */}
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)]">
+                  <ProjectSprite sprite={activeProject.sprite} className="h-9 w-9" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                    SLOT {String(activeGlobalIndex).padStart(2, '0')} · {activeProject.tag}
+                  </div>
+                  <h3 className="mt-0.5 font-pixel text-lg sm:text-xl text-[var(--ink-primary)] truncate">
+                    {activeProject.name}
+                  </h3>
+                </div>
               </div>
-              <div className="flex shrink-0 items-center gap-3">
-                {(project.demoUrl.startsWith('http') || project.demoUrl.startsWith('/')) && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-0.5 font-mono-code text-[10px] text-[var(--ink-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--ink-primary)]"
-                  >
-                    Demo
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                )}
-                <span className="inline-flex items-center gap-1 font-mono-code text-[10px] text-[var(--ink-secondary)] group-hover:text-[var(--ink-primary)]">
-                  <Layers className="h-3 w-3" />
-                  Spec
+
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-pixel text-[9px] text-[var(--ink-secondary)]">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{ backgroundColor: activeProject.accentHex }}
+                />
+                {activeProject.status}
+              </span>
+            </div>
+
+            {/* Crisp 1-Line Pitch */}
+            <p className="mt-3.5 text-sm leading-relaxed text-[var(--ink-primary)]/90">
+              {activeProject.tagline}
+            </p>
+
+            {/* Compact PM Spec Readout */}
+            <div className="mt-4 space-y-2.5 text-xs">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/55 px-3.5 py-2.5">
+                <span className="font-pixel text-[9px] text-[var(--ink-muted)]">
+                  01 // PROBLEM
                 </span>
+                <p className="mt-1 text-[var(--ink-secondary)] leading-relaxed">
+                  {activeProject.problem}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/55 px-3.5 py-2.5">
+                <span className="font-pixel text-[9px] text-[var(--ink-muted)]">
+                  02 // TRADEOFF
+                </span>
+                <p className="mt-1 text-[var(--ink-secondary)] leading-relaxed">
+                  {activeProject.tradeoff}
+                </p>
+              </div>
+
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/55 px-3.5 py-2.5">
+                <span className="font-pixel text-[9px] text-[var(--ink-muted)]">
+                  03 // WHAT’S NEXT
+                </span>
+                <p className="mt-1 text-[var(--ink-secondary)] leading-relaxed">
+                  {activeProject.whatsNext}
+                </p>
               </div>
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* PM Spec Sheet Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-          onClick={() => setSelected(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="spec-modal-title"
-        >
-          <div
-            className="relative w-full max-w-lg rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelected(null)}
-              className="absolute top-4 right-4 rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)]"
-              aria-label="Close PM Spec Sheet"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-                <ProjectSprite sprite={selected.sprite} className="h-8 w-8" />
-              </div>
-              <div>
-                <span className="font-mono-code text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
-                  PM SPEC SHEET · {selected.tag}
-                </span>
-                <h3
-                  id="spec-modal-title"
-                  className="font-pixel text-xl text-[var(--ink-primary)]"
+          {/* Footer: Tags + Action Buttons */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
+            <div className="flex flex-wrap gap-1.5">
+              {activeProject.stack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 px-2 py-0.5 font-mono-code text-[10px] text-[var(--ink-secondary)]"
                 >
-                  {selected.name}
-                </h3>
-              </div>
+                  #{tech.toLowerCase().replace(/\s+/g, '')}
+                </span>
+              ))}
             </div>
 
-            <div className="mt-5 space-y-4 text-sm">
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3.5">
-                <div className="font-pixel text-[10px] text-[var(--ink-muted)] mb-1">
-                  01 // THE PROBLEM
-                </div>
-                <p className="text-[var(--ink-secondary)] leading-relaxed">
-                  {selected.problem}
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3.5">
-                <div className="font-pixel text-[10px] text-[var(--ink-muted)] mb-1">
-                  02 // KEY PRODUCT TRADEOFF
-                </div>
-                <p className="text-[var(--ink-secondary)] leading-relaxed">
-                  {selected.tradeoff}
-                </p>
-              </div>
-
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60 p-3.5">
-                <div className="font-pixel text-[10px] text-[var(--ink-muted)] mb-1">
-                  03 // WHAT I’D BUILD NEXT
-                </div>
-                <p className="text-[var(--ink-secondary)] leading-relaxed">
-                  {selected.whatsNext}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
-              <div className="flex flex-wrap gap-1.5">
-                {selected.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded border border-[var(--border-subtle)] px-2 py-0.5 font-mono-code text-[10px] text-[var(--ink-secondary)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              {selected.demoUrl.startsWith('http') || selected.demoUrl.startsWith('/') ? (
+            <div className="flex items-center gap-2">
+              {activeProject.repoUrl && (
                 <a
-                  href={selected.demoUrl}
+                  href={activeProject.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 py-2 font-pixel text-[11px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-pixel text-[10px] transition-opacity hover:opacity-90 ${
+                    hasDemo
+                      ? 'border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]'
+                      : 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                  }`}
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  VIEW REPO
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+
+              {hasDemo && (
+                <a
+                  href={activeProject.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[var(--ink-primary)] px-3.5 py-1.5 font-pixel text-[10px] text-[var(--bg-canvas)] transition-opacity hover:opacity-90"
                 >
                   LIVE DEMO
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
-              ) : (
-                <span
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2 font-pixel text-[10px] text-[var(--ink-muted)]"
-                  title="Demo deployment in progress"
-                >
-                  <Clock className="h-3.5 w-3.5" />
-                  DEMO SOON
-                </span>
               )}
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   )
 }
