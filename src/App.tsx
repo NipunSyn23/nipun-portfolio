@@ -6,7 +6,7 @@ import { WritingSection } from './components/WritingSection'
 import { GallerySection } from './components/GallerySection'
 import { BookshelfSection } from './components/BookshelfSection'
 import { JourneyRiverSection } from './components/JourneyRiverSection'
-import { LecturesSection } from './components/LecturesSection'
+import { LecturesSection, type LivePodcastData } from './components/LecturesSection'
 import { WorldMapSection } from './components/WorldMapSection'
 import { GamesSection } from './components/GamesSection'
 import { WorkWithMeSection } from './components/WorkWithMeSection'
@@ -54,6 +54,7 @@ export const App: React.FC = () => {
   const [toast, setToast] = useState<string | null>(null)
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
+  const [livePodcast, setLivePodcast] = useState<LivePodcastData | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
   const [duoBoosted, setDuoBoosted] = useState(false)
   const [duoQuipIdx, setDuoQuipIdx] = useState(0)
@@ -138,6 +139,9 @@ export const App: React.FC = () => {
         }
         if (typeof data.duolingo?.spanishXp === 'number') {
           setLiveSpanishXp(data.duolingo.spanishXp)
+        }
+        if (data.podcast && typeof data.podcast.title === 'string') {
+          setLivePodcast(data.podcast)
         }
       })
       .catch(() => {
@@ -403,7 +407,7 @@ export const App: React.FC = () => {
           </button>
         </section>
 
-        <LecturesSection />
+        <LecturesSection livePodcast={livePodcast} />
 
         {/* Sir Alex Ferguson Divider */}
         <button
