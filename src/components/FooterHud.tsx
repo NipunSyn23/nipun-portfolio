@@ -105,87 +105,74 @@ export const FooterHud: React.FC<{
           </span>
         </button>
 
-        {/* Right Footer Slot: Ted Lasso BELIEVE sign at rest -> transforms into the Hay Cart on Leap of Faith! */}
+        {/* Right Footer Slot: Ted Lasso BELIEVE card always stays interactive; tiny Hay Cart perches on top after Leap of Faith! */}
         <div
           id="hay-cart-landing"
-          className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 transition-all duration-300 ${
+          className={`group relative flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 transition-all duration-300 ${
             hayImpact
               ? 'border-amber-400/80 bg-amber-500/10 shadow-[0_0_24px_rgba(250,204,21,0.18)]'
-              : showHayCart
-                ? 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-amber-500/60'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-yellow-400/60'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-yellow-400/60'
           }`}
         >
-          {showHayCart ? (
-            <>
-              <div className="flex items-center gap-3.5 min-w-0">
-                <PixelHayCart
-                  impacting={hayImpact}
-                  synchronized={leapSynchronized}
-                  className={hayImpact ? 'h-9 w-13 shrink-0' : 'mono-to-color h-9 w-13 shrink-0'}
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-pixel text-xs text-[var(--ink-primary)]">
-                      HAY CART
-                    </span>
-                    {leapSynchronized && (
-                      <span className="rounded border border-amber-500/60 bg-amber-500/15 px-1.5 py-0.5 font-pixel text-[8px] text-amber-300">
-                        SYNCHRONIZED
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-                    {hayImpact
-                      ? 'Soft landing. Nothing is true, everything is permitted.'
-                      : leaping
-                        ? 'Incoming dive! Brace for impact...'
-                        : 'Leap of Faith landed. Safe and sound.'}
-                  </p>
-                </div>
-              </div>
-              <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
-                AC
-              </span>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                playTapePress()
-                setBelieveStraight((s) => !s)
-              }}
-              className="flex w-full items-center justify-between gap-3 text-left focus:outline-none cursor-pointer"
-              title="Ted Lasso: Click to straighten the locker-room tape"
+          {/* Tiny Perched Hay Cart sitting on the top-right ledge of the BELIEVE card */}
+          {showHayCart && (
+            <div
+              className="pointer-events-none absolute -top-6 right-4 z-10 flex items-end gap-1.5"
+              title="Leap of Faith hay cart landing"
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <PixelBelieveSign
-                  straightened={believeStraight}
-                  className="mono-to-color h-8 w-12 shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-pixel text-xs text-[var(--ink-primary)]">
-                      BELIEVE
-                    </span>
-                    {believeStraight && (
-                      <span className="rounded bg-yellow-400/20 border border-yellow-400/60 px-1.5 py-0.5 font-pixel text-[8px] text-yellow-300">
-                        TAPED
-                      </span>
-                    )}
-                  </div>
-                  <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
-                    {believeStraight
-                      ? 'Ted Lasso · Taped back together. Believe in believe.'
-                      : 'Ted Lasso · AFC Richmond locker room'}
-                  </p>
-                </div>
-              </div>
-              <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
-                AFC
-              </span>
-            </button>
+              {leapSynchronized && (
+                <span className="mb-1 rounded border border-amber-500/60 bg-[var(--bg-canvas)]/90 px-1.5 py-0.5 font-pixel text-[7px] text-amber-300 shadow-sm">
+                  SYNC
+                </span>
+              )}
+              <PixelHayCart
+                impacting={hayImpact}
+                synchronized={leapSynchronized}
+                className={
+                  hayImpact
+                    ? 'h-7 w-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.65)]'
+                    : 'mono-to-color h-7 w-10 drop-shadow-[0_4px_8px_rgba(0,0,0,0.65)]'
+                }
+              />
+            </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => {
+              playTapePress()
+              setBelieveStraight((s) => !s)
+            }}
+            className="flex w-full items-center justify-between gap-3 text-left focus:outline-none cursor-pointer"
+            title="Ted Lasso: Click to straighten the locker-room tape"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <PixelBelieveSign
+                straightened={believeStraight}
+                className="mono-to-color h-8 w-12 shrink-0"
+              />
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-pixel text-xs text-[var(--ink-primary)]">
+                    BELIEVE
+                  </span>
+                  {believeStraight && (
+                    <span className="rounded bg-yellow-400/20 border border-yellow-400/60 px-1.5 py-0.5 font-pixel text-[8px] text-yellow-300">
+                      TAPED
+                    </span>
+                  )}
+                </div>
+                <p className="font-mono-code text-[10px] text-[var(--ink-muted)]">
+                  {believeStraight
+                    ? 'Ted Lasso · Taped back together. Believe in believe.'
+                    : 'Ted Lasso · AFC Richmond locker room'}
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 font-mono-code text-[10px] text-[var(--ink-muted)]">
+              AFC
+            </span>
+          </button>
         </div>
       </div>
 
