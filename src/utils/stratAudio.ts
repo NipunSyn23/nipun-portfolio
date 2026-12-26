@@ -802,3 +802,73 @@ export function playTapePress() {
     // Ignore audio errors
   }
 }
+
+/**
+ * Abbey Road Easter Egg: warm bright acoustic arpeggio ("Here Comes the Sun" vibe)
+ */
+export function playHereComesTheSun() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+    // Bright A-major sunlit arpeggio: C#5 -> A4 -> B4 -> C#5 -> A4 -> E5
+    const notes = [554.37, 440.0, 493.88, 554.37, 440.0, 659.25]
+    notes.forEach((freq, i) => {
+      const t = now + i * 0.11
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'triangle'
+      osc.frequency.setValueAtTime(freq, t)
+
+      gain.gain.setValueAtTime(0.0008, t)
+      gain.gain.linearRampToValueAtTime(0.045, t + 0.018)
+      gain.gain.exponentialRampToValueAtTime(0.0006, t + 0.36)
+
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(t)
+      osc.stop(t + 0.38)
+    })
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+/**
+ * Duolingo Divider Easter Egg: cheerful ascending XP chime
+ */
+export function playDuoChime() {
+  if (soundMuted) return
+  try {
+    const AudioContextClass =
+      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    if (!audioCtx) audioCtx = new AudioContextClass()
+    if (audioCtx.state === 'suspended') audioCtx.resume()
+
+    const ctx = audioCtx
+    const now = ctx.currentTime
+    ;[523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const t = now + i * 0.065
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(freq, t)
+      gain.gain.setValueAtTime(0.001, t)
+      gain.gain.linearRampToValueAtTime(0.045, t + 0.015)
+      gain.gain.exponentialRampToValueAtTime(0.0006, t + 0.24)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(t)
+      osc.stop(t + 0.26)
+    })
+  } catch {
+    // Ignore audio errors
+  }
+}

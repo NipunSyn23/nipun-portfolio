@@ -58,11 +58,11 @@ export const LeapOfFaithOverlay: React.FC<LeapOfFaithOverlayProps> = ({
       const elapsed = now - startTime
       const t = Math.min(1, elapsed / DIVE_MS)
 
-      // Live target coordinates of the hay cart in the footer
+      // Live target coordinates of the tiny hay cart perched on top-right of the BELIEVE card
       const hayEl = document.getElementById('hay-cart-landing')
       const hayRect = hayEl?.getBoundingClientRect()
-      const targetX = hayRect ? hayRect.left + hayRect.width * 0.5 : window.innerWidth * 0.72
-      const targetY = hayRect ? hayRect.top + hayRect.height * 0.42 : window.innerHeight - 110
+      const targetX = hayRect ? hayRect.right - 36 : window.innerWidth * 0.72
+      const targetY = hayRect ? hayRect.top - 10 : window.innerHeight - 110
 
       // Current viewport coords of the launch ledge as the page scrolls
       const curStartX = startDocX - window.scrollX

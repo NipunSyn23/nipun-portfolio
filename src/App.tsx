@@ -16,7 +16,13 @@ import { ScorecardModal } from './components/ScorecardModal'
 import { LeapOfFaithOverlay, type LeapOrigin } from './components/LeapOfFaithOverlay'
 import { EASTER_EGGS, type EasterEggId } from './data/easterEggs'
 import { PROFILE, SPANISH_STREAK, SPANISH_XP_FALLBACK } from './data/portfolio'
-import { playMissionPassed, playLeapOfFaith, setSoundMuted } from './utils/stratAudio'
+import {
+  playMissionPassed,
+  playLeapOfFaith,
+  playHereComesTheSun,
+  playDuoChime,
+  setSoundMuted,
+} from './utils/stratAudio'
 import {
   AbbeyRoadDivider,
   DuolingoStreakDivider,
@@ -49,7 +55,13 @@ export const App: React.FC = () => {
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
-  const [duoRevealed, setDuoRevealed] = useState(false)
+  const [duoTaps, setDuoTaps] = useState(0)
+  const duoBoosted = duoTaps > 0
+  const DUO_QUIPS = [
+    '“¡No rompas la racha!” · Keep the streak alive',
+    '“¡Buen trabajo! +10 XP” · Duolingo Español',
+    '“¿Practicaste español hoy?” · Duo is watching',
+  ] as const
   const [safLifting, setSafLifting] = useState(false)
   const [leapOrigin, setLeapOrigin] = useState<LeapOrigin | null>(null)
   const [hayImpact, setHayImpact] = useState(false)
@@ -333,25 +345,60 @@ export const App: React.FC = () => {
         <WritingSection />
 
         {/* === ACT II CHAPTER BREAK: BEYOND WORK (The Beatles Abbey Road) === */}
-        <section id="beyond-work" className="pt-8 pb-2">
+        <section
+          id="beyond-work"
+          className={`pt-8 pb-3 rounded-2xl transition-all duration-500 ${
+            abbeyRevealed
+              ? 'bg-gradient-to-b from-amber-400/14 via-amber-300/8 to-transparent shadow-[0_0_50px_rgba(251,191,36,0.12)]'
+              : ''
+          }`}
+        >
           <div className="flex items-center justify-center gap-3 mb-2">
-            <span className="font-pixel text-[10px] tracking-[0.2em] text-[var(--ink-muted)]">
+            <span
+              className={`font-pixel text-[10px] tracking-[0.2em] transition-colors ${
+                abbeyRevealed ? 'text-amber-300' : 'text-[var(--ink-muted)]'
+              }`}
+            >
               CHAPTER II · BEYOND WORK
             </span>
           </div>
           <button
             type="button"
-            onClick={() => setAbbeyRevealed((v) => !v)}
+            onClick={() => {
+              const next = !abbeyRevealed
+              setAbbeyRevealed(next)
+              if (next) {
+                playHereComesTheSun()
+                showToast('☀ Here Comes the Sun · Abbey Road (1969)')
+              }
+            }}
             className="group flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
             title="Abbey Road, The Beatles"
           >
             <div className="flex w-full items-center gap-4">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
-              <AbbeyRoadDivider className={abbeyRevealed ? '' : 'mono-to-color'} />
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
+              <div
+                className={`h-px flex-1 bg-gradient-to-r from-transparent transition-colors ${
+                  abbeyRevealed ? 'to-amber-400/70' : 'to-[var(--border-strong)]/70'
+                }`}
+              />
+              <AbbeyRoadDivider
+                sunny={abbeyRevealed}
+                className={abbeyRevealed ? '' : 'mono-to-color'}
+              />
+              <div
+                className={`h-px flex-1 bg-gradient-to-l from-transparent transition-colors ${
+                  abbeyRevealed ? 'to-amber-400/70' : 'to-[var(--border-strong)]/70'
+                }`}
+              />
             </div>
-            <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
-              ABBEY ROAD · 1969
+            <span
+              className={`mt-1.5 font-mono-code text-[11px] transition-colors ${
+                abbeyRevealed
+                  ? 'text-amber-300'
+                  : 'text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              {abbeyRevealed ? '☀ HERE COMES THE SUN · ABBEY ROAD · 1969' : 'ABBEY ROAD · 1969'}
             </span>
           </button>
         </section>
@@ -391,19 +438,49 @@ export const App: React.FC = () => {
         {/* Duolingo / Español Streak Pixel Divider */}
         <button
           type="button"
-          onClick={() => setDuoRevealed((v) => !v)}
-          className="group my-3 flex w-full flex-col items-center justify-center py-3 focus:outline-none cursor-pointer"
+          onClick={() => {
+            const next = duoTaps + 1
+            setDuoTaps(next)
+            playDuoChime()
+            showToast(DUO_QUIPS[(next - 1) % DUO_QUIPS.length])
+          }}
+          className={`group my-3 flex w-full flex-col items-center justify-center rounded-2xl py-3 transition-all duration-300 focus:outline-none cursor-pointer ${
+            duoBoosted
+              ? 'bg-gradient-to-r from-transparent via-emerald-500/10 to-transparent'
+              : ''
+          }`}
           title="Duolingo Español · ¿Qué pasa?"
         >
           <div className="flex w-full items-center gap-4">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-[var(--border-strong)]/70" />
-            <DuolingoStreakDivider className={duoRevealed ? '' : 'mono-to-color'} />
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-[var(--border-strong)]/70" />
+            <div
+              className={`h-px flex-1 bg-gradient-to-r from-transparent transition-colors ${
+                duoBoosted ? 'to-emerald-500/70' : 'to-[var(--border-strong)]/70'
+              }`}
+            />
+            <DuolingoStreakDivider
+              boosted={duoBoosted}
+              className={duoBoosted ? '' : 'mono-to-color'}
+            />
+            <div
+              className={`h-px flex-1 bg-gradient-to-l from-transparent transition-colors ${
+                duoBoosted ? 'to-emerald-500/70' : 'to-[var(--border-strong)]/70'
+              }`}
+            />
           </div>
-          <span className="mt-1.5 font-mono-code text-[11px] text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink-primary)]">
-            DUOLINGO ESPAÑOL ·{' '}
-            {liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : `${SPANISH_STREAK} DAY STREAK`} ·{' '}
-            {liveSpanishXp ? `${liveSpanishXp.toLocaleString()} XP` : `${SPANISH_XP_FALLBACK} XP`}
+          <span
+            className={`mt-1.5 font-mono-code text-[11px] transition-colors ${
+              duoBoosted
+                ? 'text-emerald-400'
+                : 'text-[var(--ink-muted)] group-hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            {duoBoosted
+              ? `${DUO_QUIPS[(duoTaps - 1) % DUO_QUIPS.length].toUpperCase()}`
+              : `DUOLINGO ESPAÑOL · ${
+                  liveStreak ? `${liveStreak.toLocaleString()} DAY STREAK` : `${SPANISH_STREAK} DAY STREAK`
+                } · ${
+                  liveSpanishXp ? `${liveSpanishXp.toLocaleString()} XP` : `${SPANISH_XP_FALLBACK} XP`
+                }`}
           </span>
         </button>
 

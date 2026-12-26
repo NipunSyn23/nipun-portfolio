@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtext — Interactive Spanish Immersion Demo</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --elevated: #18181c;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --ink: #fafafa;
+      --ink-secondary: #a1a1aa;
+      --ink-muted: #71717a;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--amber);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--ink-secondary);
+    }
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--elevated);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--ink-secondary); background: #222228; }
+    .btn-primary {
+      background: var(--amber);
+      color: #09090b;
+      border-color: var(--amber);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #fbbf24; border-color: #fbbf24; }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--ink-secondary);
+      max-width: 660px;
+      font-size: 14px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .seg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .seg-grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--border-strong); color: var(--ink); }
+    .opt-btn[aria-pressed="true"] {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--ink);
+    }
+    .opt-main { display: block; font-size: 12px; font-weight: 600; }
+    .opt-sub { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .stage-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .stage-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .sentence {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #e4e4e7;
+    }
+    .subtext-word {
+      position: relative;
+      display: inline;
+      border-bottom: 1.5px dotted var(--amber);
+      color: #fef3c7;
+      cursor: pointer;
+      padding: 1px 2px;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .subtext-word:hover, .subtext-word.active {
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+    .subtext-word.known {
+      border-bottom: none;
+      color: inherit;
+      background: transparent;
+      cursor: default;
+    }
+    .tooltip-card {
+      margin-top: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--amber);
+      background: #14120d;
+      padding: 15px;
+    }
+    .tt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tt-word { font-size: 17px; font-weight: 700; color: #fde68a; }
+    .tt-badges { display: flex; gap: 6px; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .tt-trans { font-size: 14px; color: var(--ink); margin-bottom: 10px; }
+    .tt-tier2 {
+      border-top: 1px solid rgba(245, 158, 11, 0.22);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      display: grid;
+      gap: 6px;
+    }
+    .tt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+    }
+    .vocab-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .vocab-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .vocab-term { font-size: 13px; font-weight: 600; color: #fde68a; }
+    .vocab-meaning { font-size: 12px; color: var(--ink-secondary); }
+    .vocab-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 2px 4px;
+    }
+    .remove-btn:hover { color: var(--ink); }
+    .export-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--elevated);
+      border: 1px solid var(--amber);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Subtext</span>
+      <span class="pill">Interactive Sandbox · Chrome + Safari Ext</span>
+    </div>
+    <div class="top-links">
+      <a class="btn" href="https://github.com/NipunSyn23/subtext" target="_blank" rel="noreferrer">GitHub Repo ↗</a>
+      <a class="btn" href="/">← Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Passive Spanish immersion, whisper-quiet.</h1>
+      <p>
+        Switch your target region and CEFR level below, then hover or click any dotted-underlined word to inspect the two-tier tooltip. Press <kbd>E</kbd> for Tier 2 breakdown, <kbd>S</kbd> to save to your vocabulary drawer, or <kbd>K</kbd> to mark known.
+      </p>
+    </section>
+
+    <section class="controls">
+      <div class="card">
+        <div class="card-title">1. Spanish Region</div>
+        <div class="seg-grid" id="region-grid">
+          <button type="button" class="opt-btn" data-region="neutral" aria-pressed="true">
+            <span class="opt-main">Neutral</span>
+            <span class="opt-sub">Pan-Hispanic</span>
+          </button>
+          <button type="button" class="opt-btn" data-region="spain" aria-pressed="false">
+            <span class="opt-main">ES Spain</span>
+            <span class="opt-sub">coche · piso · guay</span>
+          </button>
+          <button type="button" class="opt-btn" data-region="mexico" aria-pressed="false">
+            <span class="opt-main">MX Mexico</span>
+            <span class="opt-sub">carro · chido · chamba</span>
+          </button>
+          <button type="button" class="opt-btn" data-region="argentina" aria-pressed="false">
+            <span class="opt-main">AR Argentina</span>
+            <span class="opt-sub">auto · copado · laburo</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. CEFR Immersion Level</div>
+        <div class="seg-grid four" id="level-grid">
+          <button type="button" class="opt-btn" data-level="A2" aria-pressed="false">
+            <span class="opt-main">A2</span>
+            <span class="opt-sub">Basics</span>
+          </button>
+          <button type="button" class="opt-btn" data-level="B1" aria-pressed="true">
+            <span class="opt-main">B1</span>
+            <span class="opt-sub">Everyday</span>
+          </button>
+          <button type="button" class="opt-btn" data-level="B2" aria-pressed="false">
+            <span class="opt-main">B2</span>
+            <span class="opt-sub">Idioms</span>
+          </button>
+          <button type="button" class="opt-btn" data-level="C1" aria-pressed="false">
+            <span class="opt-main">C1</span>
+            <span class="opt-sub">Nuance</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div class="card-title" style="margin:0;">3. Live Reading Sandbox</div>
+          <button type="button" class="btn" id="reset-btn">Reset Words</button>
+        </div>
+
+        <div class="stage-block">
+          <div class="stage-label">
+            <span>DECODE MODE · SPANISH PAGE</span>
+            <span>HOVER OR CLICK</span>
+          </div>
+          <p class="sentence" id="decode-sentence"></p>
+        </div>
+
+        <div class="stage-block" style="margin-bottom:0;">
+          <div class="stage-label">
+            <span>REVERSE IMMERSION · ENGLISH PAGE</span>
+            <span id="region-badge">REGION: NEUTRAL</span>
+          </div>
+          <p class="sentence" id="reverse-sentence"></p>
+        </div>
+
+        <div class="tooltip-card" id="tooltip-card"></div>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div class="card-title" style="margin:0;">Saved Vocabulary Side Panel</div>
+          <span class="pill" id="vocab-count">2 saved</span>
+        </div>
+
+        <div class="vocab-list" id="vocab-list"></div>
+
+        <div class="export-row">
+          <button type="button" class="btn btn-primary" id="export-anki" style="flex:1;justify-content:center;">Export Anki TSV</button>
+          <button type="button" class="btn" id="export-csv">CSV</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const REGION_MAP = {
+      neutral: {
+        work: { word: 'trabajo', trans: 'work / job', cefr: 'A2', literal: 'work (standard)', example: 'Después del trabajo salimos a caminar.' },
+        car: { word: 'automóvil', trans: 'car', cefr: 'A2', literal: 'automobile (pan-Hispanic)', example: 'Estacioné el automóvil frente al parque.' },
+        apartment: { word: 'apartamento', trans: 'apartment', cefr: 'B1', literal: 'apartment / flat', example: 'Su apartamento tiene mucha luz natural.' },
+        cool: { word: 'genial', trans: 'cool / great', cefr: 'B1', literal: 'brilliant / great', example: 'Qué idea tan genial tuviste hoy.' },
+        coffee: { word: 'café', trans: 'coffee', cefr: 'A2', literal: 'coffee', example: 'Nos vemos para tomar un café por la tarde.' },
+      },
+      spain: {
+        work: { word: 'curro', trans: 'work / job (Spain)', cefr: 'B2', literal: 'colloquial Spanish for job', example: 'Hoy salí tardísimo del curro.' },
+        car: { word: 'coche', trans: 'car (Spain)', cefr: 'A2', literal: 'standard Spain word for car', example: 'Aparqué el coche cerca de la plaza.' },
+        apartment: { word: 'piso', trans: 'flat / apartment (Spain)', cefr: 'B1', literal: 'floor / flat', example: 'Comparten un piso en el centro de Madrid.' },
+        cool: { word: 'guay', trans: 'cool / awesome (Spain)', cefr: 'B1', literal: 'classic Spain slang for cool', example: 'Tu nuevo proyecto está muy guay.' },
+        coffee: { word: 'cortado', trans: 'espresso with a dash of milk', cefr: 'B1', literal: 'cut coffee (Spain staple)', example: 'Me pido un cortado antes de volver.' },
+      },
+      mexico: {
+        work: { word: 'chamba', trans: 'work / gig (Mexico)', cefr: 'B2', literal: 'colloquial Mexican Spanish for job', example: 'Conseguí una nueva chamba en producto.' },
+        car: { word: 'carro', trans: 'car (Mexico / LatAm)', cefr: 'A2', literal: 'car', example: 'Dejé el carro en la esquina.' },
+        apartment: { word: 'depa', trans: 'apartment (Mexico)', cefr: 'B1', literal: 'short for departamento', example: 'Su depa queda a dos cuadras del metro.' },
+        cool: { word: 'chido', trans: 'cool / awesome (Mexico)', cefr: 'B2', literal: 'Mexican slang for cool', example: 'Qué chido quedó el diseño nuevo.' },
+        coffee: { word: 'cafecito', trans: 'coffee (warm diminutive)', cefr: 'A2', literal: 'little coffee', example: '¿Vamos por un cafecito saliendo?' },
+      },
+      argentina: {
+        work: { word: 'laburo', trans: 'work / job (Argentina)', cefr: 'B2', literal: 'from Italian lavoro (Rioplatense)', example: 'Terminé el laburo temprano hoy.' },
+        car: { word: 'auto', trans: 'car (Argentina)', cefr: 'A2', literal: 'short for automóvil', example: 'Estacioné el auto cerca del café.' },
+        apartment: { word: 'depto', trans: 'apartment (Argentina)', cefr: 'B1', literal: 'short for departamento', example: 'Alquilaron un depto en Palermo.' },
+        cool: { word: 'copado', trans: 'cool / engaging (Argentina)', cefr: 'B2', literal: 'Rioplatense slang for cool', example: 'El libro que recomendaste está muy copado.' },
+        coffee: { word: 'café', trans: 'coffee', cefr: 'A2', literal: 'coffee', example: 'Nos juntamos a tomar un café.' },
+      },
+    };
+
+    const DECODE_ENTRIES = {
+      clavo: {
+        id: 'clavo',
+        word: 'dar en el clavo',
+        trans: 'to hit the nail on the head',
+        cefr: 'B2',
+        region: 'Pan-Hispanic',
+        literal: 'Literally: "to hit on the nail"',
+        example: 'Con ese comentario lograste dar en el clavo.',
+      },
+      desafio: {
+        id: 'desafio',
+        word: 'desafío',
+        trans: 'challenge',
+        cefr: 'B1',
+        region: 'Pan-Hispanic',
+        literal: 'From desafiar (to challenge / defy)',
+        example: 'Lanzar un producto nuevo siempre es un desafío.',
+      },
+      aprovechar: {
+        id: 'aprovechar',
+        word: 'aprovechar',
+        trans: 'to make the most of / take advantage of',
+        cefr: 'B1',
+        region: 'Pan-Hispanic',
+        literal: 'To draw value (provecho) from a moment',
+        example: 'Hay que aprovechar las mañanas tranquilas para leer.',
+      },
+      madrugada: {
+        id: 'madrugada',
+        word: 'madrugada',
+        trans: 'early morning hours (before dawn)',
+        cefr: 'C1',
+        region: 'Pan-Hispanic',
+        literal: 'The quiet stretch between midnight and sunrise',
+        example: 'Remamos en el río de madrugada antes de clase.',
+      },
+    };
+
+    const LEVEL_ORDER = { A2: 1, B1: 2, B2: 3, C1: 4 };
+    let region = 'neutral';
+    let level = 'B1';
+    let activeEntry = DECODE_ENTRIES.clavo;
+    let tier2Open = true;
+    const knownIds = new Set();
+    let savedVocab = [
+      { word: 'dar en el clavo', trans: 'to hit the nail on the head', cefr: 'B2', region: 'Pan-Hispanic' },
+      { word: 'aprovechar', trans: 'to make the most of', cefr: 'B1', region: 'Pan-Hispanic' },
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function wordSpan(entry) {
+      const isKnown = knownIds.has(entry.id);
+      const isActive = activeEntry && activeEntry.id === entry.id;
+      if (isKnown) return `<span>${entry.word}</span>`;
+      return `<span class="subtext-word ${isActive ? 'active' : ''}" data-id="${entry.id}">${entry.word}</span>`;
+    }
+
+    function getReverseEntry(key) {
+      const item = REGION_MAP[region][key];
+      return {
+        id: `rev-${key}`,
+        word: item.word,
+        trans: item.trans,
+        cefr: item.cefr,
+        region: region.toUpperCase(),
+        literal: item.literal,
+        example: item.example,
+      };
+    }
+
+    function shouldSwap(entry) {
+      return LEVEL_ORDER[entry.cefr] <= LEVEL_ORDER[level] + 1;
+    }
+
+    function renderSandbox() {
+      const decodeEl = document.getElementById('decode-sentence');
+      decodeEl.innerHTML =
+        `Con ese comentario lograste ${wordSpan(DECODE_ENTRIES.clavo)}, aunque al principio parecía un ${wordSpan(DECODE_ENTRIES.desafio)} difícil. Vale la pena ${wordSpan(DECODE_ENTRIES.aprovechar)} cada ${wordSpan(DECODE_ENTRIES.madrugada)} tranquila.`;
+
+      const revWork = getReverseEntry('work');
+      const revCar = getReverseEntry('car');
+      const revApt = getReverseEntry('apartment');
+      const revCool = getReverseEntry('cool');
+      const revCoffee = getReverseEntry('coffee');
+
+      const map = new Map([
+        ['clavo', DECODE_ENTRIES.clavo],
+        ['desafio', DECODE_ENTRIES.desafio],
+        ['aprovechar', DECODE_ENTRIES.aprovechar],
+        ['madrugada', DECODE_ENTRIES.madrugada],
+        [revWork.id, revWork],
+        [revCar.id, revCar],
+        [revApt.id, revApt],
+        [revCool.id, revCool],
+        [revCoffee.id, revCoffee],
+      ]);
+
+      const reverseEl = document.getElementById('reverse-sentence');
+      reverseEl.innerHTML =
+        `After ${shouldSwap(revWork) ? wordSpan(revWork) : 'work'}, I parked my ${shouldSwap(revCar) ? wordSpan(revCar) : 'car'} near the ${shouldSwap(revApt) ? wordSpan(revApt) : 'apartment'} and met a ${shouldSwap(revCool) ? wordSpan(revCool) : 'cool'} friend for ${shouldSwap(revCoffee) ? wordSpan(revCoffee) : 'coffee'}.`;
+
+      document.getElementById('region-badge').textContent = `REGION: ${region.toUpperCase()} · ${level}`;
+
+      document.querySelectorAll('.subtext-word').forEach((node) => {
+        const entry = map.get(node.dataset.id);
+        if (!entry) return;
+        const select = () => {
+          activeEntry = entry;
+          renderSandbox();
+          renderTooltip();
+        };
+        node.addEventListener('mouseenter', select);
+        node.addEventListener('click', select);
+      });
+    }
+
+    function renderTooltip() {
+      const card = document.getElementById('tooltip-card');
+      const e = activeEntry;
+      card.innerHTML = `
+        <div class="tt-top">
+          <span class="tt-word">${e.word}</span>
+          <div class="tt-badges">
+            <span class="badge">${e.cefr}</span>
+            <span class="badge">${e.region}</span>
+          </div>
+        </div>
+        <div class="tt-trans">${e.trans}</div>
+        ${tier2Open ? `
+          <div class="tt-tier2">
+            <div><strong>Breakdown:</strong> ${e.literal}</div>
+            <div><strong>In context:</strong> <em>“${e.example}”</em></div>
+          </div>
+        ` : ''}
+        <div class="tt-actions">
+          <button type="button" class="btn" id="tt-expand">${tier2Open ? 'Hide' : 'Expand'} Tier 2 <kbd>E</kbd></button>
+          <button type="button" class="btn btn-primary" id="tt-save">Save Word <kbd>S</kbd></button>
+          <button type="button" class="btn" id="tt-known">Mark Known <kbd>K</kbd></button>
+        </div>
+      `;
+      document.getElementById('tt-expand').onclick = toggleTier2;
+      document.getElementById('tt-save').onclick = saveActive;
+      document.getElementById('tt-known').onclick = markActiveKnown;
+    }
+
+    function renderVocab() {
+      const list = document.getElementById('vocab-list');
+      document.getElementById('vocab-count').textContent = `${savedVocab.length} saved`;
+      if (savedVocab.length === 0) {
+        list.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);padding:12px 0;">No saved words yet. Press S on any highlighted word.</div>';
+        return;
+      }
+      list.innerHTML = savedVocab.map((item, idx) => `
+        <div class="vocab-item">
+          <div>
+            <div class="vocab-term">${item.word}</div>
+            <div class="vocab-meaning">${item.trans}</div>
+            <div class="vocab-meta">${item.cefr} · ${item.region}</div>
+          </div>
+          <button type="button" class="remove-btn" data-idx="${idx}" aria-label="Remove">×</button>
+        </div>
+      `).join('');
+      list.querySelectorAll('.remove-btn').forEach((btn) => {
+        btn.onclick = () => {
+          savedVocab.splice(Number(btn.dataset.idx), 1);
+          renderVocab();
+        };
+      });
+    }
+
+    function toggleTier2() {
+      tier2Open = !tier2Open;
+      renderTooltip();
+    }
+
+    function saveActive() {
+      if (!activeEntry) return;
+      if (savedVocab.some((w) => w.word === activeEntry.word)) {
+        showToast(`Already saved: ${activeEntry.word}`);
+        return;
+      }
+      savedVocab.unshift({
+        word: activeEntry.word,
+        trans: activeEntry.trans,
+        cefr: activeEntry.cefr,
+        region: activeEntry.region,
+      });
+      renderVocab();
+      showToast(`Saved “${activeEntry.word}” to vocabulary`);
+    }
+
+    function markActiveKnown() {
+      if (!activeEntry) return;
+      knownIds.add(activeEntry.id);
+      renderSandbox();
+      showToast(`Marked “${activeEntry.word}” as known`);
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll('#region-grid .opt-btn').forEach((btn) => {
+      btn.onclick = () => {
+        region = btn.dataset.region;
+        document.querySelectorAll('#region-grid .opt-btn').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        if (activeEntry.id.startsWith('rev-')) {
+          activeEntry = getReverseEntry(activeEntry.id.replace('rev-', ''));
+        }
+        renderSandbox();
+        renderTooltip();
+      };
+    });
+
+    document.querySelectorAll('#level-grid .opt-btn').forEach((btn) => {
+      btn.onclick = () => {
+        level = btn.dataset.level;
+        document.querySelectorAll('#level-grid .opt-btn').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        renderSandbox();
+      };
+    });
+
+    document.getElementById('reset-btn').onclick = () => {
+      knownIds.clear();
+      activeEntry = DECODE_ENTRIES.clavo;
+      renderSandbox();
+      renderTooltip();
+      showToast('Sandbox reset');
+    };
+
+    document.getElementById('export-anki').onclick = () => {
+      const tsv = savedVocab.map((w) => `${w.word}\t${w.trans} (${w.cefr} · ${w.region})`).join('\n');
+      downloadFile('subtext-anki.tsv', tsv, 'text/tab-separated-values');
+      showToast('Exported subtext-anki.tsv');
+    };
+
+    document.getElementById('export-csv').onclick = () => {
+      const csv = 'Word,Translation,CEFR,Region\n' + savedVocab.map((w) => `"${w.word}","${w.trans}","${w.cefr}","${w.region}"`).join('\n');
+      downloadFile('subtext-vocab.csv', csv, 'text/csv');
+      showToast('Exported subtext-vocab.csv');
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const k = e.key.toLowerCase();
+      if (k === 'e') toggleTier2();
+      if (k === 's') saveActive();
+      if (k === 'k') markActiveKnown();
+    });
+
+    renderSandbox();
+    renderTooltip();
+    renderVocab();
+  </script>
+</body>
+</html>

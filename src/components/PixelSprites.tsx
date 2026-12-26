@@ -583,23 +583,45 @@ export const ProjectSprite: React.FC<{ sprite: ProjectSpriteKey; className?: str
 /**
  * The Beatles: Abbey Road Pixel Crosswalk Divider
  */
-export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const AbbeyRoadDivider: React.FC<{ sunny?: boolean; className?: string }> = ({
+  sunny = false,
+  className = '',
+}) => (
   <svg
-    viewBox="0 0 180 28"
-    className={`pixel-art w-full max-w-[360px] h-auto ${className}`}
+    viewBox="0 0 180 34"
+    className={`pixel-art w-full max-w-[360px] h-auto overflow-visible ${className}`}
     aria-label="Abbey Road pixel crosswalk Easter egg"
   >
+    {/* Rising Pixel Sun ("Here Comes the Sun") */}
+    {sunny && (
+      <g transform="translate(136, -2)">
+        {/* Golden rays */}
+        <rect x="7" y="-2" width="2" height="3" fill="#FDE047" />
+        <rect x="7" y="15" width="2" height="3" fill="#FDE047" />
+        <rect x="-2" y="7" width="3" height="2" fill="#FDE047" />
+        <rect x="15" y="7" width="3" height="2" fill="#FDE047" />
+        <rect x="1" y="1" width="2" height="2" fill="#FACC15" />
+        <rect x="13" y="1" width="2" height="2" fill="#FACC15" />
+        <rect x="1" y="13" width="2" height="2" fill="#FACC15" />
+        <rect x="13" y="13" width="2" height="2" fill="#FACC15" />
+        {/* Sun core */}
+        <rect x="4" y="3" width="8" height="10" fill="#F59E0B" />
+        <rect x="3" y="4" width="10" height="8" fill="#FACC15" />
+        <rect x="5" y="5" width="6" height="6" fill="#FEF08A" />
+      </g>
+    )}
+
     {/* Zebra Crossing Stripes */}
-    <rect x="8" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
-    <rect x="36" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
-    <rect x="64" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
-    <rect x="92" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
-    <rect x="120" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
-    <rect x="148" y="22" width="16" height="3" fill="currentColor" opacity="0.22" />
+    <rect x="8" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
+    <rect x="36" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
+    <rect x="64" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
+    <rect x="92" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
+    <rect x="120" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
+    <rect x="148" y="28" width="16" height="3" fill={sunny ? '#FDE047' : 'currentColor'} opacity={sunny ? '0.45' : '0.22'} />
 
     {/* 4 Beatles silhouettes striding right (George, Paul barefoot, Ringo, John in white!) */}
     {/* 1. George (Denim) */}
-    <g transform="translate(36, 4)">
+    <g transform="translate(36, 10)">
       <rect x="3" y="0" width="4" height="4" fill="#18181B" />
       <rect x="4" y="1" width="3" height="3" fill="#E5A97C" />
       <rect x="2" y="5" width="5" height="6" fill="#3B82F6" />
@@ -609,7 +631,7 @@ export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className =
     </g>
 
     {/* 2. Paul (Suit, out of step, barefoot!) */}
-    <g transform="translate(66, 4)">
+    <g transform="translate(66, 10)">
       <rect x="3" y="0" width="4" height="4" fill="#27272A" />
       <rect x="4" y="1" width="3" height="3" fill="#E5A97C" />
       <rect x="2" y="5" width="5" height="6" fill="#3F3F46" />
@@ -621,7 +643,7 @@ export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className =
     </g>
 
     {/* 3. Ringo (Charcoal suit with crisp lapel contrast so he stays visible on dark backgrounds) */}
-    <g transform="translate(96, 4)">
+    <g transform="translate(96, 10)">
       <rect x="3" y="1" width="4" height="3" fill="#3F3F46" />
       <rect x="4" y="2" width="3" height="2" fill="#E5A97C" />
       <rect x="2" y="5" width="5" height="6" fill="#3F3F46" />
@@ -631,7 +653,7 @@ export const AbbeyRoadDivider: React.FC<{ className?: string }> = ({ className =
     </g>
 
     {/* 4. John (Iconic All-White Suit leading the way) */}
-    <g transform="translate(126, 4)">
+    <g transform="translate(126, 10)">
       <rect x="2" y="0" width="5" height="4" fill="#78350F" />
       <rect x="4" y="1" width="3" height="3" fill="#E5A97C" />
       <rect x="2" y="5" width="5" height="6" fill="#FAFAFA" />
@@ -1153,19 +1175,40 @@ export const PixelFlame: React.FC<{ className?: string }> = ({ className = '' })
  * Duolingo / Español Pixel Divider (Sibling to Abbey Road Divider)
  * Crisp pixel owl + 1,100+ flame + stepped milestone trail.
  */
-export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
+export const DuolingoStreakDivider: React.FC<{ boosted?: boolean; className?: string }> = ({
+  boosted = false,
+  className = '',
+}) => (
   <svg
-    viewBox="0 0 180 28"
-    className={`pixel-art w-full max-w-[360px] h-auto ${className}`}
+    viewBox="0 0 180 30"
+    className={`pixel-art w-full max-w-[360px] h-auto overflow-visible ${className}`}
     aria-label="Duolingo Spanish 1,100+ day streak pixel divider"
   >
     {/* Subtle pixel milestone dots leading up to the owl */}
     {[14, 24, 34, 44, 54].map((x) => (
-      <rect key={x} x={x} y="16" width="4" height="2" fill="currentColor" opacity="0.25" />
+      <rect
+        key={x}
+        x={x}
+        y="17"
+        width="4"
+        height="2"
+        fill={boosted ? '#58CC02' : 'currentColor'}
+        opacity={boosted ? '0.6' : '0.25'}
+      />
     ))}
 
-    {/* Pixel Owl (monochrome at rest -> Duolingo #58CC02 green on hover) */}
-    <g transform="translate(66, 3)">
+    {/* Pixel Owl (monochrome at rest -> Duolingo #58CC02 green on hover/boosted) */}
+    <g transform={boosted ? 'translate(66, 2)' : 'translate(66, 4)'}>
+      {/* Raised celebratory wings when boosted */}
+      {boosted && (
+        <>
+          <rect x="-2" y="5" width="3" height="5" fill="#58CC02" />
+          <rect x="17" y="5" width="3" height="5" fill="#58CC02" />
+          {/* Golden XP sparks */}
+          <rect x="-5" y="1" width="2" height="2" fill="#FACC15" />
+          <rect x="20" y="0" width="2" height="2" fill="#FACC15" />
+        </>
+      )}
       {/* Ear tufts */}
       <rect x="2" y="1" width="3" height="2" fill="#58CC02" />
       <rect x="13" y="1" width="3" height="2" fill="#58CC02" />
@@ -1187,8 +1230,15 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
       <rect x="11" y="18" width="3" height="2" fill="#F59E0B" />
     </g>
 
-    {/* Pixel Streak Flame next to owl */}
-    <g transform="translate(94, 7)">
+    {/* Pixel Streak Flame next to owl (blazes taller & brighter when boosted!) */}
+    <g transform={boosted ? 'translate(94, 4)' : 'translate(94, 8)'}>
+      {boosted && (
+        <>
+          <rect x="4" y="-2" width="2" height="3" fill="#FDE047" />
+          <rect x="1" y="2" width="2" height="2" fill="#F97316" />
+          <rect x="7" y="1" width="2" height="2" fill="#FACC15" />
+        </>
+      )}
       <rect x="4" y="1" width="2" height="2" fill="#F97316" />
       <rect x="3" y="3" width="4" height="3" fill="#F97316" />
       <rect x="2" y="6" width="6" height="5" fill="#EA580C" />
@@ -1197,7 +1247,7 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
     </g>
 
     {/* Tiny Spanish flag bar (Red / Yellow / Red) */}
-    <g transform="translate(112, 11)">
+    <g transform="translate(112, 12)">
       <rect x="0" y="0" width="12" height="2" fill="#EF4444" />
       <rect x="0" y="2" width="12" height="4" fill="#FACC15" />
       <rect x="0" y="6" width="12" height="2" fill="#EF4444" />
@@ -1205,7 +1255,15 @@ export const DuolingoStreakDivider: React.FC<{ className?: string }> = ({ classN
 
     {/* Trailing pixel milestone dots */}
     {[134, 144, 154, 164].map((x) => (
-      <rect key={x} x={x} y="16" width="4" height="2" fill="currentColor" opacity="0.25" />
+      <rect
+        key={x}
+        x={x}
+        y="17"
+        width="4"
+        height="2"
+        fill={boosted ? '#58CC02' : 'currentColor'}
+        opacity={boosted ? '0.6' : '0.25'}
+      />
     ))}
   </svg>
 )
