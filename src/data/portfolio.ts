@@ -111,7 +111,7 @@ export const PROJECTS: ProjectItem[] = [
       'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
     whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
     stack: ['Personal Itch', 'Visual Notes', 'Book Nerd'],
-    demoUrl: '/demos/readingmap/',
+    demoUrl: 'https://readingmap-showcase.vercel.app',
     accentHex: '#38BDF8',
   },
   {
@@ -127,7 +127,7 @@ export const PROJECTS: ProjectItem[] = [
       'Focused on crisp episode takeaways and searchable moments rather than trying to build another podcast player.',
     whatsNext: 'Linking related moments across episodes and a simple weekly recap.',
     stack: ['3hr Podcasts', 'Memory', 'Idea Capture'],
-    demoUrl: '/demos/podmind/',
+    demoUrl: 'https://podmind-demo.vercel.app',
     accentHex: '#A78BFA',
   },
   {
@@ -143,7 +143,7 @@ export const PROJECTS: ProjectItem[] = [
       'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
     whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
     stack: ['MBA Job Hunt', 'No Spreadsheets', 'Daily Habit'],
-    demoUrl: '/demos/jobpilot/',
+    demoUrl: 'https://jobpilot-demo-eight.vercel.app',
     accentHex: '#34D399',
   },
   {
