@@ -63,7 +63,7 @@ export const EASTER_EGGS: EasterEggDef[] = [
   {
     id: 'leap-of-faith',
     title: 'Leap of Faith',
-    hint: 'Click the perched Assassin or "Take the leap of faith" on Work With Me.',
+    hint: 'Click the perched Assassin or "Take the leap of faith" on Say Hello.',
     area: 'CONTACT',
   },
   {

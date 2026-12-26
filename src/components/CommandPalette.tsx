@@ -111,7 +111,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-contact',
         group: 'NAVIGATE',
-        label: 'Work With Me',
+        label: 'Say Hello',
         hint: 'Resume & contact',
         run: () => {
           document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
@@ -187,7 +187,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'act-blueprint',
         group: 'ACTIONS',
         label: 'Toggle Blueprint / X-Ray Spec Mode',
-        hint: 'CAD grid overlay for product & design nerds',
+        hint: 'CAD grid overlay for design nerds',
         run: () => {
           onToggleBlueprint()
         },

@@ -89,12 +89,12 @@ export const SPANISH_XP_FALLBACK = '358,424'
 
 export const PROFILE = {
   name: 'Nipun Tewari',
-  handle: 'PRODUCT & ML',
+  handle: 'CAMBRIDGE · BUILDER',
   role: 'Cambridge MBA Distinction Scholar · Ex-ML Engineer',
   college: "QUEENS' COLLEGE, CAMBRIDGE",
   location: 'Cambridge, UK',
-  bio: 'Transitioning from machine learning engineering into Product Management. I enjoy turning messy problems into simple tools, rowing on the Cam, and reading a bit of everything.',
-  status: 'OPEN TO PRODUCT ROLES',
+  bio: 'Spent four years building ML systems at Groww and JioStar. Now at Cambridge for my MBA, rowing early mornings on the Cam, tinkering with small tools, and figuring out what to build next.',
+  status: 'BUILDING & EXPLORING',
   email: 'nipuntewari11@gmail.com',
   resumeUrl: '/resume.pdf',
   links: {

@@ -45,7 +45,7 @@ const STOPS: JourneyStop[] = [
     place: 'Groww',
     role: 'Machine Learning Engineer 1 -> 2 (Promoted)',
     summary:
-      'Joined one of India’s fastest-growing fintech platforms, earned a promotion from MLE 1 to MLE 2, and saw up close how simple product design wins millions of users.',
+      'Joined one of India’s fastest-growing investing platforms, grew from MLE 1 to MLE 2, and saw up close how thoughtful engineering turns into something millions of people actually trust.',
     accentClass: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-300',
   },
   {
@@ -67,13 +67,14 @@ const STOPS: JourneyStop[] = [
     place: "Queens' College · Cambridge MBA",
     role: 'MBA Distinction Award Scholar',
     summary:
-      'Here in Cambridge sharpening my product instincts, connecting with and making friends from around the world, and building small tools to bridge engineering depth with product thinking.',
+      'Here in Cambridge meeting people from all over the world, rowing on the Cam before sunrise, and building small tools to scratch my own itches.',
     accentClass: 'border-emerald-400/70 bg-emerald-500/15 text-emerald-300',
   },
 ]
 
 export const JourneyRiverSection: React.FC = () => {
   const [activeStop, setActiveStop] = useState<JourneyStopId>('cambridge')
+  const [hiking, setHiking] = useState(false)
   const [autoPlaying, setAutoPlaying] = useState(false)
   const timersRef = useRef<number[]>([])
 
@@ -91,24 +92,30 @@ export const JourneyRiverSection: React.FC = () => {
     setAutoPlaying(false)
     if (id === activeStop) return
     playCdClick()
+    setHiking(true)
     setActiveStop(id)
+    const t = window.setTimeout(() => setHiking(false), 750)
+    timersRef.current.push(t)
   }
 
   const handlePlayDescent = () => {
     if (autoPlaying) {
       clearTimers()
       setAutoPlaying(false)
+      setHiking(false)
       return
     }
 
     clearTimers()
     setAutoPlaying(true)
+    setHiking(true)
     setActiveStop('nainital')
     playCdClick()
 
     const sequence: JourneyStopId[] = ['hyderabad', 'groww', 'jiohotstar', 'cambridge']
     sequence.forEach((stopId, idx) => {
       const t = window.setTimeout(() => {
+        setHiking(true)
         setActiveStop(stopId)
         playCdClick()
       }, (idx + 1) * 1650)
@@ -116,8 +123,9 @@ export const JourneyRiverSection: React.FC = () => {
     })
 
     const finishTimer = window.setTimeout(() => {
+      setHiking(false)
       setAutoPlaying(false)
-    }, sequence.length * 1650 + 600)
+    }, sequence.length * 1650 + 750)
     timersRef.current.push(finishTimer)
   }
 
@@ -148,25 +156,26 @@ export const JourneyRiverSection: React.FC = () => {
             {autoPlaying ? (
               <>
                 <Square className="h-2.5 w-2.5 fill-current" />
-                STOP
+                STOP HIKE
               </>
             ) : (
               <>
                 <Play className="h-2.5 w-2.5 fill-current" />
-                TRACE DESCENT
+                HIKE THE TRAIL
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Topographic Elevation Profile Canvas */}
+      {/* Scenic Pixel Mountain Descent Canvas */}
       <div className="group">
         <div className="relative overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[#09090B]">
           <PixelElevationProfile
             activeStop={activeStop}
+            hiking={hiking || autoPlaying}
             onSelectStop={selectStop}
-            className={autoPlaying ? '' : 'mono-to-color'}
+            className={hiking || autoPlaying ? '' : 'mono-to-color'}
           />
           <div className="dither-overlay absolute inset-0 pointer-events-none opacity-30" />
         </div>
