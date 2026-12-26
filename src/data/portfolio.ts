@@ -99,20 +99,20 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'readingmap',
-    name: 'ReadingMap',
-    tag: 'WEB APP · READING',
+    id: 'jobpilot',
+    name: 'JobPilot',
+    tag: 'WORKFLOW · CAREER',
     status: 'LIVE DEMO',
-    sprite: 'readingmap',
-    tagline: 'A visual way to map out books, notes, and how ideas connect.',
+    sprite: 'jobpilot',
+    tagline: 'A simple workspace for tracking applications, referrals, and follow-ups.',
     problem:
-      'I read a lot, but my highlights end up buried in separate lists and I forget how different books tie together.',
+      'Spreadsheets get messy fast during a job search. Follow-ups slip, referral notes get scattered, and prep feels chaotic.',
     tradeoff:
-      'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
-    whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
-    stack: ['Personal Itch', 'Visual Notes', 'Book Nerd'],
-    demoUrl: 'https://readingmap-showcase.vercel.app',
-    accentHex: '#38BDF8',
+      'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
+    whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
+    stack: ['MBA Job Hunt', 'No Spreadsheets', 'Daily Habit'],
+    demoUrl: 'https://jobpilot-demo-eight.vercel.app',
+    accentHex: '#34D399',
   },
   {
     id: 'podmind',
@@ -131,20 +131,20 @@ export const PROJECTS: ProjectItem[] = [
     accentHex: '#A78BFA',
   },
   {
-    id: 'jobpilot',
-    name: 'JobPilot',
-    tag: 'WORKFLOW · CAREER',
+    id: 'readingmap',
+    name: 'ReadingMap',
+    tag: 'WEB APP · READING',
     status: 'LIVE DEMO',
-    sprite: 'jobpilot',
-    tagline: 'A simple workspace for tracking applications, referrals, and follow-ups.',
+    sprite: 'readingmap',
+    tagline: 'A visual way to map out books, notes, and how ideas connect.',
     problem:
-      'Spreadsheets get messy fast during a job search. Follow-ups slip, referral notes get scattered, and prep feels chaotic.',
+      'I read a lot, but my highlights end up buried in separate lists and I forget how different books tie together.',
     tradeoff:
-      'Kept the stages opinionated with quick keyboard shortcuts instead of overbuilding custom CRM settings.',
-    whatsNext: 'Company-specific prep notes and gentle follow-up reminders.',
-    stack: ['MBA Job Hunt', 'No Spreadsheets', 'Daily Habit'],
-    demoUrl: 'https://jobpilot-demo-eight.vercel.app',
-    accentHex: '#34D399',
+      'Kept v1 focused on a clean visual map and fast book logging instead of adding social feeds or heavy imports.',
+    whatsNext: 'Grouping themes across books and an easy way to share a reading shelf.',
+    stack: ['Personal Itch', 'Visual Notes', 'Book Nerd'],
+    demoUrl: 'https://readingmap-showcase.vercel.app',
+    accentHex: '#38BDF8',
   },
   {
     id: 'youtube-study-notes',
