@@ -563,16 +563,7 @@ button:active:not(:disabled) {
   animation: fireflyGlow 3.6s ease-in-out infinite;
 }
 
-/* Self-drawing gallery ink signature on Work With Me (normalized via pathLength="100") */
-@keyframes drawSignature {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
+/* Self-drawing gallery ink signature dot on Say Hello */
 @keyframes fadeInDot {
   from {
     opacity: 0;
@@ -582,15 +573,6 @@ button:active:not(:disabled) {
     opacity: 1;
     transform: scale(1);
   }
-}
-
-.signature-path {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-}
-
-.signature-path.drawn {
-  animation: drawSignature 2.1s cubic-bezier(0.35, 0, 0.2, 1) forwards;
 }
 
 .signature-dot {
