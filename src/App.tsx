@@ -27,7 +27,6 @@ import {
   AbbeyRoadDivider,
   DuolingoStreakDivider,
   SirAlexDivider,
-  PixelRowingShell,
 } from './components/PixelSprites'
 
 export const App: React.FC = () => {
@@ -222,20 +221,12 @@ export const App: React.FC = () => {
         Skip to content
       </a>
 
-      {/* Top River Cam Scroll Progress Track (cleanly flush on mobile; gliding QCBC shell on sm+) */}
-      <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        <div className="relative h-[2px] w-full bg-[var(--border-subtle)]/70">
-          <div
-            className="h-full bg-[var(--ink-primary)] transition-[width] duration-75"
-            style={{ width: `${scrollPct}%` }}
-          />
-          <div
-            className="hidden sm:block absolute -top-[4px] text-[var(--ink-primary)] transition-[left] duration-75"
-            style={{ left: `clamp(6px, calc(${scrollPct}% - 14px), calc(100% - 34px))` }}
-          >
-            <PixelRowingShell className="h-2.5 w-6" />
-          </div>
-        </div>
+      {/* Clean 2px Top Scroll Progress Line */}
+      <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[var(--border-subtle)]/70 pointer-events-none">
+        <div
+          className="h-full w-full origin-left bg-[var(--ink-primary)] transition-transform duration-75"
+          style={{ transform: `scaleX(${scrollPct / 100})` }}
+        />
       </div>
 
       {/* Minimal Top Bar (Apple-clean 6 destinations + accessible touch targets) */}
