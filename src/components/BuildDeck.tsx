@@ -95,8 +95,8 @@ export const BuildDeck: React.FC = () => {
               </span>
             </div>
 
-            {/* Tactile Pixel Tile Grid (scales cleanly to 12-20+ builds) */}
-            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-3 gap-2.5 max-h-[320px] overflow-y-auto pr-0.5">
+            {/* Tactile Pixel Tile Grid (padded so selected border & focus ring NEVER clip on mobile/desktop!) */}
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto p-1 -m-1">
               {visibleProjects.map((project) => {
                 const isSelected = project.id === activeProject.id
                 const slotNum = String(PROJECTS.findIndex((p) => p.id === project.id) + 1).padStart(
@@ -109,10 +109,10 @@ export const BuildDeck: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedId(project.id)}
                     aria-pressed={isSelected}
-                    className={`group relative flex flex-col items-center justify-between rounded-lg border-2 p-2.5 min-h-[86px] text-center transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer ${
+                    className={`group relative flex flex-col items-center justify-between rounded-lg border-2 p-2.5 min-h-[86px] text-center transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 cursor-pointer ${
                       isSelected
-                        ? 'border-[var(--ink-primary)] bg-[var(--bg-elevated)] shadow-md -translate-y-0.5'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]/60 hover:-translate-y-0.5'
+                        ? 'border-[var(--ink-primary)] bg-[var(--bg-elevated)] shadow-sm'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated)]/60'
                     }`}
                     title={project.name}
                   >

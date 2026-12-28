@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Moon, Sun, Sparkles, Command, Trophy, Volume2, VolumeX } from 'lucide-react'
 import { HeroBanner } from './components/HeroBanner'
 import { BuildDeck } from './components/BuildDeck'
@@ -51,7 +51,9 @@ export const App: React.FC = () => {
       return []
     }
   })
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ id: number; message: string } | null>(null)
+  const toastTimerRef = useRef<number | null>(null)
+  const missionTimerRef = useRef<number | null>(null)
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
   const [livePodcast, setLivePodcast] = useState<LivePodcastData | null>(null)
@@ -68,10 +70,32 @@ export const App: React.FC = () => {
   const [hayImpact, setHayImpact] = useState(false)
   const [leapSynchronized, setLeapSynchronized] = useState(false)
 
+  const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current)
+    }
+    setToast({ id: Date.now(), message })
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null)
+      toastTimerRef.current = null
+    }, 2600)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
+      if (missionTimerRef.current) window.clearTimeout(missionTimerRef.current)
+    }
+  }, [])
+
   const triggerMissionPassed = useCallback(() => {
     playMissionPassed()
     setMissionPassedVisible(true)
-    setTimeout(() => setMissionPassedVisible(false), 2700)
+    if (missionTimerRef.current) window.clearTimeout(missionTimerRef.current)
+    missionTimerRef.current = window.setTimeout(() => {
+      setMissionPassedVisible(false)
+      missionTimerRef.current = null
+    }, 2700)
   }, [])
 
   const unlockEgg = useCallback(
@@ -89,13 +113,13 @@ export const App: React.FC = () => {
         } else {
           const def = EASTER_EGGS.find((e) => e.id === id)
           if (def) {
-            setToast(`UNLOCKED (${next.length}/${EASTER_EGGS.length}): ${def.title}`)
+            showToast(`UNLOCKED (${next.length}/${EASTER_EGGS.length}): ${def.title}`)
           }
         }
         return next
       })
     },
-    [triggerMissionPassed],
+    [triggerMissionPassed, showToast],
   )
 
   const resetEggs = useCallback(() => {
@@ -119,9 +143,9 @@ export const App: React.FC = () => {
     setHayImpact(true)
     setLeapSynchronized(true)
     unlockEgg('leap-of-faith')
-    setToast('VIEWPOINT SYNCHRONIZED · Safe landing in the hay cart!')
+    showToast('VIEWPOINT SYNCHRONIZED · Safe landing in the hay cart!')
     setTimeout(() => setHayImpact(false), 950)
-  }, [unlockEgg])
+  }, [unlockEgg, showToast])
 
   const handleLeapFinish = useCallback(() => {
     setLeapOrigin(null)
@@ -151,16 +175,6 @@ export const App: React.FC = () => {
       cancelled = true
     }
   }, [])
-
-  const showToast = useCallback((message: string) => {
-    setToast(message)
-  }, [])
-
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(null), 2600)
-    return () => clearTimeout(timer)
-  }, [toast])
 
   useEffect(() => {
     const root = document.documentElement
@@ -208,7 +222,7 @@ export const App: React.FC = () => {
         Skip to content
       </a>
 
-      {/* Top River Cam Scroll Progress Track with Gliding QCBC Rowing Shell */}
+      {/* Top River Cam Scroll Progress Track (cleanly flush on mobile; gliding QCBC shell on sm+) */}
       <div className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
         <div className="relative h-[2px] w-full bg-[var(--border-subtle)]/70">
           <div
@@ -216,10 +230,10 @@ export const App: React.FC = () => {
             style={{ width: `${scrollPct}%` }}
           />
           <div
-            className="absolute -top-[7px] text-[var(--ink-primary)] transition-[left] duration-75"
+            className="hidden sm:block absolute -top-[4px] text-[var(--ink-primary)] transition-[left] duration-75"
             style={{ left: `clamp(6px, calc(${scrollPct}% - 14px), calc(100% - 34px))` }}
           >
-            <PixelRowingShell className="h-3 w-7" />
+            <PixelRowingShell className="h-2.5 w-6" />
           </div>
         </div>
       </div>
@@ -577,10 +591,15 @@ export const App: React.FC = () => {
         </button>
       )}
 
-      {/* Minimal Pixel Toast */}
+      {/* Minimal Pixel Toast (auto-dismissing, safe above iOS Safari bottom bar) */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono-code text-xs text-[var(--ink-primary)] shadow-2xl">
-          &gt; {toast}
+        <div
+          key={toast.id}
+          role="status"
+          aria-live="polite"
+          className="pointer-events-none fixed bottom-16 sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 mx-auto sm:mx-0 max-w-md rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3.5 py-2 font-mono-code text-xs text-[var(--ink-primary)] shadow-2xl"
+        >
+          &gt; {toast.message}
         </div>
       )}
     </div>

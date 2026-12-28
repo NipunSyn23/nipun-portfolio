@@ -37,21 +37,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const commands: CommandItem[] = useMemo(
     () => [
       {
-        id: 'nav-journey',
+        id: 'nav-builds',
         group: 'NAVIGATE',
-        label: '01 // The Voyage: Four Cities, One River',
-        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge MBA',
+        label: '01 // Build Deck',
+        hint: 'JobPilot, PodMind, ReadingMap, Subtext, Lectura',
         run: () => {
-          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
+          document.getElementById('builds')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
-        id: 'nav-builds',
+        id: 'nav-journey',
         group: 'NAVIGATE',
-        label: '02 // Build Deck',
-        hint: 'ReadingMap, PodMind, JobPilot, YouTube Notes',
+        label: '02 // The Descent: 2,084m to 6m',
+        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge',
         run: () => {
-          document.getElementById('builds')?.scrollIntoView({ behavior: 'smooth' })
+          document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
         },
       },
       {
