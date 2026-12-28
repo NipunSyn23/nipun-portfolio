@@ -5,7 +5,7 @@ import { BuildDeck } from './components/BuildDeck'
 import { WritingSection } from './components/WritingSection'
 import { GallerySection } from './components/GallerySection'
 import { BookshelfSection } from './components/BookshelfSection'
-import { JourneyRiverSection } from './components/JourneyRiverSection'
+import { JourneyRiverSection, type CityWeatherMap } from './components/JourneyRiverSection'
 import { LecturesSection, type LivePodcastData } from './components/LecturesSection'
 import { WorldMapSection } from './components/WorldMapSection'
 import { GamesSection } from './components/GamesSection'
@@ -57,6 +57,7 @@ export const App: React.FC = () => {
   const [liveStreak, setLiveStreak] = useState<number | null>(null)
   const [liveSpanishXp, setLiveSpanishXp] = useState<number | null>(null)
   const [livePodcast, setLivePodcast] = useState<LivePodcastData | null>(null)
+  const [liveWeather, setLiveWeather] = useState<CityWeatherMap | null>(null)
   const [abbeyRevealed, setAbbeyRevealed] = useState(false)
   const [duoBoosted, setDuoBoosted] = useState(false)
   const [duoQuipIdx, setDuoQuipIdx] = useState(0)
@@ -166,6 +167,9 @@ export const App: React.FC = () => {
         }
         if (data.podcast && typeof data.podcast.title === 'string') {
           setLivePodcast(data.podcast)
+        }
+        if (data.weather && typeof data.weather === 'object') {
+          setLiveWeather(data.weather)
         }
       })
       .catch(() => {
@@ -370,7 +374,7 @@ export const App: React.FC = () => {
         {/* === ACT I: WORK & STORY === */}
         <BuildDeck />
 
-        <JourneyRiverSection />
+        <JourneyRiverSection liveWeather={liveWeather} />
 
         <WritingSection />
 

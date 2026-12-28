@@ -9,6 +9,58 @@ const DUOLINGO_USER = 'nipunsyn'
 const PODCAST_GIST_RAW =
   'https://gist.githubusercontent.com/NipunSyn23/80227ac70810e1423b6a3ddecc67f910/raw/now-listening.json'
 
+// Open-Meteo batch request for all 4 journey cities (free, zero API keys, 1 HTTP call!)
+const WEATHER_CITIES = [
+  { id: 'nainital', lat: 29.3803, lon: 79.4636 },
+  { id: 'hyderabad', lat: 17.385, lon: 78.4867 },
+  { id: 'bengaluru', lat: 12.9716, lon: 77.5946 },
+  { id: 'cambridge', lat: 52.2053, lon: 0.1218 },
+] as const
+
+type WeatherCondition = 'clear' | 'cloudy' | 'fog' | 'rain' | 'snow' | 'storm'
+
+function mapWmoCode(code: number): { condition: WeatherCondition; label: string } {
+  if (code === 0) return { condition: 'clear', label: 'Clear' }
+  if (code <= 3) return { condition: 'cloudy', label: code === 1 ? 'Mostly Clear' : 'Cloudy' }
+  if (code === 45 || code === 48) return { condition: 'fog', label: 'Misty' }
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82))
+    return { condition: 'rain', label: 'Rain' }
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86)
+    return { condition: 'snow', label: 'Snow' }
+  if (code >= 95) return { condition: 'storm', label: 'Storm' }
+  return { condition: 'cloudy', label: 'Cloudy' }
+}
+
+async function getCitiesWeather() {
+  try {
+    const lats = WEATHER_CITIES.map((c) => c.lat).join(',')
+    const lons = WEATHER_CITIES.map((c) => c.lon).join(',')
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=auto`
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'nipun-portfolio-api/1.0', Accept: 'application/json' },
+    })
+    if (!res.ok) return null
+    const raw = (await res.json()) as Array<{
+      current?: { temperature_2m?: number; weather_code?: number }
+    }>
+    if (!Array.isArray(raw)) return null
+    const out: Record<string, { tempC: number; condition: WeatherCondition; label: string }> = {}
+    WEATHER_CITIES.forEach((city, idx) => {
+      const cur = raw[idx]?.current
+      if (!cur || typeof cur.weather_code !== 'number') return
+      const mapped = mapWmoCode(cur.weather_code)
+      out[city.id] = {
+        tempC: Math.round(cur.temperature_2m ?? 15),
+        condition: mapped.condition,
+        label: mapped.label,
+      }
+    })
+    return Object.keys(out).length > 0 ? out : null
+  } catch {
+    return null
+  }
+}
+
 function decodeXml(str = ''): string {
   return str
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -141,10 +193,11 @@ export default async function handler(
     status: (code: number) => { json: (body: unknown) => void }
   },
 ) {
-  const [articles, duolingo, podcast] = await Promise.all([
+  const [articles, duolingo, podcast, weather] = await Promise.all([
     getSubstackArticles(),
     getDuolingoStats(),
     getApplePodcastNowListening(),
+    getCitiesWeather(),
   ])
 
   // Edge cache for 15 minutes, serve stale for 24h while revalidating
@@ -154,5 +207,6 @@ export default async function handler(
     articles,
     duolingo,
     podcast,
+    weather,
   })
 }
