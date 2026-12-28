@@ -48,8 +48,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-journey',
         group: 'NAVIGATE',
-        label: '02 // The Descent: 2,084m to 6m',
-        hint: 'Nainital -> BITS Hyderabad -> Groww & JioHotstar -> Cambridge',
+        label: '02 // The Run: Four Cities, One Track',
+        hint: 'Nainital -> Hyderabad (Charminar) -> Bengaluru -> Cambridge (King’s Parade)',
         run: () => {
           document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' })
         },
