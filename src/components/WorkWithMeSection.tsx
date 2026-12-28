@@ -10,17 +10,9 @@ export const WorkWithMeSection: React.FC<{
 }> = ({ onLeapOfFaith, leaping = false }) => {
   const [copied, setCopied] = useState(false)
   const [sigVisible, setSigVisible] = useState(false)
-  const [sigLen, setSigLen] = useState(420)
   const perchRef = useRef<HTMLButtonElement>(null)
   const sigRef = useRef<HTMLDivElement>(null)
   const sigPathRef = useRef<SVGPathElement>(null)
-
-  useEffect(() => {
-    const pathEl = sigPathRef.current
-    if (pathEl) {
-      setSigLen(Math.ceil(pathEl.getTotalLength()) + 4)
-    }
-  }, [])
 
   useEffect(() => {
     const el = sigRef.current
@@ -35,11 +27,49 @@ export const WorkWithMeSection: React.FC<{
           obs.disconnect()
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.2 },
     )
     obs.observe(el)
     return () => obs.disconnect()
   }, [])
+
+  // Silky 60fps requestAnimationFrame fountain-pen draw (100% immune to Safari/WebKit CSS dashoffset bugs!)
+  useEffect(() => {
+    const pathEl = sigPathRef.current
+    if (!pathEl) return
+    const total = pathEl.getTotalLength()
+
+    if (!sigVisible) {
+      pathEl.style.strokeDasharray = `${total + 4}`
+      pathEl.style.strokeDashoffset = `${total + 4}`
+      return
+    }
+
+    const duration = 1750
+    const startTime = performance.now()
+    let rafId = 0
+
+    const draw = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration)
+      // Smooth fountain-pen ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3)
+      const offset = (total + 4) * (1 - eased)
+      pathEl.style.strokeDashoffset = `${Math.max(0, offset)}`
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(draw)
+      } else {
+        // Guarantee complete unbroken stroke at rest on every browser
+        pathEl.style.strokeDasharray = 'none'
+        pathEl.style.strokeDashoffset = '0'
+      }
+    }
+
+    rafId = requestAnimationFrame(draw)
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+    }
+  }, [sigVisible])
 
   const handleCopyEmail = async () => {
     try {
@@ -143,11 +173,13 @@ export const WorkWithMeSection: React.FC<{
           ref={sigRef}
           className="mt-6 flex flex-wrap items-end justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 font-mono-code text-[11px] text-[var(--ink-muted)]"
         >
-          <div className="flex flex-col gap-1.5">
-            {/* Single continuous fountain-pen "Nipun" signature (true getTotalLength() for silky Safari + Chrome draw!) */}
+          <div className="flex flex-col items-start gap-1.5">
+            {/* Single continuous fountain-pen "Nipun" signature (rAF-driven for zero Safari/Chrome glitches) */}
             <svg
               viewBox="0 0 136 36"
-              className="h-7 w-auto text-[var(--ink-primary)]/85"
+              width={136}
+              height={36}
+              className="h-8 w-[122px] shrink-0 text-[var(--ink-primary)]/90"
               fill="none"
               aria-label="Nipun signature"
             >
@@ -155,14 +187,9 @@ export const WorkWithMeSection: React.FC<{
                 ref={sigPathRef}
                 d="M8 27 C10 15, 13 6, 15 6 C17 6, 20 25, 23 25 C26 25, 29 9, 32 7 C31 14, 32 23, 35 23 C37 23, 39 17, 41 15 C40 19, 41 23, 44 23 C46 23, 48 18, 50 15 C49 20, 48 27, 47 31 C49 24, 51 15, 55 14 C59 14, 59 21, 53 22 C56 23, 60 20, 62 16 C61 20, 63 23, 66 23 C69 23, 71 19, 73 16 C72 20, 74 23, 77 23 C79 23, 81 18, 83 15 C82 19, 82 23, 84 23 C86 19, 89 15, 92 15 C94 15, 95 21, 98 22 C104 24, 114 21, 126 19"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.85"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{
-                  strokeDasharray: sigLen,
-                  strokeDashoffset: sigVisible ? 0 : sigLen,
-                  transition: 'stroke-dashoffset 2.1s cubic-bezier(0.25, 0.1, 0.25, 1)',
-                }}
               />
               <circle
                 cx="41.5"
