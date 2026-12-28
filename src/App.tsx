@@ -27,6 +27,7 @@ import {
   AbbeyRoadDivider,
   DuolingoStreakDivider,
   SirAlexDivider,
+  PixelRowingShell,
 } from './components/PixelSprites'
 
 export const App: React.FC = () => {
@@ -185,7 +186,9 @@ export const App: React.FC = () => {
   }, [darkMode])
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0
+    const updateScroll = () => {
+      rafId = 0
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
       if (docHeight <= 0) {
         setScrollPct(0)
@@ -194,9 +197,15 @@ export const App: React.FC = () => {
       const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100))
       setScrollPct(pct)
     }
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll)
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
+    updateScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   // Global Cmd+K / Ctrl+K shortcut for Command Palette
@@ -221,16 +230,8 @@ export const App: React.FC = () => {
         Skip to content
       </a>
 
-      {/* Clean 2px Top Scroll Progress Line */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-[var(--border-subtle)]/70 pointer-events-none">
-        <div
-          className="h-full w-full origin-left bg-[var(--ink-primary)] transition-transform duration-75"
-          style={{ transform: `scaleX(${scrollPct / 100})` }}
-        />
-      </div>
-
-      {/* Minimal Top Bar (Apple-clean 6 destinations + accessible touch targets) */}
-      <header className="sticky top-[2px] z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
+      {/* Minimal Top Bar with Bottom-Edge River Cam Progress Track & Gliding Rowing Boat */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 sm:px-6 h-14">
           <a
             href="#top"
@@ -338,6 +339,26 @@ export const App: React.FC = () => {
             >
               {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+          </div>
+        </div>
+
+        {/* Bottom-Edge River Cam Scroll Progress Line + Gliding Boat (never clipped by notches!) */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-visible">
+          {/* Straight wake line that strictly starts at 0 and ends right at the boat's stern */}
+          <div
+            className="h-full bg-[var(--ink-primary)] will-change-[width]"
+            style={{
+              width: `calc((100% - 36px) * ${scrollPct / 100})`,
+            }}
+          />
+          {/* Sleek Cambridge Rowing Shell riding cleanly on top of the header's bottom edge */}
+          <div
+            className="absolute bottom-[1px] left-0 text-[var(--ink-primary)] will-change-transform"
+            style={{
+              transform: `translate3d(calc((100vw - 36px) * ${scrollPct / 100}), 0, 0)`,
+            }}
+          >
+            <PixelRowingShell className="h-[13px] w-[36px] block" />
           </div>
         </div>
       </header>

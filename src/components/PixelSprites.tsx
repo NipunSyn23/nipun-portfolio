@@ -903,12 +903,26 @@ export const PixelRhcpAsterisk: React.FC<{ className?: string }> = ({ className 
  * Tiny Pixel Rowing Shell (for Top Scroll Progress Bar)
  */
 export const PixelRowingShell: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg viewBox="0 0 24 10" className={`pixel-art ${className}`} aria-hidden="true">
-    <rect x="2" y="6" width="20" height="2" fill="currentColor" />
-    <rect x="22" y="7" width="2" height="1" fill="#10B981" />
-    <rect x="9" y="3" width="2" height="3" fill="currentColor" />
-    <rect x="9" y="1" width="2" height="2" fill="currentColor" />
-    <rect x="6" y="5" width="8" height="1" fill="#10B981" />
+  <svg viewBox="0 0 36 14" className={`pixel-art ${className}`} aria-hidden="true">
+    {/* Tiny stern wake ripple connecting cleanly into the straight progress line */}
+    <rect x="0" y="12" width="3" height="1" fill="currentColor" opacity="0.55" />
+    {/* Sleek tapered Cambridge racing shell hull (pointed bow on right, raised stern on left) */}
+    <rect x="5" y="9" width="24" height="2" fill="currentColor" />
+    <rect x="4" y="10" width="27" height="2" fill="currentColor" />
+    <rect x="7" y="12" width="22" height="1" fill="currentColor" opacity="0.8" />
+    {/* Pointed bow ball & Queens' emerald racing stripe along the gunwale */}
+    <rect x="31" y="10" width="3" height="1" fill="currentColor" />
+    <rect x="34" y="10" width="2" height="1" fill="#10B981" />
+    <rect x="6" y="10" width="23" height="1" fill="#10B981" />
+    {/* Seated rower in the cockpit */}
+    <rect x="16" y="3" width="3" height="2" fill="#FDBA74" />
+    <rect x="16" y="2" width="3" height="1" fill="currentColor" />
+    <rect x="15" y="5" width="4" height="4" fill="currentColor" />
+    {/* Diagonal wooden oar shaft + Queens' green blade dipping into the waterline */}
+    <rect x="14" y="7" width="3" height="1" fill="#D1A173" />
+    <rect x="11" y="8" width="3" height="1" fill="#D1A173" />
+    <rect x="8" y="9" width="3" height="1" fill="#D1A173" />
+    <rect x="4" y="10" width="4" height="2" fill="#10B981" />
   </svg>
 )
 
