@@ -115,7 +115,7 @@ export const BookshelfSection: React.FC<{ onUnlockEgg?: (id: EasterEggId) => voi
                 title="Fender Stratocaster (click to strum)"
                 aria-label="Fender Stratocaster guitar Easter egg, click to strum"
               >
-                <PixelStratocaster className="mono-to-color h-44 w-auto drop-shadow-md" />
+                <PixelStratocaster className="mono-to-color h-36 sm:h-44 w-auto drop-shadow-md" />
                 <span className="sr-only">Strum Stratocaster</span>
               </button>
             </div>

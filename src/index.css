@@ -54,7 +54,8 @@
     background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 20px 20px;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -114,9 +115,18 @@
   box-shadow: 0 1px 3px rgba(23, 21, 19, 0.04);
 }
 
-/* Tactile press feedback for phone thumbs */
+/* Subtle tactile feedback without distorting full-width dividers or borders on iOS */
 button:active:not(:disabled) {
-  transform: scale(0.985);
+  opacity: 0.88;
+}
+
+/* Prevent sticky hover lifts on touch devices */
+@media (hover: none) {
+  .hover\:-translate-y-0\.5:hover,
+  .hover\:-translate-y-1:hover,
+  .hover\:-translate-y-1\.5:hover {
+    transform: none !important;
+  }
 }
 
 /* Subtle scanline / dither overlay for Clash-style banner texture */

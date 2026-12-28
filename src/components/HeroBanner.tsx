@@ -90,7 +90,45 @@ export const HeroBanner: React.FC<{
   const [activeHint, setActiveHint] = useState<string | null>(null)
   const [newtonMyth, setNewtonMyth] = useState(false)
   const [activeTileStory, setActiveTileStory] = useState<string | null>(null)
+  const hintTimerRef = useRef<number | null>(null)
+  const tileTimerRef = useRef<number | null>(null)
+
+  const flashHint = (msg: string | null, autoClearMs = 0) => {
+    if (hintTimerRef.current) {
+      window.clearTimeout(hintTimerRef.current)
+      hintTimerRef.current = null
+    }
+    setActiveHint(msg)
+    if (msg && autoClearMs > 0) {
+      hintTimerRef.current = window.setTimeout(() => {
+        setActiveHint(null)
+        hintTimerRef.current = null
+      }, autoClearMs)
+    }
+  }
+
+  const flashTileStory = (msg: string | null, autoClearMs = 0) => {
+    if (tileTimerRef.current) {
+      window.clearTimeout(tileTimerRef.current)
+      tileTimerRef.current = null
+    }
+    setActiveTileStory(msg)
+    if (msg && autoClearMs > 0) {
+      tileTimerRef.current = window.setTimeout(() => {
+        setActiveTileStory(null)
+        tileTimerRef.current = null
+      }, autoClearMs)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (hintTimerRef.current) window.clearTimeout(hintTimerRef.current)
+      if (tileTimerRef.current) window.clearTimeout(tileTimerRef.current)
+    }
+  }, [])
   const [heroKicks, setHeroKicks] = useState(0)
+  const [isJuggling, setIsJuggling] = useState(false)
   const [ballState, setBallState] = useState<{
     y: number
     x: number
@@ -131,14 +169,14 @@ export const HeroBanner: React.FC<{
       playRooneyChant()
       onUnlockEgg?.('hero-juggle')
       onToast?.('♪ STRETFORD END: “ROO-NEY! ROO-NEY!” (#10) ♪')
-      setActiveHint('10 KEEPY-UPS · ROONEY #10! Keep going to 20 for United!')
+      flashHint('10 KEEPY-UPS · ROONEY #10! Keep going to 20 for United!', 3500)
     } else if (nextCount === 20 || (nextCount > 0 && nextCount % 20 === 0)) {
       playUnitedChant()
       onUnlockEgg?.('hero-juggle')
       onToast?.('♪ OLD TRAFFORD: “U-NI-TED! U-NI-TED!” (20×) ♪')
-      setActiveHint('20 KEEPY-UPS · THEATRE OF DREAMS! SEE YOU 27 DEC.')
+      flashHint('20 KEEPY-UPS · THEATRE OF DREAMS! SEE YOU 27 DEC.', 3500)
     } else {
-      setActiveHint(`KEEPY-UP ×${nextCount} · Tap fast to alternate feet!`)
+      flashHint(`KEEPY-UP ×${nextCount}`, 2200)
     }
   }
 
@@ -162,6 +200,7 @@ export const HeroBanner: React.FC<{
     const p = physRef.current
     if (p.active) return
     p.active = true
+    setIsJuggling(true)
     p.lastTime = performance.now()
 
     const step = (ts: number) => {
@@ -203,6 +242,7 @@ export const HeroBanner: React.FC<{
           p.footLift = 0
           p.queuedKicks = 0
           p.active = false
+          setIsJuggling(false)
           setBallState({ y: 0, x: 0, rot: p.rot, footLift: 0, activeFoot: 'right' })
           return
         }
@@ -252,7 +292,7 @@ export const HeroBanner: React.FC<{
   const oldTraffordStory = getOldTraffordStory(now)
 
   return (
-    <section id="top" className="pt-20 sm:pt-24 pb-10">
+    <section id="top" className="pt-6 sm:pt-10 pb-8 sm:pb-10">
       {/* Clash-Royale-Inspired Break-the-Frame Banner */}
       <div className="relative">
         {/* Main Banner Ribbon Container */}
@@ -266,12 +306,13 @@ export const HeroBanner: React.FC<{
               setNewtonMyth(next)
               playAppleDrop()
               if (next) {
-                setActiveHint(
+                flashHint(
                   'NEWTON MYTH: Legend says Isaac Newton built this without bolts. Fact: He died 22 yrs earlier (1749, Wm. Etheridge).',
+                  6000,
                 )
                 onToast?.('Myth: Newton built it without bolts. Fact: Built 1749 (22 yrs after his death)!')
               } else {
-                setActiveHint(null)
+                flashHint(null)
               }
             }}
             onKeyDown={(e) => {
@@ -327,10 +368,10 @@ export const HeroBanner: React.FC<{
                   href={badge.href}
                   target={badge.external ? '_blank' : undefined}
                   rel={badge.external ? 'noreferrer' : undefined}
-                  onMouseEnter={() => setActiveHint(`${badge.label}: ${badge.hint}`)}
-                  onMouseLeave={() => setActiveHint(null)}
-                  onFocus={() => setActiveHint(`${badge.label}: ${badge.hint}`)}
-                  onBlur={() => setActiveHint(null)}
+                  onMouseEnter={() => flashHint(`${badge.label}: ${badge.hint}`)}
+                  onMouseLeave={() => flashHint(null)}
+                  onFocus={() => flashHint(`${badge.label}: ${badge.hint}`, 3500)}
+                  onBlur={() => flashHint(null)}
                   className={`group/badge relative flex h-12 w-12 sm:h-13 sm:w-13 items-center justify-center rounded-lg border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-lg transition-all duration-200 hover:-translate-y-1 ${badge.accentClass}`}
                   aria-label={badge.hint}
                   title={badge.hint}
@@ -412,14 +453,15 @@ export const HeroBanner: React.FC<{
             <button
               type="button"
               onMouseEnter={() =>
-                setActiveTileStory(
+                flashTileStory(
                   `Cambridge, UK · Queens' College · ${FORMAL_DINNERS_COUNT} Formal Halls attended`,
                 )
               }
-              onMouseLeave={() => setActiveTileStory(null)}
+              onMouseLeave={() => flashTileStory(null)}
               onClick={() =>
-                setActiveTileStory(
+                flashTileStory(
                   `Cambridge, UK · Queens' College · ${FORMAL_DINNERS_COUNT} Formal Halls attended`,
+                  4000,
                 )
               }
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
@@ -438,11 +480,11 @@ export const HeroBanner: React.FC<{
             <button
               type="button"
               onMouseEnter={() =>
-                setActiveTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
+                flashTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
               }
-              onMouseLeave={() => setActiveTileStory(null)}
+              onMouseLeave={() => flashTileStory(null)}
               onClick={() =>
-                setActiveTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)')
+                flashTileStory('Nainital, India · Misty morning walks around Naini Lake (IST)', 4000)
               }
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >
@@ -459,9 +501,9 @@ export const HeroBanner: React.FC<{
             {/* Favourite Number: 23 */}
             <button
               type="button"
-              onMouseEnter={() => setActiveTileStory('23: My favourite number')}
-              onMouseLeave={() => setActiveTileStory(null)}
-              onClick={() => setActiveTileStory('23: My favourite number')}
+              onMouseEnter={() => flashTileStory('23: My favourite number')}
+              onMouseLeave={() => flashTileStory(null)}
+              onClick={() => flashTileStory('23: My favourite number', 4000)}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[var(--border-strong)] focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)]">23</div>
@@ -473,9 +515,9 @@ export const HeroBanner: React.FC<{
             {/* First Match at Old Trafford: 27.12 */}
             <button
               type="button"
-              onMouseEnter={() => setActiveTileStory(oldTraffordStory)}
-              onMouseLeave={() => setActiveTileStory(null)}
-              onClick={() => setActiveTileStory(oldTraffordStory)}
+              onMouseEnter={() => flashTileStory(oldTraffordStory)}
+              onMouseLeave={() => flashTileStory(null)}
+              onClick={() => flashTileStory(oldTraffordStory, 4000)}
               className="group/ot rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 text-center transition-colors hover:border-[#DA291C]/80 focus:outline-none cursor-pointer"
             >
               <div className="font-pixel text-base text-[var(--ink-primary)] transition-colors group-hover/ot:text-[#DA291C]">
@@ -487,10 +529,12 @@ export const HeroBanner: React.FC<{
             </button>
           </div>
 
-          {/* Fixed-Height Story Readout (never shifts layout!) */}
-          <p className="h-8 overflow-hidden font-mono-code text-[11px] leading-snug text-[var(--ink-muted)]">
-            {activeTileStory ? `> ${activeTileStory}` : ''}
-          </p>
+          {/* Transient Story Readout (auto-clears on tap; zero dead space when empty on mobile) */}
+          {activeTileStory && (
+            <p className="min-h-[20px] font-mono-code text-[11px] leading-snug text-[var(--ink-muted)]">
+              &gt; {activeTileStory}
+            </p>
+          )}
 
           {/* Grounded Old Trafford Pitch Mini-Card: Man Utd Keepy-Uppy */}
           <button
@@ -531,8 +575,12 @@ export const HeroBanner: React.FC<{
                   )}
                 </div>
                 <p className="font-mono-code text-[10px] text-[var(--ink-muted)] leading-tight">
-                  {heroKicks === 0
-                    ? 'Man Utd · Old Trafford'
+                  {!isJuggling
+                    ? heroKicks >= 20
+                      ? 'Theatre of Dreams!'
+                      : heroKicks >= 10
+                        ? 'Rooney #10!'
+                        : 'Man Utd · Old Trafford'
                     : heroKicks >= 20
                       ? 'Theatre of Dreams!'
                       : heroKicks >= 10
